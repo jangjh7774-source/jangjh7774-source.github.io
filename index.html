@@ -187,7 +187,7 @@
       text-decoration: none;
     }
 
-    /* BACK 버튼 */
+    /* 모바일 ACE 홈 버튼 */
     .mobile-back {
       position: absolute;
       top: calc(22px + env(safe-area-inset-top));
@@ -202,19 +202,14 @@
       background: transparent;
       color: #f2eaec;
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.1rem;
+      font-size: 1.3rem;
       font-weight: 400;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.3em;
       text-align: left;
+      text-decoration: none;
       cursor: pointer;
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-      -webkit-appearance: none;
-      appearance: none;
     }
 
-    .mobile-back:active,
     .mobile-back:hover {
       color: #ffffff;
     }
@@ -592,7 +587,7 @@
 
   <!-- Header -->
   <header id="header">
-    <a href="#" class="nav-brand">ACE</a>
+    <a href="#top" class="nav-brand">ACE</a>
 
     <ul class="nav-links">
       <li><a href="#heritage">Heritage</a></li>
@@ -612,9 +607,9 @@
   <!-- Mobile Fullscreen Menu -->
   <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation" aria-hidden="true">
 
-    <button type="button" class="mobile-back" id="mobileBack" aria-label="메뉴 닫기">
-      ← BACK
-    </button>
+    <a href="#top" class="mobile-back" id="mobileBack" aria-label="홈으로 이동">
+      ACE
+    </a>
 
     <a href="#heritage" class="mobile-link">Heritage</a>
     <a href="#partners" class="mobile-link">Partners</a>
@@ -806,8 +801,7 @@
       }
     });
 
-    mobileBack.addEventListener('click', (event) => {
-      event.preventDefault();
+    mobileBack.addEventListener('click', () => {
       closeMobileMenu();
     });
 
@@ -817,7 +811,6 @@
       });
     });
 
-    // ESC 키로 메뉴 닫기
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && mobileMenu.classList.contains('open')) {
         closeMobileMenu();
