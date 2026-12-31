@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -9,9 +8,11 @@
   <meta name="description" content="2005년 설립된 에이스주산은 파주·일산 및 수도권 호텔, 파인다이닝, 와인바, 골프장 등을 위한 수입주류·특정주류 전문 B2B 도매 파트너입니다." />
   <link rel="canonical" href="https://jangjh7774-source.github.io/" />
 
-  <link rel="icon" type="image/png" sizes="512x512" href="/ace-icon.png?v=1" />
-  <link rel="shortcut icon" type="image/png" href="/ace-icon.png?v=1" />
-  <link rel="apple-touch-icon" sizes="512x512" href="/ace-icon.png?v=1" />
+  <link rel="icon" type="image/png" sizes="48x48" href="https://jangjh7774-source.github.io/ace-icon.png?v=2" />
+  <link rel="icon" type="image/png" sizes="512x512" href="https://jangjh7774-source.github.io/ace-icon.png?v=2" />
+  <link rel="shortcut icon" type="image/png" href="https://jangjh7774-source.github.io/ace-icon.png?v=2" />
+  <link rel="apple-touch-icon" sizes="512x512" href="https://jangjh7774-source.github.io/ace-icon.png?v=2" />
+  <meta itemprop="image" content="https://jangjh7774-source.github.io/ace-icon.png?v=2" />
   <meta name="theme-color" content="#0b0507" />
 
   <meta property="og:type" content="website" />
@@ -19,6 +20,7 @@
   <meta property="og:title" content="에이스주산 | 파주·일산 수입주류 전문 도매" />
   <meta property="og:description" content="2005년 설립된 에이스주산은 파주·일산 및 수도권 호텔, 파인다이닝, 와인바, 골프장 등을 위한 수입주류·특정주류 전문 B2B 도매 파트너입니다." />
   <meta property="og:url" content="https://jangjh7774-source.github.io/" />
+  <meta property="og:image" content="https://jangjh7774-source.github.io/ace-icon.png?v=2" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -37,7 +39,7 @@
       --border-subtle: rgba(125, 34, 64, 0.35);
     }
 
-    * {
+    *, *::before, *::after {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
@@ -168,7 +170,7 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      gap: 30px;
+      gap: 28px;
       padding: calc(90px + env(safe-area-inset-top)) 24px 40px;
       opacity: 0;
       visibility: hidden;
@@ -198,32 +200,11 @@
       z-index: 201;
     }
 
-    .mobile-back {
-      position: absolute;
-      top: calc(14px + env(safe-area-inset-top));
-      left: 6%;
-      z-index: 205;
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      min-width: 100px;
-      min-height: 48px;
-      padding: 8px 16px 8px 0;
-      border: 0;
-      background: transparent;
-      color: #f2eaec;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.3rem;
-      font-weight: 400;
-      letter-spacing: 0.3em;
-      text-align: left;
-      text-decoration: none;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-
-    .mobile-back:hover {
-      color: #ffffff;
+    .mobile-menu a.mobile-home {
+      letter-spacing: 0.42em;
+      padding-bottom: 14px;
+      margin-bottom: 4px;
+      border-bottom: 1px solid var(--border-light);
     }
 
     .hero {
@@ -598,7 +579,7 @@
 
       .mobile-menu {
         justify-content: center;
-        gap: 24px;
+        gap: 22px;
       }
 
       .mobile-menu a.mobile-link {
@@ -640,8 +621,7 @@
   </header>
 
   <nav class="mobile-menu" id="mobileMenu" aria-label="모바일 메뉴" aria-hidden="true" inert>
-    <a href="https://jangjh7774-source.github.io/" target="_self" class="mobile-back" id="mobileBack" aria-label="홈으로 이동">ACE</a>
-
+    <a href="https://jangjh7774-source.github.io/" target="_self" class="mobile-link mobile-home" id="mobileHome">ACE</a>
     <a href="#heritage" target="_self" class="mobile-link">Heritage</a>
     <a href="#partners" target="_self" class="mobile-link">Partners</a>
     <a href="/notices.html" target="_self" class="mobile-link">Notice</a>
@@ -805,8 +785,7 @@
     // 모바일 메뉴
     const hamburger = document.getElementById('hamburger');
     const mobileMenu = document.getElementById('mobileMenu');
-    const mobileLinks = document.querySelectorAll('.mobile-link');
-    const mobileBack = document.getElementById('mobileBack');
+    const mobileLinks = document.querySelectorAll('.mobile-menu a.mobile-link');
 
     function openMobileMenu() {
       mobileMenu.classList.add('open');
@@ -840,13 +819,25 @@
       }
     });
 
-    mobileBack.addEventListener('click', () => {
-      closeMobileMenu();
-    });
-
     mobileLinks.forEach((link) => {
-      link.addEventListener('click', () => {
+      link.addEventListener('click', (event) => {
+        const href = link.getAttribute('href') || '';
         closeMobileMenu();
+
+        // 동일 창 이동 보장 (외부/인앱 브라우저에서 target/프레임 간섭 방지)
+        if (!href.startsWith('#')) {
+          event.preventDefault();
+          const targetUrl = new URL(href, window.location.origin).href;
+          try {
+            if (window.top && window.top !== window) {
+              window.top.location.href = targetUrl;
+            } else {
+              window.location.assign(targetUrl);
+            }
+          } catch (_) {
+            window.location.href = targetUrl;
+          }
+        }
       });
     });
 
@@ -967,6 +958,7 @@
         href.startsWith('https://jangjh7774-source.github.io/')
       ) {
         link.setAttribute('target', '_self');
+        link.removeAttribute('rel');
       }
     });
   </script>
