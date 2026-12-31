@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>에이스주산 | ACE Alcoholic Liquors Co., Ltd. (EST. 2005)</title>
+  <meta name="description" content="2005년 설립, 파주·일산·수도권 수입주류 및 특정주류 전문 B2B 주류도매 파트너 합자회사 에이스주산" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Gowun+Batang:wght@400&family=Noto+Sans+KR:wght@300;400&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-deep: #0b0507;
+      --bg-surface: #12080b;
+      --bg-card: #170a0e;
+      --burgundy: #5e172f;
+      --burgundy-bright: #7d2240;
+      --rose-white: #f2eaec;
+      --text-muted: #9e8b90;
+      --border-light: rgba(242, 234, 236, 0.1);
+      --border-subtle: rgba(125, 34, 64, 0.35);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--bg-deep);
+      color: var(--rose-white);
+      font-family: 'Noto Sans KR', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+      width: 100%;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.menu-open {
+      overflow: hidden;
+    }
+
+    /* Header Navigation */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      padding: 24px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.35s ease, padding 0.35s ease, border-color 0.35s ease;
+    }
+
+    header.scrolled {
+      background: rgba(11, 5, 7, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-light);
+      padding: 16px 6%;
+    }
+
+    .nav-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 400;
+      letter-spacing: 0.42em;
+      color: var(--rose-white);
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      transition: color 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      color: var(--rose-white);
+    }
+
+    /* Mobile Hamburger Button */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+      width: 32px;
+      height: 32px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      z-index: 120;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 100%;
+      height: 1px;
+      background-color: var(--rose-white);
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+    .hamburger.active span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Mobile Fullscreen Drawer */
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 5, 7, 0.98);
+      backdrop-filter: blur(14px);
+      z-index: 110;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 30px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .mobile-menu.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-menu a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--rose-white);
+      text-decoration: none;
+    }
+
+    /* Hero Section - Ultra Minimal Luxury */
+    .hero {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 24px;
+      position: relative;
+      background: radial-gradient(circle at 50% 48%, #1d0910 0%, #0b0507 62%);
+    }
+
+    .hero-inner {
+      opacity: 0;
+      transform: translateY(12px);
+      animation: fadeUp 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-ace {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.8rem, 12vw, 7.2rem);
+      font-weight: 300;
+      letter-spacing: 0.45em;
+      padding-left: 0.45em;
+      line-height: 1;
+      color: var(--rose-white);
+      margin-bottom: 24px;
+    }
+
+    .hero-kr {
+      font-family: 'Gowun Batang', serif;
+      font-size: clamp(1.1rem, 3vw, 1.5rem);
+      font-weight: 400;
+      letter-spacing: 0.5em;
+      padding-left: 0.5em;
+      color: rgba(242, 234, 236, 0.88);
+      margin-bottom: 32px;
+    }
+
+    .hero-hairline {
+      width: 36px;
+      height: 1px;
+      background-color: var(--burgundy-bright);
+      margin: 0 auto 22px;
+    }
+
+    .hero-est {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.88rem;
+      font-weight: 400;
+      letter-spacing: 0.4em;
+      padding-left: 0.4em;
+      color: var(--text-muted);
+    }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-muted);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 36px;
+      background: linear-gradient(to bottom, rgba(242, 234, 236, 0.45), transparent);
+      animation: pulseLine 2.4s infinite;
+    }
+
+    @keyframes pulseLine {
+      0%, 100% { opacity: 0.25; }
+      50% { opacity: 0.9; }
+    }
+
+    /* Sections */
+    section {
+      padding: 104px 6%;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 58px;
+    }
+
+    .section-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.36em;
+      color: #b87a8f;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .section-title {
+      font-family: 'Gowun Batang', serif;
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+      word-break: keep-all;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      max-width: 580px;
+      margin: 0 auto;
+      word-break: keep-all;
+    }
+
+    /* Heritage */
+    .heritage-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+    }
+
+    .heritage-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      padding: 40px 26px;
+      text-align: center;
+    }
+
+    .heritage-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      margin-bottom: 14px;
+    }
+
+    .heritage-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      word-break: keep-all;
+    }
+
+    /* Partners */
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: 1px solid var(--border-light);
+      color: var(--text-muted);
+      padding: 10px 20px;
+      font-size: 0.84rem;
+      font-family: 'Noto Sans KR', sans-serif;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--burgundy);
+      border-color: var(--burgundy-bright);
+      color: var(--rose-white);
+    }
+
+    .sector-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      padding: 44px 32px;
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .sector-panel h3 {
+      font-family: 'Gowun Batang', serif;
+      font-size: 1.32rem;
+      font-weight: 400;
+      margin-bottom: 14px;
+    }
+
+    .sector-panel p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 24px;
+      word-break: keep-all;
+    }
+
+    .sector-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .sector-tags span {
+      font-size: 0.78rem;
+      padding: 6px 13px;
+      border: 1px solid var(--border-light);
+      color: #d4bac2;
+    }
+
+    .compliance-note {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 0.78rem;
+      color: #826f74;
+      word-break: keep-all;
+    }
+
+    /* Inquiry */
+    .inquiry-wrap {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      padding: 48px 36px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    input, select, textarea {
+      background: var(--bg-deep);
+      border: 1px solid var(--border-light);
+      color: var(--rose-white);
+      padding: 13px 14px;
+      font-size: 0.92rem;
+      font-family: 'Noto Sans KR', sans-serif;
+      outline: none;
+      width: 100%;
+      border-radius: 0;
+      -webkit-appearance: none;
+      transition: border-color 0.25s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--burgundy-bright);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      margin-top: 10px;
+      padding: 15px;
+      background: var(--burgundy);
+      border: 1px solid var(--burgundy-bright);
+      color: var(--rose-white);
+      font-size: 0.88rem;
+      letter-spacing: 0.2em;
+      cursor: pointer;
+      transition: background 0.25s ease;
+    }
+
+    .submit-btn:hover {
+      background: var(--burgundy-bright);
+    }
+
+    .form-result {
+      display: none;
+      margin-top: 18px;
+      padding: 15px;
+      border: 1px solid var(--burgundy-bright);
+      background: rgba(94, 23, 47, 0.22);
+      text-align: center;
+      font-size: 0.86rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-light);
+      padding: 56px 6% 44px;
+      background: #080304;
+      text-align: center;
+    }
+
+    .footer-brand {
+      font-family: 'Cormorant Garamond', serif;
+      letter-spacing: 0.34em;
+      font-size: 1.05rem;
+      margin-bottom: 16px;
+    }
+
+    .footer-info {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.9;
+      word-break: keep-all;
+    }
+
+    .footer-copy {
+      margin-top: 22px;
+      font-size: 0.72rem;
+      color: #5c4b50;
+      letter-spacing: 0.14em;
+    }
+
+    /* Mobile Breakpoint */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .hamburger {
+        display: flex;
+      }
+      header {
+        padding: 18px 6%;
+      }
+      section {
+        padding: 80px 5%;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .inquiry-wrap,
+      .sector-panel {
+        padding: 32px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header id="header">
+    <a href="#" class="nav-brand">ACE</a>
+    <ul class="nav-links">
+      <li><a href="#heritage">Heritage</a></li>
+      <li><a href="#partners">Partners</a></li>
+      <li><a href="notices.html" target="_blank" rel="noopener">Notice</a></li>
+      <li><a href="portfolio.html" target="_blank" rel="noopener">Portfolio</a></li>
+      <li><a href="#inquiry">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <!-- Mobile Fullscreen Menu -->
+  <nav class="mobile-menu" id="mobileMenu">
+    <a href="#heritage" class="mobile-link">Heritage</a>
+    <a href="#partners" class="mobile-link">Partners</a>
+    <a href="notices.html" target="_blank" rel="noopener" class="mobile-link">Notice</a>
+    <a href="portfolio.html" target="_blank" rel="noopener" class="mobile-link">Portfolio</a>
+    <a href="#inquiry" class="mobile-link">Contact</a>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <div class="hero-ace">ACE</div>
+      <h1 class="hero-kr">에이스주산</h1>
+      <div class="hero-hairline"></div>
+      <p class="hero-est">EST. 2005</p>
+    </div>
+    <a href="#heritage" class="scroll-cue">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </a>
+  </section>
+
+  <!-- Heritage Section -->
+  <section id="heritage">
+    <div class="section-header">
+      <span class="section-label">Heritage</span>
+      <h2 class="section-title">2005년부터 이어온 수입·특정주류 도매 파트너</h2>
+      <p class="section-desc">
+        합자회사 에이스주산은 엄선된 수입주류와 특정주류를 중심으로
+        서울·수도권 주요 업장에 안정적인 공급과 맞춤형 큐레이션을 제공합니다.
+      </p>
+    </div>
+    <div class="heritage-grid">
+      <div class="heritage-card">
+        <h3>EST. 2005</h3>
+        <p>20년 이상의 주류 도매 업력을 바탕으로 축적된 신뢰와 안정적인 유통 노하우를 갖추고 있습니다.</p>
+      </div>
+      <div class="heritage-card">
+        <h3>IMPORT & SPECIALTY</h3>
+        <p>와인, 위스키, 꼬냑, 수입 생맥주 등 업장의 개성을 살리는 수입주류 및 특정주류에 집중합니다.</p>
+      </div>
+      <div class="heritage-card">
+        <h3>B2B ONLY</h3>
+        <p>온라인 직접 판매가 아닌, 주류 면허 보유 업장과의 정식 거래 및 대면·유선 상담 원칙을 준수합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Partner Sectors -->
+  <section id="partners">
+    <div class="section-header">
+      <span class="section-label">Partners</span>
+      <h2 class="section-title">주요 납품 업종 안내</h2>
+      <p class="section-desc">
+        업장의 성격과 운영 환경에 맞춰 주류 구성과 공급 일정을 제안해 드립니다.
+      </p>
+    </div>
+
+    <div class="filter-tabs">
+      <button class="filter-btn active" data-sector="dining">파인다이닝·와인바</button>
+      <button class="filter-btn" data-sector="hotel">호텔·라운지</button>
+      <button class="filter-btn" data-sector="golf">골프장</button>
+      <button class="filter-btn" data-sector="pub">펍·캐주얼 다이닝</button>
+    </div>
+
+    <div class="sector-panel" id="sectorPanel">
+      <h3 id="sectorTitle">파인다이닝·와인바</h3>
+      <p id="sectorDesc">
+        코스 페어링 및 글라스·보틀 리스트에 최적화된 수입 와인과 프리미엄 스피리츠를 중심으로 제안합니다.
+      </p>
+      <div class="sector-tags" id="sectorTags">
+        <span>수입 와인 큐레이션</span>
+        <span>스파클링·샴페인</span>
+        <span>페어링 스피리츠</span>
+      </div>
+    </div>
+
+    <p class="compliance-note">
+      ※ 주류는 관계 법령상 온라인 판매가 불가하며, 본 사이트는 B2B 도매 거래처 안내 및 상담 접수 목적으로만 운영됩니다.
+    </p>
+  </section>
+
+  <!-- Contact / Inquiry -->
+  <section id="inquiry">
+    <div class="section-header">
+      <span class="section-label">Contact</span>
+      <h2 class="section-title">거래문의</h2>
+      <p class="section-desc">
+        업장명과 연락처를 남겨주시면 면허 확인 후 담당자가 신속히 상담 안내드리겠습니다.
+      </p>
+    </div>
+
+    <div class="inquiry-wrap">
+      <form id="inquiryForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="company">업장명 *</label>
+            <input type="text" id="company" name="company" placeholder="예: 에이스 와인바" required />
+          </div>
+          <div class="form-group">
+            <label for="manager">담당자 성함 *</label>
+            <input type="text" id="manager" name="manager" placeholder="홍길동" required />
+          </div>
+          <div class="form-group">
+            <label for="phone">연락처 *</label>
+            <input type="tel" id="phone" name="phone" placeholder="010-0000-0000" required />
+          </div>
+          <div class="form-group">
+            <label for="sector">업종 선택</label>
+            <select id="sector" name="sector">
+              <option value="파인다이닝·와인바">파인다이닝·와인바</option>
+              <option value="호텔·라운지">호텔·라운지</option>
+              <option value="골프장">골프장 (클럽하우스·스타트하우스)</option>
+              <option value="펍·캐주얼 다이닝">펍·캐주얼 다이닝</option>
+              <option value="기타">기타</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label for="message">문의 내용</label>
+            <textarea id="message" name="message" placeholder="희망 주종(와인, 위스키, 꼬냑, 수입 생맥주 등) 및 지역, 상담 가능 시간을 남겨주세요."></textarea>
+          </div>
+        </div>
+        <button type="submit" class="submit-btn">SEND INQUIRY</button>
+      </form>
+      <div class="form-result" id="formResult">
+        문의 내용이 정상적으로 확인되었습니다. 담당자(031-945-8507)가 곧 연락드리겠습니다.
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-brand">ACE ALCOHOLIC LIQUORS CO., LTD.</div>
+    <div class="footer-info">
+      합자회사 에이스주산 | 경기도 파주시 상지석길 418-174 (상지석동 137-8)<br />
+      Tel. 031-945-8507 | Fax. 031-947-8166
+    </div>
+    <p class="footer-copy">© 2005–2026 ACE ALCOHOLIC LIQUORS CO., LTD. ALL RIGHTS RESERVED.</p>
+  </footer>
+
+  <script>
+    // Header scroll
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+    // Mobile Menu
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    function toggleMobileMenu(forceClose = false) {
+      const isOpen = forceClose ? false : !mobileMenu.classList.contains('open');
+      hamburger.classList.toggle('active', isOpen);
+      mobileMenu.classList.toggle('open', isOpen);
+      document.body.classList.toggle('menu-open', isOpen);
+    }
+
+    hamburger.addEventListener('click', () => toggleMobileMenu());
+    mobileLinks.forEach(link => link.addEventListener('click', () => toggleMobileMenu(true)));
+
+    // Sector filter
+    const sectorData = {
+      dining: {
+        title: '파인다이닝·와인바',
+        desc: '코스 페어링 및 글라스·보틀 리스트에 최적화된 수입 와인과 프리미엄 스피리츠를 중심으로 제안합니다.',
+        tags: ['수입 와인 큐레이션', '스파클링·샴페인', '페어링 스피리츠']
+      },
+      hotel: {
+        title: '호텔·라운지',
+        desc: '연회, 클럽 라운지, 바 메뉴에 적합한 싱글몰트 위스키·꼬냑 및 안정적인 볼륨 라인업을 구성합니다.',
+        tags: ['싱글몰트 위스키', '프리미엄 꼬냑', '연회용 와인']
+      },
+      golf: {
+        title: '골프장 (클럽하우스·스타트하우스)',
+        desc: '회전율과 납품 안정성을 고려한 클럽하우스 대식당·스타트하우스·그늘집 주력 품목을 선별해 공급합니다.',
+        tags: ['수입 생맥주 케그', '클럽하우스 와인', '정기 납품 관리']
+      },
+      pub: {
+        title: '펍·캐주얼 다이닝',
+        desc: '매장 콘셉트에 맞는 수입 생맥주와 캐주얼하게 즐기기 좋은 데일리 와인·위스키를 중심으로 탐색할 수 있습니다.',
+        tags: ['수입 생맥주·크래프트', '데일리 와인', '하이볼·위스키']
+      }
+    };
+
+    const buttons = document.querySelectorAll('.filter-btn');
+    const sectorTitle = document.getElementById('sectorTitle');
+    const sectorDesc = document.getElementById('sectorDesc');
+    const sectorTags = document.getElementById('sectorTags');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const info = sectorData[btn.dataset.sector];
+        sectorTitle.textContent = info.title;
+        sectorDesc.textContent = info.desc;
+        sectorTags.innerHTML = info.tags.map(t => `<span>${t}</span>`).join('');
+      });
+    });
+
+    // Inquiry form preview
+    const form = document.getElementById('inquiryForm');
+    const formResult = document.getElementById('formResult');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formResult.style.display = 'block';
+      form.reset();
+    });
+  </script>
+</body>
+</html>

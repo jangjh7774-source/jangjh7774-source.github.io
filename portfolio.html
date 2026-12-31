@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>PORTFOLIO | ACE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Gowun+Batang:wght@400&family=Noto+Sans+KR:wght@300;400&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-deep: #0b0507;
+      --bg-surface: #12080b;
+      --bg-card: #170a0e;
+      --burgundy: #5e172f;
+      --burgundy-bright: #7d2240;
+      --rose-white: #f2eaec;
+      --text-muted: #9e8b90;
+      --border-light: rgba(242, 234, 236, 0.1);
+      --border-subtle: rgba(125, 34, 64, 0.35);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--bg-deep);
+      color: var(--rose-white);
+      font-family: 'Noto Sans KR', sans-serif;
+      font-weight: 300;
+      line-height: 1.75;
+      overflow-x: hidden;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 20px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(11, 5, 7, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .nav-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 400;
+      letter-spacing: 0.42em;
+      color: var(--rose-white);
+      text-decoration: none;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-btn {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rose-white);
+      background: transparent;
+      border: 1px solid var(--border-light);
+      padding: 7px 14px;
+      cursor: pointer;
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .header-btn:hover {
+      border-color: var(--burgundy-bright);
+      background: rgba(94, 23, 47, 0.25);
+    }
+
+    .header-btn.primary {
+      border-color: var(--burgundy-bright);
+      background: rgba(94, 23, 47, 0.3);
+    }
+
+    /* Title Area */
+    .page-hero {
+      padding: 86px 6% 48px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 25%, #1d0910 0%, #0b0507 70%);
+    }
+
+    .page-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 6vw, 3.6rem);
+      font-weight: 300;
+      letter-spacing: 0.36em;
+      padding-left: 0.36em;
+      line-height: 1.1;
+      margin-bottom: 22px;
+    }
+
+    .hairline {
+      width: 36px;
+      height: 1px;
+      background: var(--burgundy-bright);
+      margin: 0 auto;
+    }
+
+    /* Main Board */
+    main {
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 6% 100px;
+      flex: 1;
+    }
+
+    /* Category Filter Tabs */
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .filter-btn {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      background: transparent;
+      border: 1px solid var(--border-light);
+      color: var(--text-muted);
+      padding: 8px 16px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--burgundy);
+      border-color: var(--burgundy-bright);
+      color: var(--rose-white);
+    }
+
+    /* Search Bar */
+    .search-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .search-input-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      color: var(--rose-white);
+      padding: 12px 40px 12px 16px;
+      font-size: 0.92rem;
+      font-family: 'Noto Sans KR', sans-serif;
+      outline: none;
+      border-radius: 0;
+      transition: border-color 0.25s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:focus {
+      border-color: var(--burgundy-bright);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      cursor: pointer;
+      padding: 2px 6px;
+      display: none;
+    }
+
+    .search-clear.visible {
+      display: block;
+    }
+
+    .search-clear:hover {
+      color: var(--rose-white);
+    }
+
+    .search-count {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.84rem;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .admin-bar {
+      display: none;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .admin-bar.active {
+      display: flex;
+    }
+
+    /* Accordion Board */
+    .board {
+      border-top: 1px solid var(--border-light);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 72px 20px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .item {
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .item-header {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--rose-white);
+      padding: 22px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.25s ease;
+    }
+
+    .item-header:hover {
+      background: rgba(23, 10, 14, 0.55);
+    }
+
+    .item-title-wrap {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .item-cat {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #e4c0cb;
+      border: 1px solid var(--border-subtle);
+      background: rgba(94, 23, 47, 0.22);
+      padding: 2px 9px;
+      flex-shrink: 0;
+    }
+
+    .item-date {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.86rem;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .item-title {
+      font-family: 'Gowun Batang', serif;
+      font-size: 1.06rem;
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      word-break: keep-all;
+    }
+
+    .item-toggle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      color: var(--text-muted);
+      transition: transform 0.28s ease;
+      flex-shrink: 0;
+    }
+
+    .item.open .item-toggle {
+      transform: rotate(45deg);
+      color: var(--rose-white);
+    }
+
+    .item-body-wrap {
+      display: none;
+      background: rgba(18, 8, 11, 0.76);
+      border-top: 1px solid rgba(242, 234, 236, 0.05);
+      padding: 22px 18px 26px;
+    }
+
+    .item.open .item-body-wrap {
+      display: block;
+    }
+
+    .pdf-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .pdf-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pdf-link-btn {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--rose-white);
+      text-decoration: none;
+      border: 1px solid var(--border-subtle);
+      background: rgba(94, 23, 47, 0.25);
+      padding: 6px 12px;
+    }
+
+    .pdf-link-btn:hover {
+      background: var(--burgundy);
+    }
+
+    .pdf-frame {
+      width: 100%;
+      height: 72vh;
+      min-height: 460px;
+      border: 1px solid var(--border-light);
+      background: #140a0d;
+    }
+
+    .item-admin-actions {
+      display: none;
+      justify-content: flex-end;
+      margin-top: 14px;
+    }
+
+    body.is-admin .item-admin-actions {
+      display: flex;
+    }
+
+    .delete-btn {
+      font-family: 'Cormorant Garamond', serif;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      background: transparent;
+      border: 1px solid rgba(168, 66, 99, 0.45);
+      color: #d49aad;
+      font-size: 0.76rem;
+      padding: 5px 12px;
+      cursor: pointer;
+    }
+
+    .delete-btn:hover {
+      background: rgba(94, 23, 47, 0.4);
+      color: var(--rose-white);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-light);
+      padding: 44px 6%;
+      background: #080304;
+      text-align: center;
+    }
+
+    .footer-copy {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.78rem;
+      color: #6b595e;
+      letter-spacing: 0.2em;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 2, 4, 0.84);
+      backdrop-filter: blur(8px);
+      z-index: 200;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      width: 100%;
+      max-width: 480px;
+      padding: 36px 28px;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .modal-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.28em;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="file"],
+    select {
+      background: var(--bg-deep);
+      border: 1px solid var(--border-light);
+      color: var(--rose-white);
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      font-family: 'Noto Sans KR', sans-serif;
+      outline: none;
+      width: 100%;
+      border-radius: 0;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--burgundy-bright);
+    }
+
+    .submit-btn {
+      font-family: 'Cormorant Garamond', serif;
+      width: 100%;
+      margin-top: 6px;
+      padding: 14px;
+      background: var(--burgundy);
+      border: 1px solid var(--burgundy-bright);
+      color: var(--rose-white);
+      font-size: 0.88rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .submit-btn:hover {
+      background: var(--burgundy-bright);
+    }
+
+    .modal-msg {
+      margin-top: 12px;
+      font-size: 0.8rem;
+      text-align: center;
+      color: #d99aae;
+      min-height: 1.1em;
+    }
+
+    @media (max-width: 768px) {
+      .item-title-wrap {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+      .page-hero {
+        padding: 72px 5% 36px;
+      }
+      main {
+        padding: 16px 5% 80px;
+      }
+      .search-bar {
+        flex-wrap: wrap;
+      }
+      .search-count {
+        width: 100%;
+        text-align: right;
+      }
+      .pdf-frame {
+        height: 58vh;
+        min-height: 340px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="nav-brand">ACE</a>
+    <div class="header-actions">
+      <button type="button" class="header-btn" id="adminBtn">Admin</button>
+      <button type="button" class="header-btn" id="closeWindowBtn">Close</button>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <h1 class="page-title">PORTFOLIO</h1>
+    <div class="hairline"></div>
+  </section>
+
+  <main>
+    <div class="filter-tabs" role="tablist" aria-label="Portfolio categories">
+      <button type="button" class="filter-btn active" data-category="all">All</button>
+      <button type="button" class="filter-btn" data-category="wine">Wine</button>
+      <button type="button" class="filter-btn" data-category="whiskey">Whiskey &amp; Cognac</button>
+      <button type="button" class="filter-btn" data-category="liqueur">Liqueur</button>
+      <button type="button" class="filter-btn" data-category="beer">Beer</button>
+      <button type="button" class="filter-btn" data-category="others">Others</button>
+    </div>
+
+    <div class="search-bar">
+      <div class="search-input-wrap">
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="Search title, category, PDF"
+          aria-label="Search portfolio"
+          autocomplete="off"
+        />
+        <button type="button" class="search-clear" id="searchClear" aria-label="Clear search">&times;</button>
+      </div>
+      <span class="search-count" id="searchCount">0 ITEMS</span>
+    </div>
+
+    <div class="admin-bar" id="adminBar">
+      <button type="button" class="header-btn primary" id="openUploadBtn">+ Upload PDF</button>
+      <button type="button" class="header-btn" id="logoutBtn">Logout</button>
+    </div>
+
+    <div class="board" id="board"></div>
+  </main>
+
+  <footer>
+    <p class="footer-copy">© 2005–2026 ACE ALCOHOLIC LIQUORS CO., LTD.</p>
+  </footer>
+
+  <!-- Admin Login Modal -->
+  <div class="modal-backdrop" id="loginModal" aria-hidden="true">
+    <div class="modal-box">
+      <button type="button" class="modal-close" data-close="loginModal">&times;</button>
+      <h2 class="modal-title">ADMIN</h2>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="adminPw">Password</label>
+          <input type="password" id="adminPw" required />
+        </div>
+        <button type="submit" class="submit-btn">Login</button>
+        <p class="modal-msg" id="loginMsg"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Upload Portfolio PDF Modal -->
+  <div class="modal-backdrop" id="uploadModal" aria-hidden="true">
+    <div class="modal-box">
+      <button type="button" class="modal-close" data-close="uploadModal">&times;</button>
+      <h2 class="modal-title">UPLOAD PDF</h2>
+      <form id="uploadForm">
+        <div class="form-group">
+          <label for="pdfCategory">Category</label>
+          <select id="pdfCategory" required>
+            <option value="wine">Wine</option>
+            <option value="whiskey">Whiskey &amp; Cognac</option>
+            <option value="liqueur">Liqueur</option>
+            <option value="beer">Beer</option>
+            <option value="others">Others</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="pdfTitle">Title</label>
+          <input type="text" id="pdfTitle" required />
+        </div>
+        <div class="form-group">
+          <label for="pdfFile">PDF File</label>
+          <input type="file" id="pdfFile" accept="application/pdf,.pdf" required />
+        </div>
+        <button type="submit" class="submit-btn" id="uploadSubmitBtn">Submit</button>
+        <p class="modal-msg" id="uploadMsg"></p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const ADMIN_PW = 'aceace10280';
+    const DB_NAME = 'ace_portfolio_db';
+    const STORE_NAME = 'pdfs';
+
+    const CATEGORIES = {
+      wine: { label: 'Wine', aliases: ['wine', '와인'] },
+      whiskey: { label: 'Whiskey & Cognac', aliases: ['whiskey', 'cognac', '위스키', '꼬냑'] },
+      liqueur: { label: 'Liqueur', aliases: ['liqueur', '리큐류', '리큐르'] },
+      beer: { label: 'Beer', aliases: ['beer', '맥주'] },
+      others: { label: 'Others', aliases: ['others', 'other', '기타주류', '기타'] }
+    };
+
+    const board = document.getElementById('board');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const searchInput = document.getElementById('searchInput');
+    const searchClear = document.getElementById('searchClear');
+    const searchCount = document.getElementById('searchCount');
+    const adminBtn = document.getElementById('adminBtn');
+    const adminBar = document.getElementById('adminBar');
+    const openUploadBtn = document.getElementById('openUploadBtn');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const loginModal = document.getElementById('loginModal');
+    const uploadModal = document.getElementById('uploadModal');
+    const loginForm = document.getElementById('loginForm');
+    const uploadForm = document.getElementById('uploadForm');
+    const loginMsg = document.getElementById('loginMsg');
+    const uploadMsg = document.getElementById('uploadMsg');
+
+    let isAdmin = sessionStorage.getItem('ace_admin') === '1';
+    let activeCategory = 'all';
+    let allItems = [];
+    let activeBlobUrls = new Map();
+
+    function normalizeCategory(raw) {
+      if (raw && CATEGORIES[raw]) return raw;
+      return 'others';
+    }
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME, { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function getAllItems() {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readonly');
+        const req = tx.objectStore(STORE_NAME).getAll();
+        req.onsuccess = () => {
+          const rows = (req.result || []).sort((a, b) => b.id - a.id);
+          resolve(rows);
+        };
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function addItem(record) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).put(record);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function deleteItem(id) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).delete(id);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    function formatDate(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${y}.${m}.${d}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (ch) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[ch]));
+    }
+
+    function cleanupBlobUrls() {
+      activeBlobUrls.forEach((url) => URL.revokeObjectURL(url));
+      activeBlobUrls.clear();
+    }
+
+    function updateAdminUI() {
+      document.body.classList.toggle('is-admin', isAdmin);
+      adminBar.classList.toggle('active', isAdmin);
+      adminBtn.style.display = isAdmin ? 'none' : 'inline-block';
+    }
+
+    function getFilteredItems() {
+      const q = searchInput.value.trim().toLowerCase();
+      searchClear.classList.toggle('visible', q.length > 0);
+
+      return allItems.filter((item) => {
+        const catKey = normalizeCategory(item.category);
+        if (activeCategory !== 'all' && catKey !== activeCategory) return false;
+        if (!q) return true;
+
+        const catMeta = CATEGORIES[catKey];
+        const title = (item.title || '').toLowerCase();
+        const fileName = (item.fileName || '').toLowerCase();
+        const date = (item.date || '').toLowerCase();
+        const aliasMatch = catMeta.aliases.some((alias) => alias.toLowerCase().includes(q) || q.includes(alias.toLowerCase()));
+        return title.includes(q) || fileName.includes(q) || date.includes(q) || aliasMatch;
+      });
+    }
+
+    function renderItems() {
+      cleanupBlobUrls();
+      const items = getFilteredItems();
+      searchCount.textContent = `${items.length} ITEM${items.length === 1 ? '' : 'S'}`;
+
+      if (allItems.length === 0) {
+        board.innerHTML = '<div class="empty-state">No portfolio items.</div>';
+        return;
+      }
+
+      if (items.length === 0) {
+        board.innerHTML = '<div class="empty-state">No matching items.</div>';
+        return;
+      }
+
+      board.innerHTML = items.map((item) => {
+        const catKey = normalizeCategory(item.category);
+        const catLabel = CATEGORIES[catKey].label;
+        return `
+          <article class="item" data-id="${item.id}">
+            <button type="button" class="item-header">
+              <span class="item-title-wrap">
+                <span class="item-cat">${escapeHtml(catLabel)}</span>
+                <span class="item-date">${escapeHtml(item.date)}</span>
+                <span class="item-title">${escapeHtml(item.title)}</span>
+              </span>
+              <span class="item-toggle">+</span>
+            </button>
+            <div class="item-body-wrap">
+              <div class="pdf-toolbar">
+                <span>${escapeHtml(item.fileName || 'document.pdf')}</span>
+                <div class="pdf-actions">
+                  <a class="pdf-link-btn" data-open-pdf="${item.id}" target="_blank" rel="noopener">Open</a>
+                  <a class="pdf-link-btn" data-download-pdf="${item.id}" download="${escapeHtml(item.fileName || 'portfolio.pdf')}">Download</a>
+                </div>
+              </div>
+              <div class="pdf-slot" data-slot="${item.id}"></div>
+              <div class="item-admin-actions">
+                <button type="button" class="delete-btn" data-delete="${item.id}">Delete</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      const itemMap = new Map(items.map((it) => [String(it.id), it]));
+
+      board.querySelectorAll('.item-header').forEach((headerBtn) => {
+        headerBtn.addEventListener('click', () => {
+          const itemEl = headerBtn.closest('.item');
+          const id = String(itemEl.dataset.id);
+          const wasOpen = itemEl.classList.contains('open');
+
+          board.querySelectorAll('.item.open').forEach((el) => {
+            el.classList.remove('open');
+            const slot = el.querySelector('.pdf-slot');
+            if (slot) slot.innerHTML = '';
+          });
+
+          if (!wasOpen) {
+            const record = itemMap.get(id);
+            if (!record || !record.blob) return;
+
+            let url = activeBlobUrls.get(id);
+            if (!url) {
+              url = URL.createObjectURL(record.blob);
+              activeBlobUrls.set(id, url);
+            }
+
+            const openLink = itemEl.querySelector(`[data-open-pdf="${id}"]`);
+            const dlLink = itemEl.querySelector(`[data-download-pdf="${id}"]`);
+            if (openLink) openLink.href = url;
+            if (dlLink) dlLink.href = url;
+
+            const slot = itemEl.querySelector('.pdf-slot');
+            slot.innerHTML = `<iframe class="pdf-frame" src="${url}#view=FitH" title="${escapeHtml(record.title)}"></iframe>`;
+            itemEl.classList.add('open');
+          }
+        });
+      });
+
+      board.querySelectorAll('.delete-btn').forEach((delBtn) => {
+        delBtn.addEventListener('click', async (e) => {
+          e.stopPropagation();
+          if (!isAdmin) return;
+          if (!confirm('Delete this item?')) return;
+          const id = Number(delBtn.dataset.delete);
+          const oldUrl = activeBlobUrls.get(String(id));
+          if (oldUrl) {
+            URL.revokeObjectURL(oldUrl);
+            activeBlobUrls.delete(String(id));
+          }
+          await deleteItem(id);
+          allItems = await getAllItems();
+          renderItems();
+        });
+      });
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCategory = btn.dataset.category;
+        renderItems();
+      });
+    });
+
+    searchInput.addEventListener('input', renderItems);
+    searchClear.addEventListener('click', () => {
+      searchInput.value = '';
+      renderItems();
+      searchInput.focus();
+    });
+
+    function openModal(el) {
+      el.classList.add('open');
+      el.setAttribute('aria-hidden', 'false');
+    }
+    function closeModal(el) {
+      el.classList.remove('open');
+      el.setAttribute('aria-hidden', 'true');
+    }
+
+    document.querySelectorAll('[data-close]').forEach((btn) => {
+      btn.addEventListener('click', () => closeModal(document.getElementById(btn.dataset.close)));
+    });
+
+    [loginModal, uploadModal].forEach((modal) => {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal(modal);
+      });
+    });
+
+    adminBtn.addEventListener('click', () => {
+      loginMsg.textContent = '';
+      openModal(loginModal);
+      setTimeout(() => document.getElementById('adminPw').focus(), 50);
+    });
+
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const pw = document.getElementById('adminPw').value;
+      if (pw === ADMIN_PW) {
+        isAdmin = true;
+        sessionStorage.setItem('ace_admin', '1');
+        updateAdminUI();
+        closeModal(loginModal);
+        loginForm.reset();
+      } else {
+        loginMsg.textContent = 'Invalid password.';
+      }
+    });
+
+    logoutBtn.addEventListener('click', () => {
+      isAdmin = false;
+      sessionStorage.removeItem('ace_admin');
+      updateAdminUI();
+    });
+
+    openUploadBtn.addEventListener('click', () => {
+      if (!isAdmin) return;
+      uploadMsg.textContent = '';
+      document.getElementById('pdfCategory').value = activeCategory === 'all' ? 'wine' : activeCategory;
+      openModal(uploadModal);
+      setTimeout(() => document.getElementById('pdfTitle').focus(), 50);
+    });
+
+    uploadForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!isAdmin) return;
+
+      const category = normalizeCategory(document.getElementById('pdfCategory').value);
+      const title = document.getElementById('pdfTitle').value.trim();
+      const fileInput = document.getElementById('pdfFile');
+      const file = fileInput.files && fileInput.files[0];
+
+      if (!title || !file) return;
+      const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+      if (!isPdf) {
+        uploadMsg.textContent = 'PDF only.';
+        return;
+      }
+
+      const submitBtn = document.getElementById('uploadSubmitBtn');
+      submitBtn.disabled = true;
+      uploadMsg.textContent = 'Saving...';
+
+      try {
+        await addItem({
+          id: Date.now(),
+          date: formatDate(new Date()),
+          category,
+          title,
+          fileName: file.name,
+          blob: file
+        });
+        uploadForm.reset();
+        closeModal(uploadModal);
+        allItems = await getAllItems();
+        renderItems();
+      } catch {
+        uploadMsg.textContent = 'Save failed.';
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    document.getElementById('closeWindowBtn').addEventListener('click', () => {
+      window.close();
+      setTimeout(() => {
+        if (!window.closed) window.location.href = 'index.html';
+      }, 120);
+    });
+
+    updateAdminUI();
+    getAllItems().then((rows) => {
+      allItems = rows;
+      renderItems();
+    });
+  </script>
+</body>
+</html>

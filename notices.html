@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>NOTICE | ACE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Gowun+Batang:wght@400&family=Noto+Sans+KR:wght@300;400&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-deep: #0b0507;
+      --bg-surface: #12080b;
+      --bg-card: #170a0e;
+      --burgundy: #5e172f;
+      --burgundy-bright: #7d2240;
+      --rose-white: #f2eaec;
+      --text-muted: #9e8b90;
+      --border-light: rgba(242, 234, 236, 0.1);
+      --border-subtle: rgba(125, 34, 64, 0.35);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--bg-deep);
+      color: var(--rose-white);
+      font-family: 'Noto Sans KR', sans-serif;
+      font-weight: 300;
+      line-height: 1.75;
+      overflow-x: hidden;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 20px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(11, 5, 7, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .nav-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 400;
+      letter-spacing: 0.42em;
+      color: var(--rose-white);
+      text-decoration: none;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-btn {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rose-white);
+      background: transparent;
+      border: 1px solid var(--border-light);
+      padding: 7px 14px;
+      cursor: pointer;
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .header-btn:hover {
+      border-color: var(--burgundy-bright);
+      background: rgba(94, 23, 47, 0.25);
+    }
+
+    .header-btn.primary {
+      border-color: var(--burgundy-bright);
+      background: rgba(94, 23, 47, 0.3);
+    }
+
+    /* Title Area */
+    .page-hero {
+      padding: 86px 6% 48px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 25%, #1d0910 0%, #0b0507 70%);
+    }
+
+    .page-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 6vw, 3.6rem);
+      font-weight: 300;
+      letter-spacing: 0.36em;
+      padding-left: 0.36em;
+      line-height: 1.1;
+      margin-bottom: 22px;
+    }
+
+    .hairline {
+      width: 36px;
+      height: 1px;
+      background: var(--burgundy-bright);
+      margin: 0 auto;
+    }
+
+    /* Main Board */
+    main {
+      max-width: 900px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 6% 100px;
+      flex: 1;
+    }
+
+    .admin-bar {
+      display: none;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .admin-bar.active {
+      display: flex;
+    }
+
+    /* Accordion Board */
+    .board {
+      border-top: 1px solid var(--border-light);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 72px 20px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .post-item {
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .post-header {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--rose-white);
+      padding: 22px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.25s ease;
+    }
+
+    .post-header:hover {
+      background: rgba(23, 10, 14, 0.55);
+    }
+
+    .post-title-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .post-date {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.88rem;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .post-title {
+      font-family: 'Gowun Batang', serif;
+      font-size: 1.06rem;
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      word-break: keep-all;
+    }
+
+    .post-toggle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      color: var(--text-muted);
+      transition: transform 0.28s ease;
+      flex-shrink: 0;
+    }
+
+    .post-item.open .post-toggle {
+      transform: rotate(45deg);
+      color: var(--rose-white);
+    }
+
+    .post-body-wrap {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+      background: rgba(18, 8, 11, 0.72);
+    }
+
+    .post-item.open .post-body-wrap {
+      max-height: 1200px;
+    }
+
+    .post-body {
+      padding: 22px 18px 28px;
+      font-size: 0.92rem;
+      color: #d6c5ca;
+      white-space: pre-line;
+      word-break: keep-all;
+      border-top: 1px solid rgba(242, 234, 236, 0.05);
+    }
+
+    .post-admin-actions {
+      display: none;
+      justify-content: flex-end;
+      padding: 0 18px 18px;
+    }
+
+    body.is-admin .post-admin-actions {
+      display: flex;
+    }
+
+    .delete-btn {
+      background: transparent;
+      border: 1px solid rgba(168, 66, 99, 0.45);
+      color: #d49aad;
+      font-size: 0.76rem;
+      padding: 5px 12px;
+      cursor: pointer;
+    }
+
+    .delete-btn:hover {
+      background: rgba(94, 23, 47, 0.4);
+      color: var(--rose-white);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-light);
+      padding: 44px 6%;
+      background: #080304;
+      text-align: center;
+    }
+
+    .footer-copy {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.78rem;
+      color: #6b595e;
+      letter-spacing: 0.2em;
+    }
+
+    /* Modal (Admin Login / Write Post) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 2, 4, 0.84);
+      backdrop-filter: blur(8px);
+      z-index: 200;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      width: 100%;
+      max-width: 480px;
+      padding: 36px 28px;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .modal-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.28em;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    input, textarea {
+      background: var(--bg-deep);
+      border: 1px solid var(--border-light);
+      color: var(--rose-white);
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      font-family: 'Noto Sans KR', sans-serif;
+      outline: none;
+      width: 100%;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--burgundy-bright);
+    }
+
+    textarea {
+      min-height: 160px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      width: 100%;
+      margin-top: 6px;
+      padding: 14px;
+      background: var(--burgundy);
+      border: 1px solid var(--burgundy-bright);
+      color: var(--rose-white);
+      font-size: 0.86rem;
+      letter-spacing: 0.18em;
+      cursor: pointer;
+    }
+
+    .submit-btn:hover {
+      background: var(--burgundy-bright);
+    }
+
+    .modal-msg {
+      margin-top: 12px;
+      font-size: 0.8rem;
+      text-align: center;
+      color: #d99aae;
+      min-height: 1.1em;
+    }
+
+    @media (max-width: 768px) {
+      .post-title-wrap {
+        flex-direction: column;
+        gap: 4px;
+      }
+      .page-hero {
+        padding: 72px 5% 36px;
+      }
+      main {
+        padding: 16px 5% 80px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="nav-brand">ACE</a>
+    <div class="header-actions">
+      <button type="button" class="header-btn" id="adminBtn">Admin</button>
+      <button type="button" class="header-btn" id="closeWindowBtn">Close</button>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <h1 class="page-title">NOTICE</h1>
+    <div class="hairline"></div>
+  </section>
+
+  <main>
+    <div class="admin-bar" id="adminBar">
+      <button type="button" class="header-btn primary" id="openWriteBtn">+ 글쓰기</button>
+      <button type="button" class="header-btn" id="logoutBtn">Logout</button>
+    </div>
+
+    <div class="board" id="board"></div>
+  </main>
+
+  <footer>
+    <p class="footer-copy">© 2005–2026 ACE ALCOHOLIC LIQUORS CO., LTD.</p>
+  </footer>
+
+  <!-- Admin Login Modal -->
+  <div class="modal-backdrop" id="loginModal" aria-hidden="true">
+    <div class="modal-box">
+      <button type="button" class="modal-close" data-close="loginModal">&times;</button>
+      <h2 class="modal-title">ADMIN</h2>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="adminPw">PASSWORD</label>
+          <input type="password" id="adminPw" placeholder="관리자 비밀번호" required />
+        </div>
+        <button type="submit" class="submit-btn">LOGIN</button>
+        <p class="modal-msg" id="loginMsg"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Write Post Modal -->
+  <div class="modal-backdrop" id="writeModal" aria-hidden="true">
+    <div class="modal-box">
+      <button type="button" class="modal-close" data-close="writeModal">&times;</button>
+      <h2 class="modal-title">WRITE</h2>
+      <form id="writeForm">
+        <div class="form-group">
+          <label for="postTitle">제목</label>
+          <input type="text" id="postTitle" placeholder="게시물 제목을 입력하세요" required />
+        </div>
+        <div class="form-group">
+          <label for="postContent">세부 내용</label>
+          <textarea id="postContent" placeholder="클릭 시 펼쳐질 세부 내용을 입력하세요" required></textarea>
+        </div>
+        <button type="submit" class="submit-btn">등록하기</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'ace_notices_v1';
+    const ADMIN_PW = 'aceace10280';
+
+    const board = document.getElementById('board');
+    const adminBtn = document.getElementById('adminBtn');
+    const adminBar = document.getElementById('adminBar');
+    const openWriteBtn = document.getElementById('openWriteBtn');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const loginModal = document.getElementById('loginModal');
+    const writeModal = document.getElementById('writeModal');
+    const loginForm = document.getElementById('loginForm');
+    const writeForm = document.getElementById('writeForm');
+    const loginMsg = document.getElementById('loginMsg');
+
+    let isAdmin = sessionStorage.getItem('ace_admin') === '1';
+
+    function loadPosts() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function savePosts(posts) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+    }
+
+    function formatDate(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${y}.${m}.${d}`;
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, (ch) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[ch]));
+    }
+
+    function updateAdminUI() {
+      document.body.classList.toggle('is-admin', isAdmin);
+      adminBar.classList.toggle('active', isAdmin);
+      adminBtn.style.display = isAdmin ? 'none' : 'inline-block';
+    }
+
+    function renderPosts() {
+      const posts = loadPosts();
+      if (posts.length === 0) {
+        board.innerHTML = '<div class="empty-state">등록된 게시물이 없습니다.</div>';
+        return;
+      }
+
+      board.innerHTML = posts.map((post) => `
+        <article class="post-item" data-id="${post.id}">
+          <button type="button" class="post-header">
+            <span class="post-title-wrap">
+              <span class="post-date">${escapeHtml(post.date)}</span>
+              <span class="post-title">${escapeHtml(post.title)}</span>
+            </span>
+            <span class="post-toggle">+</span>
+          </button>
+          <div class="post-body-wrap">
+            <div class="post-body">${escapeHtml(post.content)}</div>
+            <div class="post-admin-actions">
+              <button type="button" class="delete-btn" data-delete="${post.id}">삭제</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      board.querySelectorAll('.post-header').forEach((headerBtn) => {
+        headerBtn.addEventListener('click', () => {
+          const item = headerBtn.closest('.post-item');
+          const wasOpen = item.classList.contains('open');
+          board.querySelectorAll('.post-item.open').forEach((el) => el.classList.remove('open'));
+          if (!wasOpen) item.classList.add('open');
+        });
+      });
+
+      board.querySelectorAll('.delete-btn').forEach((delBtn) => {
+        delBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (!isAdmin) return;
+          if (!confirm('이 게시물을 삭제하시겠습니까?')) return;
+          const id = delBtn.dataset.delete;
+          savePosts(loadPosts().filter((p) => String(p.id) !== String(id)));
+          renderPosts();
+        });
+      });
+    }
+
+    function openModal(el) {
+      el.classList.add('open');
+      el.setAttribute('aria-hidden', 'false');
+    }
+    function closeModal(el) {
+      el.classList.remove('open');
+      el.setAttribute('aria-hidden', 'true');
+    }
+
+    document.querySelectorAll('[data-close]').forEach((btn) => {
+      btn.addEventListener('click', () => closeModal(document.getElementById(btn.dataset.close)));
+    });
+
+    [loginModal, writeModal].forEach((modal) => {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal(modal);
+      });
+    });
+
+    adminBtn.addEventListener('click', () => {
+      loginMsg.textContent = '';
+      openModal(loginModal);
+      setTimeout(() => document.getElementById('adminPw').focus(), 50);
+    });
+
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const pw = document.getElementById('adminPw').value;
+      if (pw === ADMIN_PW) {
+        isAdmin = true;
+        sessionStorage.setItem('ace_admin', '1');
+        updateAdminUI();
+        closeModal(loginModal);
+        loginForm.reset();
+      } else {
+        loginMsg.textContent = '비밀번호가 일치하지 않습니다.';
+      }
+    });
+
+    logoutBtn.addEventListener('click', () => {
+      isAdmin = false;
+      sessionStorage.removeItem('ace_admin');
+      updateAdminUI();
+    });
+
+    openWriteBtn.addEventListener('click', () => {
+      if (!isAdmin) return;
+      openModal(writeModal);
+      setTimeout(() => document.getElementById('postTitle').focus(), 50);
+    });
+
+    writeForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!isAdmin) return;
+      const title = document.getElementById('postTitle').value.trim();
+      const content = document.getElementById('postContent').value.trim();
+      if (!title || !content) return;
+
+      const posts = loadPosts();
+      posts.unshift({
+        id: Date.now(),
+        date: formatDate(new Date()),
+        title,
+        content
+      });
+      savePosts(posts);
+      writeForm.reset();
+      closeModal(writeModal);
+      renderPosts();
+    });
+
+    document.getElementById('closeWindowBtn').addEventListener('click', () => {
+      window.close();
+      setTimeout(() => {
+        if (!window.closed) window.location.href = 'index.html';
+      }, 120);
+    });
+
+    updateAdminUI();
+    renderPosts();
+  </script>
+</body>
+</html>
