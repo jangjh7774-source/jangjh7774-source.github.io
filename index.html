@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -165,7 +166,7 @@
       background: rgba(11, 5, 7, 0.99);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      z-index: 200;
+      z-index: 400;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -188,6 +189,7 @@
 
     .mobile-menu a.mobile-link {
       display: block;
+      width: auto;
       padding: 8px 16px;
       font-family: 'Cormorant Garamond', serif;
       font-size: 1.45rem;
@@ -197,14 +199,22 @@
       text-decoration: none;
       text-align: center;
       position: relative;
-      z-index: 201;
+      z-index: 401;
+      visibility: visible;
+      opacity: 1;
     }
 
-    .mobile-menu a.mobile-home {
+    /* 모바일 메뉴의 ACE 항목을 별도로 표시 */
+    .mobile-menu a#mobileHome {
+      display: block !important;
+      color: var(--rose-white) !important;
+      visibility: visible !important;
+      opacity: 1 !important;
       letter-spacing: 0.42em;
-      padding-bottom: 14px;
+      padding: 8px 20px 14px;
       margin-bottom: 4px;
       border-bottom: 1px solid var(--border-light);
+      min-width: 100px;
     }
 
     .hero {
@@ -585,6 +595,10 @@
       .mobile-menu a.mobile-link {
         font-size: 1.35rem;
       }
+
+      .mobile-menu a#mobileHome {
+        font-size: 1.4rem;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -608,8 +622,8 @@
     <ul class="nav-links">
       <li><a href="#heritage" target="_self">Heritage</a></li>
       <li><a href="#partners" target="_self">Partners</a></li>
-      <li><a href="/notices.html" target="_self">Notice</a></li>
-      <li><a href="/portfolio.html" target="_self">Portfolio</a></li>
+      <li><a href="https://jangjh7774-source.github.io/notices.html" target="_self">Notice</a></li>
+      <li><a href="https://jangjh7774-source.github.io/portfolio.html" target="_self">Portfolio</a></li>
       <li><a href="#inquiry" target="_self">Contact</a></li>
     </ul>
 
@@ -624,8 +638,8 @@
     <a href="https://jangjh7774-source.github.io/" target="_self" class="mobile-link mobile-home" id="mobileHome">ACE</a>
     <a href="#heritage" target="_self" class="mobile-link">Heritage</a>
     <a href="#partners" target="_self" class="mobile-link">Partners</a>
-    <a href="/notices.html" target="_self" class="mobile-link">Notice</a>
-    <a href="/portfolio.html" target="_self" class="mobile-link">Portfolio</a>
+    <a href="https://jangjh7774-source.github.io/notices.html" target="_self" class="mobile-link">Notice</a>
+    <a href="https://jangjh7774-source.github.io/portfolio.html" target="_self" class="mobile-link">Portfolio</a>
     <a href="#inquiry" target="_self" class="mobile-link">Contact</a>
   </nav>
 
@@ -785,12 +799,12 @@
     // 모바일 메뉴
     const hamburger = document.getElementById('hamburger');
     const mobileMenu = document.getElementById('mobileMenu');
-    const mobileLinks = document.querySelectorAll('.mobile-menu a.mobile-link');
+    const mobileLinks = document.querySelectorAll('#mobileMenu a.mobile-link');
 
     function openMobileMenu() {
-      mobileMenu.classList.add('open');
       mobileMenu.removeAttribute('inert');
       mobileMenu.setAttribute('aria-hidden', 'false');
+      mobileMenu.classList.add('open');
 
       hamburger.classList.add('active');
       hamburger.setAttribute('aria-expanded', 'true');
@@ -801,8 +815,8 @@
 
     function closeMobileMenu() {
       mobileMenu.classList.remove('open');
-      mobileMenu.setAttribute('inert', '');
       mobileMenu.setAttribute('aria-hidden', 'true');
+      mobileMenu.setAttribute('inert', '');
 
       hamburger.classList.remove('active');
       hamburger.setAttribute('aria-expanded', 'false');
@@ -819,25 +833,15 @@
       }
     });
 
+    /*
+      중요:
+      메뉴 링크의 기본 이동 기능을 그대로 사용한다.
+      preventDefault(), window.open(), window.top.location,
+      window.location.assign()을 사용하지 않는다.
+    */
     mobileLinks.forEach((link) => {
-      link.addEventListener('click', (event) => {
-        const href = link.getAttribute('href') || '';
+      link.addEventListener('click', () => {
         closeMobileMenu();
-
-        // 동일 창 이동 보장 (외부/인앱 브라우저에서 target/프레임 간섭 방지)
-        if (!href.startsWith('#')) {
-          event.preventDefault();
-          const targetUrl = new URL(href, window.location.origin).href;
-          try {
-            if (window.top && window.top !== window) {
-              window.top.location.href = targetUrl;
-            } else {
-              window.location.assign(targetUrl);
-            }
-          } catch (_) {
-            window.location.href = targetUrl;
-          }
-        }
       });
     });
 
@@ -945,20 +949,6 @@
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = 'SEND INQUIRY';
-      }
-    });
-
-    // 내부 페이지 이동은 항상 현재 창에서 실행
-    document.querySelectorAll('a[href]').forEach((link) => {
-      const href = link.getAttribute('href') || '';
-
-      if (
-        href.startsWith('#') ||
-        href.startsWith('/') ||
-        href.startsWith('https://jangjh7774-source.github.io/')
-      ) {
-        link.setAttribute('target', '_self');
-        link.removeAttribute('rel');
       }
     });
   </script>
