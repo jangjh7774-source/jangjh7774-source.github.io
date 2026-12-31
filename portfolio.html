@@ -1,12 +1,17 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
   <title>PORTFOLIO | ACE</title>
+  <meta name="description" content="ACE Alcoholic Liquors Co., Ltd. Product Portfolio. Wine, Whiskey & Cognac, Liqueur, Beer and Others." />
+  <link rel="canonical" href="https://jangjh7774-source.github.io/portfolio.html" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Gowun+Batang:wght@400&family=Noto+Sans+KR:wght@300;400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Gowun+Batang:wght@400&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet" />
 
   <style>
     :root {
@@ -46,7 +51,10 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Header */
+    button, input, select, textarea {
+      font: inherit;
+    }
+
     header {
       position: sticky;
       top: 0;
@@ -98,7 +106,6 @@
       background: rgba(94, 23, 47, 0.3);
     }
 
-    /* Title Area */
     .page-hero {
       padding: 86px 6% 48px;
       text-align: center;
@@ -122,7 +129,6 @@
       margin: 0 auto;
     }
 
-    /* Main Board */
     main {
       max-width: 960px;
       width: 100%;
@@ -131,36 +137,33 @@
       flex: 1;
     }
 
-    /* Category Filter Tabs */
-    .filter-tabs {
+    .category-filter {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
       gap: 8px;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
+      justify-content: center;
     }
 
     .filter-btn {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 0.82rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
+      padding: 8px 15px;
       background: transparent;
-      border: 1px solid var(--border-light);
       color: var(--text-muted);
-      padding: 8px 16px;
+      border: 1px solid var(--border-light);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.88rem;
+      letter-spacing: 0.08em;
       cursor: pointer;
       transition: all 0.25s ease;
     }
 
     .filter-btn:hover,
     .filter-btn.active {
-      background: var(--burgundy);
-      border-color: var(--burgundy-bright);
       color: var(--rose-white);
+      border-color: var(--burgundy-bright);
+      background: rgba(94, 23, 47, 0.35);
     }
 
-    /* Search Bar */
     .search-bar {
       display: flex;
       align-items: center;
@@ -181,7 +184,6 @@
       color: var(--rose-white);
       padding: 12px 40px 12px 16px;
       font-size: 0.92rem;
-      font-family: 'Noto Sans KR', sans-serif;
       outline: none;
       border-radius: 0;
       transition: border-color 0.25s ease;
@@ -213,10 +215,6 @@
       display: block;
     }
 
-    .search-clear:hover {
-      color: var(--rose-white);
-    }
-
     .search-count {
       font-family: 'Cormorant Garamond', serif;
       font-size: 0.84rem;
@@ -236,7 +234,6 @@
       display: flex;
     }
 
-    /* Accordion Board */
     .board {
       border-top: 1px solid var(--border-light);
     }
@@ -274,28 +271,15 @@
 
     .item-title-wrap {
       display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
+      align-items: baseline;
+      gap: 16px;
       min-width: 0;
       flex: 1;
     }
 
-    .item-cat {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 0.72rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: #e4c0cb;
-      border: 1px solid var(--border-subtle);
-      background: rgba(94, 23, 47, 0.22);
-      padding: 2px 9px;
-      flex-shrink: 0;
-    }
-
     .item-date {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       letter-spacing: 0.14em;
       color: var(--text-muted);
       flex-shrink: 0;
@@ -333,6 +317,34 @@
       display: block;
     }
 
+    .category-badge {
+      display: inline-block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      color: #d9a9b8;
+      border: 1px solid var(--border-subtle);
+      padding: 2px 9px;
+      margin-right: 8px;
+      white-space: nowrap;
+    }
+
+    .product-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      margin: 0 0 16px;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    .product-description {
+      color: #c4b3b8;
+      font-size: 0.88rem;
+      white-space: pre-wrap;
+      margin-bottom: 16px;
+    }
+
     .pdf-toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -360,6 +372,7 @@
       border: 1px solid var(--border-subtle);
       background: rgba(94, 23, 47, 0.25);
       padding: 6px 12px;
+      cursor: pointer;
     }
 
     .pdf-link-btn:hover {
@@ -374,9 +387,18 @@
       background: #140a0d;
     }
 
+    .pdf-loading {
+      text-align: center;
+      padding: 35px 10px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
     .item-admin-actions {
       display: none;
       justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 8px;
       margin-top: 14px;
     }
 
@@ -384,10 +406,8 @@
       display: flex;
     }
 
-    .delete-btn {
-      font-family: 'Cormorant Garamond', serif;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
+    .delete-btn,
+    .edit-btn {
       background: transparent;
       border: 1px solid rgba(168, 66, 99, 0.45);
       color: #d49aad;
@@ -396,12 +416,17 @@
       cursor: pointer;
     }
 
-    .delete-btn:hover {
+    .edit-btn {
+      border-color: var(--border-subtle);
+      color: var(--rose-white);
+    }
+
+    .delete-btn:hover,
+    .edit-btn:hover {
       background: rgba(94, 23, 47, 0.4);
       color: var(--rose-white);
     }
 
-    /* Footer */
     footer {
       border-top: 1px solid var(--border-light);
       padding: 44px 6%;
@@ -416,7 +441,6 @@
       letter-spacing: 0.2em;
     }
 
-    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -430,6 +454,7 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s ease;
+      overflow-y: auto;
     }
 
     .modal-backdrop.open {
@@ -444,6 +469,8 @@
       max-width: 480px;
       padding: 36px 28px;
       position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
     }
 
     .modal-close {
@@ -474,49 +501,60 @@
     }
 
     label {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 0.82rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
+      font-size: 0.8rem;
       color: var(--text-muted);
     }
 
     input[type="text"],
     input[type="password"],
     input[type="file"],
-    select {
+    select,
+    textarea {
       background: var(--bg-deep);
       border: 1px solid var(--border-light);
       color: var(--rose-white);
       padding: 12px 14px;
       font-size: 0.9rem;
-      font-family: 'Noto Sans KR', sans-serif;
       outline: none;
       width: 100%;
       border-radius: 0;
     }
 
+    select option {
+      background: var(--bg-deep);
+      color: var(--rose-white);
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
     input:focus,
-    select:focus {
+    select:focus,
+    textarea:focus {
       border-color: var(--burgundy-bright);
     }
 
     .submit-btn {
-      font-family: 'Cormorant Garamond', serif;
       width: 100%;
       margin-top: 6px;
       padding: 14px;
       background: var(--burgundy);
       border: 1px solid var(--burgundy-bright);
       color: var(--rose-white);
-      font-size: 0.88rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
+      font-size: 0.86rem;
+      letter-spacing: 0.18em;
       cursor: pointer;
     }
 
     .submit-btn:hover {
       background: var(--burgundy-bright);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.55;
+      cursor: wait;
     }
 
     .modal-msg {
@@ -525,38 +563,64 @@
       text-align: center;
       color: #d99aae;
       min-height: 1.1em;
+      white-space: pre-wrap;
+    }
+
+    .file-note {
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      margin-top: 4px;
     }
 
     @media (max-width: 768px) {
       .item-title-wrap {
         flex-direction: column;
-        align-items: flex-start;
-        gap: 6px;
+        gap: 4px;
       }
+
       .page-hero {
         padding: 72px 5% 36px;
       }
+
       main {
         padding: 16px 5% 80px;
       }
+
+      .category-filter {
+        justify-content: flex-start;
+      }
+
+      .filter-btn {
+        padding: 7px 10px;
+        font-size: 0.82rem;
+      }
+
       .search-bar {
         flex-wrap: wrap;
       }
+
       .search-count {
         width: 100%;
         text-align: right;
       }
+
       .pdf-frame {
         height: 58vh;
         min-height: 340px;
       }
+
+      .modal-box {
+        padding: 34px 20px 24px;
+      }
     }
   </style>
 </head>
+
 <body>
 
   <header>
     <a href="index.html" class="nav-brand">ACE</a>
+
     <div class="header-actions">
       <button type="button" class="header-btn" id="adminBtn">Admin</button>
       <button type="button" class="header-btn" id="closeWindowBtn">Close</button>
@@ -569,7 +633,8 @@
   </section>
 
   <main>
-    <div class="filter-tabs" role="tablist" aria-label="Portfolio categories">
+
+    <div class="category-filter" id="categoryFilter">
       <button type="button" class="filter-btn active" data-category="all">All</button>
       <button type="button" class="filter-btn" data-category="wine">Wine</button>
       <button type="button" class="filter-btn" data-category="whiskey">Whiskey &amp; Cognac</button>
@@ -584,11 +649,16 @@
           type="search"
           id="searchInput"
           class="search-input"
-          placeholder="Search title, category, PDF"
+          placeholder="Search product name, brand or PDF..."
           aria-label="Search portfolio"
           autocomplete="off"
         />
-        <button type="button" class="search-clear" id="searchClear" aria-label="Clear search">&times;</button>
+        <button
+          type="button"
+          class="search-clear"
+          id="searchClear"
+          aria-label="Clear search"
+        >&times;</button>
       </div>
       <span class="search-count" id="searchCount">0 ITEMS</span>
     </div>
@@ -598,7 +668,10 @@
       <button type="button" class="header-btn" id="logoutBtn">Logout</button>
     </div>
 
-    <div class="board" id="board"></div>
+    <div class="board" id="board">
+      <div class="empty-state">Loading portfolio...</div>
+    </div>
+
   </main>
 
   <footer>
@@ -610,25 +683,35 @@
     <div class="modal-box">
       <button type="button" class="modal-close" data-close="loginModal">&times;</button>
       <h2 class="modal-title">ADMIN</h2>
+
       <form id="loginForm">
         <div class="form-group">
-          <label for="adminPw">Password</label>
-          <input type="password" id="adminPw" required />
+          <label for="adminPw">ADMIN PASSWORD</label>
+          <input
+            type="password"
+            id="adminPw"
+            autocomplete="current-password"
+            placeholder="Enter admin password"
+            required
+          />
         </div>
-        <button type="submit" class="submit-btn">Login</button>
+
+        <button type="submit" class="submit-btn" id="loginSubmitBtn">LOGIN</button>
         <p class="modal-msg" id="loginMsg"></p>
       </form>
     </div>
   </div>
 
-  <!-- Upload Portfolio PDF Modal -->
+  <!-- Upload / Edit Product Modal -->
   <div class="modal-backdrop" id="uploadModal" aria-hidden="true">
     <div class="modal-box">
       <button type="button" class="modal-close" data-close="uploadModal">&times;</button>
-      <h2 class="modal-title">UPLOAD PDF</h2>
+      <h2 class="modal-title" id="uploadModalTitle">UPLOAD PDF</h2>
+
       <form id="uploadForm">
+
         <div class="form-group">
-          <label for="pdfCategory">Category</label>
+          <label for="pdfCategory">CATEGORY</label>
           <select id="pdfCategory" required>
             <option value="wine">Wine</option>
             <option value="whiskey">Whiskey &amp; Cognac</option>
@@ -637,372 +720,863 @@
             <option value="others">Others</option>
           </select>
         </div>
+
         <div class="form-group">
-          <label for="pdfTitle">Title</label>
-          <input type="text" id="pdfTitle" required />
+          <label for="pdfTitle">PRODUCT NAME</label>
+          <input
+            type="text"
+            id="pdfTitle"
+            placeholder="Product name"
+            required
+          />
         </div>
+
         <div class="form-group">
-          <label for="pdfFile">PDF File</label>
-          <input type="file" id="pdfFile" accept="application/pdf,.pdf" required />
+          <label for="pdfBrand">BRAND</label>
+          <input type="text" id="pdfBrand" placeholder="Brand" />
         </div>
-        <button type="submit" class="submit-btn" id="uploadSubmitBtn">Submit</button>
+
+        <div class="form-group">
+          <label for="pdfOrigin">ORIGIN</label>
+          <input type="text" id="pdfOrigin" placeholder="Country of origin" />
+        </div>
+
+        <div class="form-group">
+          <label for="pdfVolume">VOLUME</label>
+          <input type="text" id="pdfVolume" placeholder="Example: 700ml" />
+        </div>
+
+        <div class="form-group">
+          <label for="pdfCode">PRODUCT CODE</label>
+          <input type="text" id="pdfCode" placeholder="Optional product code" />
+        </div>
+
+        <div class="form-group">
+          <label for="pdfDescription">DESCRIPTION</label>
+          <textarea id="pdfDescription" placeholder="Product description"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="pdfFile">PDF FILE</label>
+          <input
+            type="file"
+            id="pdfFile"
+            accept="application/pdf,.pdf"
+          />
+          <p class="file-note">PDF only · Maximum 25MB</p>
+        </div>
+
+        <button type="submit" class="submit-btn" id="uploadSubmitBtn">SUBMIT</button>
         <p class="modal-msg" id="uploadMsg"></p>
+
       </form>
     </div>
   </div>
 
   <script>
-    const ADMIN_PW = 'aceace10280';
-    const DB_NAME = 'ace_portfolio_db';
-    const STORE_NAME = 'pdfs';
+    // API connection
+    const API_BASE = "https://ace-api.jangjh7774.workers.dev";
+    const TOKEN_KEY = "ace_admin_token";
 
     const CATEGORIES = {
-      wine: { label: 'Wine', aliases: ['wine', '와인'] },
-      whiskey: { label: 'Whiskey & Cognac', aliases: ['whiskey', 'cognac', '위스키', '꼬냑'] },
-      liqueur: { label: 'Liqueur', aliases: ['liqueur', '리큐류', '리큐르'] },
-      beer: { label: 'Beer', aliases: ['beer', '맥주'] },
-      others: { label: 'Others', aliases: ['others', 'other', '기타주류', '기타'] }
+      wine: "Wine",
+      whiskey: "Whiskey & Cognac",
+      liqueur: "Liqueur",
+      beer: "Beer",
+      others: "Others"
     };
 
-    const board = document.getElementById('board');
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const searchInput = document.getElementById('searchInput');
-    const searchClear = document.getElementById('searchClear');
-    const searchCount = document.getElementById('searchCount');
-    const adminBtn = document.getElementById('adminBtn');
-    const adminBar = document.getElementById('adminBar');
-    const openUploadBtn = document.getElementById('openUploadBtn');
-    const logoutBtn = document.getElementById('logoutBtn');
-    const loginModal = document.getElementById('loginModal');
-    const uploadModal = document.getElementById('uploadModal');
-    const loginForm = document.getElementById('loginForm');
-    const uploadForm = document.getElementById('uploadForm');
-    const loginMsg = document.getElementById('loginMsg');
-    const uploadMsg = document.getElementById('uploadMsg');
+    const board = document.getElementById("board");
+    const searchInput = document.getElementById("searchInput");
+    const searchClear = document.getElementById("searchClear");
+    const searchCount = document.getElementById("searchCount");
 
-    let isAdmin = sessionStorage.getItem('ace_admin') === '1';
-    let activeCategory = 'all';
+    const adminBtn = document.getElementById("adminBtn");
+    const adminBar = document.getElementById("adminBar");
+    const openUploadBtn = document.getElementById("openUploadBtn");
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    const loginModal = document.getElementById("loginModal");
+    const uploadModal = document.getElementById("uploadModal");
+
+    const loginForm = document.getElementById("loginForm");
+    const uploadForm = document.getElementById("uploadForm");
+
+    const loginMsg = document.getElementById("loginMsg");
+    const uploadMsg = document.getElementById("uploadMsg");
+
+    const uploadSubmitBtn = document.getElementById("uploadSubmitBtn");
+
+    let adminToken = sessionStorage.getItem(TOKEN_KEY) || "";
+    let isAdmin = false;
     let allItems = [];
+    let activeCategory = "all";
     let activeBlobUrls = new Map();
+    let editingProductId = null;
 
-    function normalizeCategory(raw) {
-      if (raw && CATEGORIES[raw]) return raw;
-      return 'others';
-    }
+    // API request
+    async function apiFetch(path, options = {}, token = adminToken) {
+      const headers = new Headers(options.headers || {});
 
-    function openDB() {
-      return new Promise((resolve, reject) => {
-        const req = indexedDB.open(DB_NAME, 1);
-        req.onupgradeneeded = () => {
-          const db = req.result;
-          if (!db.objectStoreNames.contains(STORE_NAME)) {
-            db.createObjectStore(STORE_NAME, { keyPath: 'id' });
-          }
-        };
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error);
+      if (token) {
+        headers.set("Authorization", `Bearer ${token}`);
+      }
+
+      const response = await fetch(`${API_BASE}${path}`, {
+        ...options,
+        headers
       });
+
+      const contentType = response.headers.get("content-type") || "";
+
+      if (!contentType.includes("application/json")) {
+        if (!response.ok) {
+          throw new Error(`Server error (${response.status})`);
+        }
+        return response;
+      }
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || `Request failed (${response.status})`);
+      }
+
+      return data;
     }
 
-    async function getAllItems() {
-      const db = await openDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, 'readonly');
-        const req = tx.objectStore(STORE_NAME).getAll();
-        req.onsuccess = () => {
-          const rows = (req.result || []).sort((a, b) => b.id - a.id);
-          resolve(rows);
-        };
-        req.onerror = () => reject(req.error);
-      });
+    // HTML escaping
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[ch]);
     }
 
-    async function addItem(record) {
-      const db = await openDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, 'readwrite');
-        tx.objectStore(STORE_NAME).put(record);
-        tx.oncomplete = () => resolve();
-        tx.onerror = () => reject(tx.error);
-      });
-    }
+    // Date formatting
+    function formatDate(value) {
+      if (!value) return "";
 
-    async function deleteItem(id) {
-      const db = await openDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, 'readwrite');
-        tx.objectStore(STORE_NAME).delete(id);
-        tx.oncomplete = () => resolve();
-        tx.onerror = () => reject(tx.error);
-      });
-    }
+      const date = new Date(
+        String(value).includes("T")
+          ? value
+          : String(value).replace(" ", "T") + "Z"
+      );
 
-    function formatDate(date) {
+      if (Number.isNaN(date.getTime())) return "";
+
       const y = date.getFullYear();
-      const m = String(date.getMonth() + 1).padStart(2, '0');
-      const d = String(date.getDate()).padStart(2, '0');
+      const m = String(date.getMonth() + 1).padStart(2, "0");
+      const d = String(date.getDate()).padStart(2, "0");
+
       return `${y}.${m}.${d}`;
     }
 
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, (ch) => ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#39;'
-      }[ch]));
-    }
-
+    // Release PDF object URLs
     function cleanupBlobUrls() {
       activeBlobUrls.forEach((url) => URL.revokeObjectURL(url));
       activeBlobUrls.clear();
     }
 
+    // Admin UI
     function updateAdminUI() {
-      document.body.classList.toggle('is-admin', isAdmin);
-      adminBar.classList.toggle('active', isAdmin);
-      adminBtn.style.display = isAdmin ? 'none' : 'inline-block';
+      document.body.classList.toggle("is-admin", isAdmin);
+      adminBar.classList.toggle("active", isAdmin);
+      adminBtn.style.display = isAdmin ? "none" : "inline-block";
     }
 
+    // Load product list
+    async function loadProducts() {
+      board.innerHTML = '<div class="empty-state">Loading portfolio...</div>';
+
+      try {
+        const path = isAdmin
+          ? "/api/admin/products"
+          : "/api/products";
+
+        const result = await apiFetch(path);
+
+        allItems = Array.isArray(result.products)
+          ? result.products
+          : [];
+
+        renderItems();
+
+      } catch (error) {
+        console.error(error);
+
+        board.innerHTML = `
+          <div class="empty-state">
+            Unable to load portfolio.<br />
+            Please refresh the page.
+          </div>
+        `;
+      }
+    }
+
+    // Search and category filter
     function getFilteredItems() {
       const q = searchInput.value.trim().toLowerCase();
-      searchClear.classList.toggle('visible', q.length > 0);
+
+      searchClear.classList.toggle("visible", q.length > 0);
 
       return allItems.filter((item) => {
-        const catKey = normalizeCategory(item.category);
-        if (activeCategory !== 'all' && catKey !== activeCategory) return false;
-        if (!q) return true;
+        const categoryMatch =
+          activeCategory === "all" ||
+          item.category === activeCategory;
 
-        const catMeta = CATEGORIES[catKey];
-        const title = (item.title || '').toLowerCase();
-        const fileName = (item.fileName || '').toLowerCase();
-        const date = (item.date || '').toLowerCase();
-        const aliasMatch = catMeta.aliases.some((alias) => alias.toLowerCase().includes(q) || q.includes(alias.toLowerCase()));
-        return title.includes(q) || fileName.includes(q) || date.includes(q) || aliasMatch;
+        const searchable = [
+          item.product_name,
+          item.brand,
+          item.category,
+          item.origin,
+          item.volume,
+          item.product_code,
+          item.description,
+          item.original_filename
+        ].join(" ").toLowerCase();
+
+        return categoryMatch && searchable.includes(q);
       });
     }
 
+    // Render portfolio list
     function renderItems() {
       cleanupBlobUrls();
+
       const items = getFilteredItems();
-      searchCount.textContent = `${items.length} ITEM${items.length === 1 ? '' : 'S'}`;
+
+      searchCount.textContent =
+        `${items.length} ITEM${items.length === 1 ? "" : "S"}`;
 
       if (allItems.length === 0) {
-        board.innerHTML = '<div class="empty-state">No portfolio items.</div>';
+        board.innerHTML = `
+          <div class="empty-state">
+            No portfolio items registered.
+          </div>
+        `;
         return;
       }
 
       if (items.length === 0) {
-        board.innerHTML = '<div class="empty-state">No matching items.</div>';
+        board.innerHTML = `
+          <div class="empty-state">
+            No matching products found.
+          </div>
+        `;
         return;
       }
 
       board.innerHTML = items.map((item) => {
-        const catKey = normalizeCategory(item.category);
-        const catLabel = CATEGORIES[catKey].label;
+        const category = CATEGORIES[item.category] || "Others";
+        const date = formatDate(item.created_at);
+        const hasFile = Boolean(item.original_filename);
+
         return `
-          <article class="item" data-id="${item.id}">
+          <article class="item" data-id="${Number(item.id)}">
+
             <button type="button" class="item-header">
               <span class="item-title-wrap">
-                <span class="item-cat">${escapeHtml(catLabel)}</span>
-                <span class="item-date">${escapeHtml(item.date)}</span>
-                <span class="item-title">${escapeHtml(item.title)}</span>
+                <span class="item-date">${escapeHtml(date)}</span>
+                <span class="item-title">
+                  <span class="category-badge">${escapeHtml(category)}</span>
+                  ${escapeHtml(item.product_name)}
+                </span>
               </span>
+
               <span class="item-toggle">+</span>
             </button>
+
             <div class="item-body-wrap">
+
+              <div class="product-info">
+                ${item.brand ? `<span>Brand: ${escapeHtml(item.brand)}</span>` : ""}
+                ${item.origin ? `<span>Origin: ${escapeHtml(item.origin)}</span>` : ""}
+                ${item.volume ? `<span>Volume: ${escapeHtml(item.volume)}</span>` : ""}
+                ${item.product_code ? `<span>Code: ${escapeHtml(item.product_code)}</span>` : ""}
+              </div>
+
+              ${item.description ? `
+                <div class="product-description">${escapeHtml(item.description)}</div>
+              ` : ""}
+
               <div class="pdf-toolbar">
-                <span>${escapeHtml(item.fileName || 'document.pdf')}</span>
+                <span>${escapeHtml(item.original_filename || "PDF not registered")}</span>
+
                 <div class="pdf-actions">
-                  <a class="pdf-link-btn" data-open-pdf="${item.id}" target="_blank" rel="noopener">Open</a>
-                  <a class="pdf-link-btn" data-download-pdf="${item.id}" download="${escapeHtml(item.fileName || 'portfolio.pdf')}">Download</a>
+                  ${hasFile ? `
+                    <a
+                      class="pdf-link-btn"
+                      href="#"
+                      data-open-pdf="${Number(item.id)}"
+                      target="_blank"
+                      rel="noopener"
+                    >Open PDF</a>
+
+                    <a
+                      class="pdf-link-btn"
+                      href="#"
+                      data-download-pdf="${Number(item.id)}"
+                      download="${escapeHtml(item.original_filename)}"
+                    >Download</a>
+                  ` : ""}
                 </div>
               </div>
-              <div class="pdf-slot" data-slot="${item.id}"></div>
-              <div class="item-admin-actions">
-                <button type="button" class="delete-btn" data-delete="${item.id}">Delete</button>
+
+              <div class="pdf-slot" data-slot="${Number(item.id)}">
+                ${hasFile
+                  ? '<div class="pdf-loading">Open this item to view the PDF.</div>'
+                  : '<div class="pdf-loading">No PDF file registered.</div>'
+                }
               </div>
+
+              <div class="item-admin-actions">
+                <button
+                  type="button"
+                  class="edit-btn"
+                  data-edit="${Number(item.id)}"
+                >Edit</button>
+
+                <button
+                  type="button"
+                  class="delete-btn"
+                  data-delete="${Number(item.id)}"
+                >Delete</button>
+              </div>
+
             </div>
           </article>
         `;
-      }).join('');
+      }).join("");
 
-      const itemMap = new Map(items.map((it) => [String(it.id), it]));
+      bindItemEvents(items);
+    }
 
-      board.querySelectorAll('.item-header').forEach((headerBtn) => {
-        headerBtn.addEventListener('click', () => {
-          const itemEl = headerBtn.closest('.item');
-          const id = String(itemEl.dataset.id);
-          const wasOpen = itemEl.classList.contains('open');
+    // PDF loading
+    async function loadPdf(productId, itemElement) {
+      const slot = itemElement.querySelector(".pdf-slot");
+      const openLink = itemElement.querySelector("[data-open-pdf]");
+      const downloadLink = itemElement.querySelector("[data-download-pdf]");
 
-          board.querySelectorAll('.item.open').forEach((el) => {
-            el.classList.remove('open');
-            const slot = el.querySelector('.pdf-slot');
-            if (slot) slot.innerHTML = '';
+      if (!slot) return;
+
+      slot.innerHTML = '<div class="pdf-loading">Loading PDF...</div>';
+
+      try {
+        const response = await fetch(
+          `${API_BASE}/api/products/${productId}/file`
+        );
+
+        if (!response.ok) {
+          throw new Error("PDF could not be loaded.");
+        }
+
+        const blob = await response.blob();
+        const blobUrl = URL.createObjectURL(blob);
+
+        const oldUrl = activeBlobUrls.get(String(productId));
+
+        if (oldUrl) {
+          URL.revokeObjectURL(oldUrl);
+        }
+
+        activeBlobUrls.set(String(productId), blobUrl);
+
+        slot.innerHTML = `
+          <iframe
+            class="pdf-frame"
+            src="${blobUrl}#view=FitH"
+            title="Product PDF"
+          ></iframe>
+        `;
+
+        if (openLink) {
+          openLink.href = blobUrl;
+        }
+
+        if (downloadLink) {
+          downloadLink.href = blobUrl;
+        }
+
+      } catch (error) {
+        console.error(error);
+
+        slot.innerHTML = `
+          <div class="pdf-loading">
+            Unable to display this PDF.<br />
+            Please try again.
+          </div>
+        `;
+      }
+    }
+
+    // Bind product item events
+    function bindItemEvents(items) {
+      const itemMap = new Map(
+        items.map((item) => [String(item.id), item])
+      );
+
+      board.querySelectorAll(".item-header").forEach((headerBtn) => {
+        headerBtn.addEventListener("click", async () => {
+          const itemElement = headerBtn.closest(".item");
+          const id = String(itemElement.dataset.id);
+          const wasOpen = itemElement.classList.contains("open");
+
+          board.querySelectorAll(".item.open").forEach((element) => {
+            element.classList.remove("open");
+
+            const slot = element.querySelector(".pdf-slot");
+
+            if (slot) {
+              const oldId = String(element.dataset.id);
+              const oldUrl = activeBlobUrls.get(oldId);
+
+              if (oldUrl) {
+                URL.revokeObjectURL(oldUrl);
+                activeBlobUrls.delete(oldId);
+              }
+
+              const record = itemMap.get(oldId);
+
+              if (slot && record?.original_filename) {
+                slot.innerHTML = `
+                  <div class="pdf-loading">
+                    Open this item to view the PDF.
+                  </div>
+                `;
+              }
+            }
           });
 
-          if (!wasOpen) {
-            const record = itemMap.get(id);
-            if (!record || !record.blob) return;
+          if (wasOpen) return;
 
-            let url = activeBlobUrls.get(id);
-            if (!url) {
-              url = URL.createObjectURL(record.blob);
-              activeBlobUrls.set(id, url);
-            }
+          itemElement.classList.add("open");
 
-            const openLink = itemEl.querySelector(`[data-open-pdf="${id}"]`);
-            const dlLink = itemEl.querySelector(`[data-download-pdf="${id}"]`);
-            if (openLink) openLink.href = url;
-            if (dlLink) dlLink.href = url;
+          const record = itemMap.get(id);
 
-            const slot = itemEl.querySelector('.pdf-slot');
-            slot.innerHTML = `<iframe class="pdf-frame" src="${url}#view=FitH" title="${escapeHtml(record.title)}"></iframe>`;
-            itemEl.classList.add('open');
+          if (record && record.original_filename) {
+            await loadPdf(Number(id), itemElement);
           }
         });
       });
 
-      board.querySelectorAll('.delete-btn').forEach((delBtn) => {
-        delBtn.addEventListener('click', async (e) => {
-          e.stopPropagation();
-          if (!isAdmin) return;
-          if (!confirm('Delete this item?')) return;
-          const id = Number(delBtn.dataset.delete);
-          const oldUrl = activeBlobUrls.get(String(id));
-          if (oldUrl) {
-            URL.revokeObjectURL(oldUrl);
-            activeBlobUrls.delete(String(id));
+      board.querySelectorAll("[data-open-pdf]").forEach((link) => {
+        link.addEventListener("click", async (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+
+          const id = Number(link.dataset.openPdf);
+          const itemElement = link.closest(".item");
+
+          if (!itemElement) return;
+
+          if (!activeBlobUrls.has(String(id))) {
+            await loadPdf(id, itemElement);
           }
-          await deleteItem(id);
-          allItems = await getAllItems();
-          renderItems();
+
+          const blobUrl = activeBlobUrls.get(String(id));
+
+          if (blobUrl) {
+            window.open(blobUrl, "_blank", "noopener");
+          }
+        });
+      });
+
+      board.querySelectorAll("[data-download-pdf]").forEach((link) => {
+        link.addEventListener("click", async (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+
+          const id = Number(link.dataset.downloadPdf);
+          const itemElement = link.closest(".item");
+
+          if (!itemElement) return;
+
+          if (!activeBlobUrls.has(String(id))) {
+            await loadPdf(id, itemElement);
+          }
+
+          const blobUrl = activeBlobUrls.get(String(id));
+
+          if (blobUrl) {
+            const download = document.createElement("a");
+            download.href = blobUrl;
+            download.download = link.download || "product.pdf";
+            document.body.appendChild(download);
+            download.click();
+            download.remove();
+          }
+        });
+      });
+
+      board.querySelectorAll("[data-edit]").forEach((button) => {
+        button.addEventListener("click", (event) => {
+          event.stopPropagation();
+
+          if (!isAdmin) return;
+
+          const item = itemMap.get(String(button.dataset.edit));
+
+          if (item) {
+            openEditModal(item);
+          }
+        });
+      });
+
+      board.querySelectorAll("[data-delete]").forEach((button) => {
+        button.addEventListener("click", async (event) => {
+          event.stopPropagation();
+
+          if (!isAdmin) return;
+
+          const id = Number(button.dataset.delete);
+
+          if (!confirm(
+            "Delete this product and its connected PDF permanently?"
+          )) {
+            return;
+          }
+
+          button.disabled = true;
+
+          try {
+            await apiFetch(`/api/admin/products/${id}`, {
+              method: "DELETE"
+            });
+
+            const oldUrl = activeBlobUrls.get(String(id));
+
+            if (oldUrl) {
+              URL.revokeObjectURL(oldUrl);
+              activeBlobUrls.delete(String(id));
+            }
+
+            await loadProducts();
+
+          } catch (error) {
+            alert(error.message);
+            button.disabled = false;
+          }
         });
       });
     }
 
-    filterButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        filterButtons.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        activeCategory = btn.dataset.category;
+    // Category filter events
+    document.querySelectorAll(".filter-btn").forEach((button) => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((btn) => {
+          btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+        activeCategory = button.dataset.category;
+
         renderItems();
       });
     });
 
-    searchInput.addEventListener('input', renderItems);
-    searchClear.addEventListener('click', () => {
-      searchInput.value = '';
+    searchInput.addEventListener("input", renderItems);
+
+    searchClear.addEventListener("click", () => {
+      searchInput.value = "";
       renderItems();
       searchInput.focus();
     });
 
-    function openModal(el) {
-      el.classList.add('open');
-      el.setAttribute('aria-hidden', 'false');
-    }
-    function closeModal(el) {
-      el.classList.remove('open');
-      el.setAttribute('aria-hidden', 'true');
+    // Modal controls
+    function openModal(element) {
+      element.classList.add("open");
+      element.setAttribute("aria-hidden", "false");
     }
 
-    document.querySelectorAll('[data-close]').forEach((btn) => {
-      btn.addEventListener('click', () => closeModal(document.getElementById(btn.dataset.close)));
-    });
+    function closeModal(element) {
+      element.classList.remove("open");
+      element.setAttribute("aria-hidden", "true");
+    }
 
-    [loginModal, uploadModal].forEach((modal) => {
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) closeModal(modal);
+    document.querySelectorAll("[data-close]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const modal = document.getElementById(button.dataset.close);
+        closeModal(modal);
       });
     });
 
-    adminBtn.addEventListener('click', () => {
-      loginMsg.textContent = '';
-      openModal(loginModal);
-      setTimeout(() => document.getElementById('adminPw').focus(), 50);
+    [loginModal, uploadModal].forEach((modal) => {
+      modal.addEventListener("click", (event) => {
+        if (event.target === modal) {
+          closeModal(modal);
+        }
+      });
     });
 
-    loginForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const pw = document.getElementById('adminPw').value;
-      if (pw === ADMIN_PW) {
+    // Admin login
+    adminBtn.addEventListener("click", () => {
+      loginMsg.textContent = "";
+      openModal(loginModal);
+
+      setTimeout(() => {
+        document.getElementById("adminPw").focus();
+      }, 50);
+    });
+
+    loginForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const password = document.getElementById("adminPw").value.trim();
+      const submitButton = document.getElementById("loginSubmitBtn");
+
+      if (!password) return;
+
+      submitButton.disabled = true;
+      loginMsg.textContent = "Authenticating...";
+
+      try {
+        const result = await apiFetch(
+          "/api/admin/auth",
+          { method: "POST" },
+          password
+        );
+
+        if (!result.success || !result.authenticated) {
+          throw new Error("Authentication failed.");
+        }
+
+        adminToken = password;
+        sessionStorage.setItem(TOKEN_KEY, adminToken);
+
         isAdmin = true;
-        sessionStorage.setItem('ace_admin', '1');
         updateAdminUI();
-        closeModal(loginModal);
+
         loginForm.reset();
-      } else {
-        loginMsg.textContent = 'Invalid password.';
+        closeModal(loginModal);
+
+        await loadProducts();
+
+      } catch (error) {
+        loginMsg.textContent =
+          "Login failed. Please check your admin password.";
+      } finally {
+        submitButton.disabled = false;
       }
     });
 
-    logoutBtn.addEventListener('click', () => {
+    // Admin logout
+    logoutBtn.addEventListener("click", () => {
       isAdmin = false;
-      sessionStorage.removeItem('ace_admin');
+      adminToken = "";
+
+      sessionStorage.removeItem(TOKEN_KEY);
+
+      cleanupBlobUrls();
       updateAdminUI();
+
+      loadProducts();
     });
 
-    openUploadBtn.addEventListener('click', () => {
+    // Open new product modal
+    openUploadBtn.addEventListener("click", () => {
       if (!isAdmin) return;
-      uploadMsg.textContent = '';
-      document.getElementById('pdfCategory').value = activeCategory === 'all' ? 'wine' : activeCategory;
+
+      editingProductId = null;
+
+      uploadForm.reset();
+
+      document.getElementById("uploadModalTitle").textContent = "UPLOAD PDF";
+      uploadSubmitBtn.textContent = "SUBMIT";
+
+      document.getElementById("pdfFile").required = true;
+
+      uploadMsg.textContent = "";
+
       openModal(uploadModal);
-      setTimeout(() => document.getElementById('pdfTitle').focus(), 50);
     });
 
-    uploadForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!isAdmin) return;
+    // Open edit product modal
+    function openEditModal(item) {
+      editingProductId = Number(item.id);
 
-      const category = normalizeCategory(document.getElementById('pdfCategory').value);
-      const title = document.getElementById('pdfTitle').value.trim();
-      const fileInput = document.getElementById('pdfFile');
-      const file = fileInput.files && fileInput.files[0];
+      uploadForm.reset();
 
-      if (!title || !file) return;
-      const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
-      if (!isPdf) {
-        uploadMsg.textContent = 'PDF only.';
+      document.getElementById("uploadModalTitle").textContent = "EDIT PRODUCT";
+      uploadSubmitBtn.textContent = "SAVE CHANGES";
+
+      document.getElementById("pdfCategory").value =
+        item.category || "others";
+
+      document.getElementById("pdfTitle").value =
+        item.product_name || "";
+
+      document.getElementById("pdfBrand").value =
+        item.brand || "";
+
+      document.getElementById("pdfOrigin").value =
+        item.origin || "";
+
+      document.getElementById("pdfVolume").value =
+        item.volume || "";
+
+      document.getElementById("pdfCode").value =
+        item.product_code || "";
+
+      document.getElementById("pdfDescription").value =
+        item.description || "";
+
+      document.getElementById("pdfFile").required = false;
+
+      uploadMsg.textContent =
+        "Select a new PDF only if you want to replace the existing file.";
+
+      openModal(uploadModal);
+    }
+
+    // Create / edit product and upload PDF
+    uploadForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      if (!isAdmin || !adminToken) return;
+
+      const productName =
+        document.getElementById("pdfTitle").value.trim();
+
+      const fileInput = document.getElementById("pdfFile");
+      const file = fileInput.files?.[0] || null;
+
+      if (!productName) {
+        uploadMsg.textContent = "Please enter a product name.";
         return;
       }
 
-      const submitBtn = document.getElementById('uploadSubmitBtn');
-      submitBtn.disabled = true;
-      uploadMsg.textContent = 'Saving...';
+      if (!editingProductId && !file) {
+        uploadMsg.textContent = "Please select a PDF file.";
+        return;
+      }
+
+      if (file) {
+        const isPdf =
+          file.type === "application/pdf" ||
+          /\.pdf$/i.test(file.name);
+
+        if (!isPdf) {
+          uploadMsg.textContent = "PDF files only.";
+          return;
+        }
+
+        if (file.size > 25 * 1024 * 1024) {
+          uploadMsg.textContent = "The PDF must be 25MB or smaller.";
+          return;
+        }
+      }
+
+      const product = {
+        product_name: productName,
+        category: document.getElementById("pdfCategory").value,
+        brand: document.getElementById("pdfBrand").value.trim(),
+        origin: document.getElementById("pdfOrigin").value.trim(),
+        volume: document.getElementById("pdfVolume").value.trim(),
+        product_code: document.getElementById("pdfCode").value.trim(),
+        description: document.getElementById("pdfDescription").value.trim()
+      };
+
+      uploadSubmitBtn.disabled = true;
+      uploadMsg.textContent = "Saving product...";
 
       try {
-        await addItem({
-          id: Date.now(),
-          date: formatDate(new Date()),
-          category,
-          title,
-          fileName: file.name,
-          blob: file
-        });
+        let productId = editingProductId;
+
+        if (editingProductId) {
+          await apiFetch(`/api/admin/products/${editingProductId}`, {
+            method: "PUT",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify(product)
+          });
+
+        } else {
+          const result = await apiFetch("/api/admin/products", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify(product)
+          });
+
+          productId = result.product_id;
+
+          if (!productId) {
+            throw new Error("Product ID was not returned.");
+          }
+        }
+
+        // Upload or replace PDF
+        if (file) {
+          uploadMsg.textContent = "Uploading PDF...";
+
+          const formData = new FormData();
+          formData.append("file", file);
+
+          await apiFetch(
+            `/api/admin/products/${productId}/file`,
+            {
+              method: "POST",
+              body: formData
+            }
+          );
+        }
+
+        uploadMsg.textContent = "Saved successfully.";
+
         uploadForm.reset();
         closeModal(uploadModal);
-        allItems = await getAllItems();
-        renderItems();
-      } catch {
-        uploadMsg.textContent = 'Save failed.';
+
+        editingProductId = null;
+
+        await loadProducts();
+
+      } catch (error) {
+        console.error(error);
+
+        uploadMsg.textContent =
+          `Error: ${error.message}`;
+
       } finally {
-        submitBtn.disabled = false;
+        uploadSubmitBtn.disabled = false;
       }
     });
 
-    document.getElementById('closeWindowBtn').addEventListener('click', () => {
-      window.close();
-      setTimeout(() => {
-        if (!window.closed) window.location.href = 'index.html';
-      }, 120);
+    // Close button
+    document.getElementById("closeWindowBtn").addEventListener("click", () => {
+      window.location.href = "index.html";
     });
 
-    updateAdminUI();
-    getAllItems().then((rows) => {
-      allItems = rows;
-      renderItems();
-    });
+    // Restore admin session and initialize
+    async function initialize() {
+      if (adminToken) {
+        try {
+          const result = await apiFetch(
+            "/api/admin/auth",
+            { method: "POST" },
+            adminToken
+          );
+
+          isAdmin = Boolean(result.success && result.authenticated);
+
+        } catch {
+          isAdmin = false;
+          adminToken = "";
+          sessionStorage.removeItem(TOKEN_KEY);
+        }
+      }
+
+      updateAdminUI();
+      await loadProducts();
+    }
+
+    initialize();
   </script>
+
 </body>
 </html>
