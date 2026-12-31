@@ -5,21 +5,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
-  <title>공지사항 | 에이스주산</title>
-
-  <meta name="description" content="에이스주산의 공지사항입니다. 수입주류 및 특정주류 전문 B2B 도매 업무와 관련한 제품 입고, 취급 품목, 영업 및 운영 안내를 확인하실 수 있습니다." />
-
+  <title>NOTICE | 에이스주산 (EST. 2005)</title>
+  <meta name="description" content="합자회사 에이스주산의 공지사항을 확인하세요." />
   <link rel="canonical" href="https://jangjh7774-source.github.io/notices.html" />
-
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="에이스주산" />
-  <meta property="og:title" content="공지사항 | 에이스주산" />
-  <meta property="og:description" content="에이스주산의 수입주류·특정주류 B2B 도매 관련 소식과 영업 안내를 전하는 공간입니다." />
+  <meta property="og:title" content="NOTICE | 에이스주산" />
+  <meta property="og:description" content="합자회사 에이스주산 공지사항" />
   <meta property="og:url" content="https://jangjh7774-source.github.io/notices.html" />
+  <meta property="og:type" content="website" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Gowun+Batang:wght@400&family=Noto+Sans+KR:wght@300;400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Gowun+Batang:wght@400&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet" />
 
   <style>
     :root {
@@ -59,7 +55,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Header */
     header {
       position: sticky;
       top: 0;
@@ -111,7 +106,6 @@
       background: rgba(94, 23, 47, 0.3);
     }
 
-    /* Title Area */
     .page-hero {
       padding: 86px 6% 48px;
       text-align: center;
@@ -135,7 +129,6 @@
       margin: 0 auto;
     }
 
-    /* Main Board */
     main {
       max-width: 900px;
       width: 100%;
@@ -144,67 +137,24 @@
       flex: 1;
     }
 
-    /* Notice Introduction */
-    .notice-intro {
-      padding: 30px 4px 34px;
-      text-align: center;
-      border-bottom: 1px solid var(--border-light);
-    }
-
-    .notice-intro h2 {
-      font-family: 'Gowun Batang', serif;
-      font-size: 1.18rem;
-      font-weight: 400;
-      letter-spacing: 0.04em;
-      margin-bottom: 13px;
-      color: var(--rose-white);
-    }
-
-    .notice-intro p {
-      max-width: 660px;
-      margin: 0 auto;
-      color: #b9a7ad;
-      font-size: 0.9rem;
-      word-break: keep-all;
-    }
-
-    .notice-contact {
-      margin-top: 17px !important;
-      color: var(--text-muted) !important;
-      font-size: 0.82rem !important;
-      letter-spacing: 0.03em;
-    }
-
-    .notice-contact a {
-      color: #d6c5ca;
-      text-decoration: none;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .notice-contact a:hover {
-      color: var(--rose-white);
-      border-color: var(--burgundy-bright);
-    }
-
     .admin-bar {
       display: none;
       justify-content: flex-end;
       gap: 10px;
-      margin: 20px 0;
+      margin-bottom: 20px;
     }
 
     .admin-bar.active {
       display: flex;
     }
 
-    /* Accordion Board */
     .board {
       border-top: 1px solid var(--border-light);
     }
 
     .empty-state {
       text-align: center;
-      padding: 52px 20px;
+      padding: 72px 20px;
       color: var(--text-muted);
       font-size: 0.9rem;
       border-bottom: 1px solid var(--border-light);
@@ -314,7 +264,6 @@
       color: var(--rose-white);
     }
 
-    /* Footer */
     footer {
       border-top: 1px solid var(--border-light);
       padding: 44px 6%;
@@ -329,7 +278,6 @@
       letter-spacing: 0.2em;
     }
 
-    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -391,7 +339,8 @@
       color: var(--text-muted);
     }
 
-    input, textarea {
+    input,
+    textarea {
       background: var(--bg-deep);
       border: 1px solid var(--border-light);
       color: var(--rose-white);
@@ -402,7 +351,8 @@
       width: 100%;
     }
 
-    input:focus, textarea:focus {
+    input:focus,
+    textarea:focus {
       border-color: var(--burgundy-bright);
     }
 
@@ -448,16 +398,11 @@
       main {
         padding: 16px 5% 80px;
       }
-
-      .notice-intro {
-        padding: 26px 2px 30px;
-      }
     }
   </style>
 </head>
 
 <body>
-
   <header>
     <a href="index.html" class="nav-brand">ACE</a>
 
@@ -473,39 +418,21 @@
   </section>
 
   <main>
-
-    <!-- 검색엔진과 방문자를 위한 공지사항 안내 -->
-    <section class="notice-intro" aria-labelledby="noticeIntroTitle">
-      <h2 id="noticeIntroTitle">에이스주산 공지사항</h2>
-
-      <p>
-        에이스주산의 공지사항 페이지입니다.
-        수입주류 및 특정주류 전문 B2B 도매 업무와 관련한
-        제품 입고, 취급 품목, 영업 및 운영 안내를 이곳에서 전해드립니다.
-        거래처와 고객 여러분께 필요한 소식을 확인하실 수 있도록
-        지속적으로 관리하겠습니다.
-      </p>
-
-      <p class="notice-contact">
-        관련 문의
-        <a href="tel:0319458507">031-945-8507</a>
-      </p>
-    </section>
-
     <div class="admin-bar" id="adminBar">
       <button type="button" class="header-btn primary" id="openWriteBtn">+ 글쓰기</button>
       <button type="button" class="header-btn" id="logoutBtn">Logout</button>
     </div>
 
-    <div class="board" id="board" aria-live="polite"></div>
-
+    <div class="board" id="board">
+      <div class="empty-state">공지사항을 불러오는 중입니다.</div>
+    </div>
   </main>
 
   <footer>
     <p class="footer-copy">© 2005–2026 ACE ALCOHOLIC LIQUORS CO., LTD.</p>
   </footer>
 
-  <!-- Admin Login Modal -->
+  <!-- 관리자 로그인 -->
   <div class="modal-backdrop" id="loginModal" aria-hidden="true">
     <div class="modal-box">
       <button type="button" class="modal-close" data-close="loginModal">&times;</button>
@@ -515,16 +442,22 @@
       <form id="loginForm">
         <div class="form-group">
           <label for="adminPw">PASSWORD</label>
-          <input type="password" id="adminPw" placeholder="관리자 비밀번호" required />
+          <input
+            type="password"
+            id="adminPw"
+            placeholder="Cloudflare 관리자 비밀키"
+            autocomplete="current-password"
+            required
+          />
         </div>
 
-        <button type="submit" class="submit-btn">LOGIN</button>
-        <p class="modal-msg" id="loginMsg"></p>
+        <button type="submit" class="submit-btn" id="loginSubmit">LOGIN</button>
+        <p class="modal-msg" id="loginMsg" role="status"></p>
       </form>
     </div>
   </div>
 
-  <!-- Write Post Modal -->
+  <!-- 공지사항 작성 -->
   <div class="modal-backdrop" id="writeModal" aria-hidden="true">
     <div class="modal-box">
       <button type="button" class="modal-close" data-close="writeModal">&times;</button>
@@ -534,248 +467,374 @@
       <form id="writeForm">
         <div class="form-group">
           <label for="postTitle">제목</label>
-          <input type="text" id="postTitle" placeholder="게시물 제목을 입력하세요" required />
+          <input
+            type="text"
+            id="postTitle"
+            maxlength="200"
+            placeholder="게시물 제목을 입력하세요"
+            required
+          />
         </div>
 
         <div class="form-group">
           <label for="postContent">세부 내용</label>
-          <textarea id="postContent" placeholder="클릭 시 펼쳐질 세부 내용을 입력하세요" required></textarea>
+          <textarea
+            id="postContent"
+            maxlength="20000"
+            placeholder="클릭 시 펼쳐질 세부 내용을 입력하세요"
+            required
+          ></textarea>
         </div>
 
-        <button type="submit" class="submit-btn">등록하기</button>
+        <button type="submit" class="submit-btn" id="writeSubmit">등록하기</button>
+        <p class="modal-msg" id="writeMsg" role="status"></p>
       </form>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = 'ace_notices_v1';
-    const ADMIN_PW = 'aceace10280';
+    const API_BASE = "https://ace-api.jangjh7774.workers.dev";
+    const TOKEN_KEY = "ace_admin_token";
 
-    const board = document.getElementById('board');
-    const adminBtn = document.getElementById('adminBtn');
-    const adminBar = document.getElementById('adminBar');
-    const openWriteBtn = document.getElementById('openWriteBtn');
-    const logoutBtn = document.getElementById('logoutBtn');
-    const loginModal = document.getElementById('loginModal');
-    const writeModal = document.getElementById('writeModal');
-    const loginForm = document.getElementById('loginForm');
-    const writeForm = document.getElementById('writeForm');
-    const loginMsg = document.getElementById('loginMsg');
+    const board = document.getElementById("board");
+    const adminBtn = document.getElementById("adminBtn");
+    const adminBar = document.getElementById("adminBar");
+    const openWriteBtn = document.getElementById("openWriteBtn");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const loginModal = document.getElementById("loginModal");
+    const writeModal = document.getElementById("writeModal");
+    const loginForm = document.getElementById("loginForm");
+    const writeForm = document.getElementById("writeForm");
+    const loginMsg = document.getElementById("loginMsg");
+    const writeMsg = document.getElementById("writeMsg");
 
-    let isAdmin = sessionStorage.getItem('ace_admin') === '1';
+    let adminToken = sessionStorage.getItem(TOKEN_KEY) || "";
+    let isAdmin = false;
 
-    function loadPosts() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-      } catch {
-        return [];
-      }
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, ch => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[ch]);
     }
 
-    function savePosts(posts) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+    function formatDate(value) {
+      if (!value) return "";
+
+      const datePart = String(value).slice(0, 10);
+      return datePart.replaceAll("-", ".");
     }
 
-    function formatDate(date) {
-      const y = date.getFullYear();
-      const m = String(date.getMonth() + 1).padStart(2, '0');
-      const d = String(date.getDate()).padStart(2, '0');
-
-      return `${y}.${m}.${d}`;
+    function openModal(element) {
+      element.classList.add("open");
+      element.setAttribute("aria-hidden", "false");
     }
 
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, (ch) => ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#39;'
-      }[ch]));
+    function closeModal(element) {
+      element.classList.remove("open");
+      element.setAttribute("aria-hidden", "true");
     }
 
     function updateAdminUI() {
-      document.body.classList.toggle('is-admin', isAdmin);
-      adminBar.classList.toggle('active', isAdmin);
-      adminBtn.style.display = isAdmin ? 'none' : 'inline-block';
+      document.body.classList.toggle("is-admin", isAdmin);
+      adminBar.classList.toggle("active", isAdmin);
+      adminBtn.style.display = isAdmin ? "none" : "inline-block";
     }
 
-    function renderPosts() {
-      const posts = loadPosts();
+    async function apiFetch(path, options = {}) {
+      const headers = new Headers(options.headers || {});
 
-      if (posts.length === 0) {
-        board.innerHTML = `
-          <div class="empty-state">
-            현재 등록된 공지사항이 없습니다.
-          </div>
-        `;
-        return;
+      if (adminToken) {
+        headers.set("Authorization", `Bearer ${adminToken}`);
       }
 
-      board.innerHTML = posts.map((post) => `
-        <article class="post-item" data-id="${escapeHtml(post.id)}">
-          <button type="button" class="post-header">
-            <span class="post-title-wrap">
-              <span class="post-date">${escapeHtml(post.date)}</span>
-              <span class="post-title">${escapeHtml(post.title)}</span>
-            </span>
-            <span class="post-toggle">+</span>
-          </button>
+      if (options.body && !(options.body instanceof FormData)) {
+        headers.set("Content-Type", "application/json");
+      }
 
-          <div class="post-body-wrap">
-            <div class="post-body">${escapeHtml(post.content)}</div>
+      const response = await fetch(`${API_BASE}${path}`, {
+        ...options,
+        headers,
+        cache: "no-store"
+      });
 
-            <div class="post-admin-actions">
-              <button type="button" class="delete-btn" data-delete="${escapeHtml(post.id)}">
-                삭제
-              </button>
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        const error = new Error(
+          data.error || `요청에 실패했습니다. (${response.status})`
+        );
+
+        error.status = response.status;
+        throw error;
+      }
+
+      return data;
+    }
+
+    async function renderPosts() {
+      board.innerHTML =
+        '<div class="empty-state">공지사항을 불러오는 중입니다.</div>';
+
+      try {
+        const data = await apiFetch("/api/notices");
+        const posts = Array.isArray(data.notices) ? data.notices : [];
+
+        if (!posts.length) {
+          board.innerHTML =
+            '<div class="empty-state">등록된 게시물이 없습니다.</div>';
+          return;
+        }
+
+        board.innerHTML = posts.map(post => `
+          <article class="post-item" data-id="${Number(post.id)}">
+            <button type="button" class="post-header" aria-expanded="false">
+              <span class="post-title-wrap">
+                <span class="post-date">${escapeHtml(formatDate(post.created_at))}</span>
+                <span class="post-title">${escapeHtml(post.title)}</span>
+              </span>
+              <span class="post-toggle">+</span>
+            </button>
+
+            <div class="post-body-wrap">
+              <div class="post-body">${escapeHtml(post.content)}</div>
+
+              <div class="post-admin-actions">
+                <button
+                  type="button"
+                  class="delete-btn"
+                  data-delete="${Number(post.id)}"
+                >삭제</button>
+              </div>
             </div>
-          </div>
-        </article>
-      `).join('');
+          </article>
+        `).join("");
 
-      board.querySelectorAll('.post-header').forEach((headerBtn) => {
-        headerBtn.addEventListener('click', () => {
-          const item = headerBtn.closest('.post-item');
-          const wasOpen = item.classList.contains('open');
+        board.querySelectorAll(".post-header").forEach(button => {
+          button.addEventListener("click", () => {
+            const item = button.closest(".post-item");
+            const willOpen = !item.classList.contains("open");
 
-          board.querySelectorAll('.post-item.open').forEach((el) => {
-            el.classList.remove('open');
+            board.querySelectorAll(".post-item.open").forEach(openItem => {
+              openItem.classList.remove("open");
+              openItem.querySelector(".post-header")
+                ?.setAttribute("aria-expanded", "false");
+            });
+
+            if (willOpen) {
+              item.classList.add("open");
+              button.setAttribute("aria-expanded", "true");
+            }
           });
-
-          if (!wasOpen) {
-            item.classList.add('open');
-          }
         });
-      });
 
-      board.querySelectorAll('.delete-btn').forEach((delBtn) => {
-        delBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
+        board.querySelectorAll(".delete-btn").forEach(button => {
+          button.addEventListener("click", async event => {
+            event.stopPropagation();
 
-          if (!isAdmin) return;
+            if (!isAdmin || !confirm("이 게시물을 삭제하시겠습니까?")) {
+              return;
+            }
 
-          if (!confirm('이 게시물을 삭제하시겠습니까?')) return;
+            button.disabled = true;
 
-          const id = delBtn.dataset.delete;
+            try {
+              await apiFetch(
+                `/api/admin/notices/${button.dataset.delete}`,
+                { method: "DELETE" }
+              );
 
-          savePosts(
-            loadPosts().filter((p) => String(p.id) !== String(id))
-          );
-
-          renderPosts();
+              await renderPosts();
+            } catch (error) {
+              alert(error.message);
+              button.disabled = false;
+            }
+          });
         });
-      });
+
+      } catch (error) {
+        board.innerHTML = `
+          <div class="empty-state">
+            ${escapeHtml(error.message)}
+            <br />
+            잠시 후 새로고침해 주세요.
+          </div>
+        `;
+      }
     }
 
-    function openModal(el) {
-      el.classList.add('open');
-      el.setAttribute('aria-hidden', 'false');
-    }
-
-    function closeModal(el) {
-      el.classList.remove('open');
-      el.setAttribute('aria-hidden', 'true');
-    }
-
-    document.querySelectorAll('[data-close]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        closeModal(document.getElementById(btn.dataset.close));
+    // 모달 닫기
+    document.querySelectorAll("[data-close]").forEach(button => {
+      button.addEventListener("click", () => {
+        closeModal(document.getElementById(button.dataset.close));
       });
     });
 
-    [loginModal, writeModal].forEach((modal) => {
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) {
+    [loginModal, writeModal].forEach(modal => {
+      modal.addEventListener("click", event => {
+        if (event.target === modal) {
           closeModal(modal);
         }
       });
     });
 
-    adminBtn.addEventListener('click', () => {
-      loginMsg.textContent = '';
+    // 관리자 로그인 창
+    adminBtn.addEventListener("click", () => {
+      loginMsg.textContent = "";
       openModal(loginModal);
 
       setTimeout(() => {
-        document.getElementById('adminPw').focus();
+        document.getElementById("adminPw").focus();
       }, 50);
     });
 
-    loginForm.addEventListener('submit', (e) => {
-      e.preventDefault();
+    // 관리자 인증
+    loginForm.addEventListener("submit", async event => {
+      event.preventDefault();
 
-      const pw = document.getElementById('adminPw').value;
+      const secret = document.getElementById("adminPw").value;
+      const submit = document.getElementById("loginSubmit");
 
-      if (pw === ADMIN_PW) {
+      submit.disabled = true;
+      loginMsg.textContent = "인증 중입니다...";
+
+      try {
+        const response = await fetch(`${API_BASE}/api/admin/auth`, {
+          method: "POST",
+          headers: {
+            "Authorization": `Bearer ${secret}`
+          },
+          cache: "no-store"
+        });
+
+        const data = await response.json().catch(() => ({}));
+
+        if (!response.ok || !data.success) {
+          throw new Error("관리자 비밀키가 올바르지 않습니다.");
+        }
+
+        adminToken = secret;
+        sessionStorage.setItem(TOKEN_KEY, adminToken);
+
         isAdmin = true;
-
-        sessionStorage.setItem('ace_admin', '1');
-
         updateAdminUI();
+
         closeModal(loginModal);
         loginForm.reset();
-      } else {
-        loginMsg.textContent = '비밀번호가 일치하지 않습니다.';
+        loginMsg.textContent = "";
+
+        await renderPosts();
+
+      } catch (error) {
+        loginMsg.textContent =
+          error.message || "인증에 실패했습니다.";
+
+      } finally {
+        submit.disabled = false;
       }
     });
 
-    logoutBtn.addEventListener('click', () => {
+    // 로그아웃
+    logoutBtn.addEventListener("click", () => {
+      adminToken = "";
       isAdmin = false;
 
-      sessionStorage.removeItem('ace_admin');
+      sessionStorage.removeItem(TOKEN_KEY);
 
       updateAdminUI();
-    });
-
-    openWriteBtn.addEventListener('click', () => {
-      if (!isAdmin) return;
-
-      openModal(writeModal);
-
-      setTimeout(() => {
-        document.getElementById('postTitle').focus();
-      }, 50);
-    });
-
-    writeForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-
-      if (!isAdmin) return;
-
-      const title = document.getElementById('postTitle').value.trim();
-      const content = document.getElementById('postContent').value.trim();
-
-      if (!title || !content) return;
-
-      const posts = loadPosts();
-
-      posts.unshift({
-        id: Date.now(),
-        date: formatDate(new Date()),
-        title,
-        content
-      });
-
-      savePosts(posts);
-
-      writeForm.reset();
-      closeModal(writeModal);
       renderPosts();
     });
 
-    document.getElementById('closeWindowBtn').addEventListener('click', () => {
-      window.close();
+    // 글쓰기 창
+    openWriteBtn.addEventListener("click", () => {
+      if (!isAdmin) return;
+
+      writeMsg.textContent = "";
+      openModal(writeModal);
 
       setTimeout(() => {
-        if (!window.closed) {
-          window.location.href = 'index.html';
-        }
-      }, 120);
+        document.getElementById("postTitle").focus();
+      }, 50);
     });
 
-    updateAdminUI();
-    renderPosts();
-  </script>
+    // 공지사항 서버 저장
+    writeForm.addEventListener("submit", async event => {
+      event.preventDefault();
 
+      if (!isAdmin) return;
+
+      const title =
+        document.getElementById("postTitle").value.trim();
+
+      const content =
+        document.getElementById("postContent").value.trim();
+
+      if (!title || !content) return;
+
+      const submit = document.getElementById("writeSubmit");
+
+      submit.disabled = true;
+      writeMsg.textContent = "저장 중입니다...";
+
+      try {
+        await apiFetch("/api/admin/notices", {
+          method: "POST",
+          body: JSON.stringify({ title, content })
+        });
+
+        writeForm.reset();
+        closeModal(writeModal);
+
+        await renderPosts();
+
+      } catch (error) {
+        writeMsg.textContent =
+          error.message || "저장에 실패했습니다.";
+
+      } finally {
+        submit.disabled = false;
+      }
+    });
+
+    // 닫기 버튼
+    document.getElementById("closeWindowBtn")
+      .addEventListener("click", () => {
+        window.close();
+
+        setTimeout(() => {
+          if (!window.closed) {
+            window.location.href = "index.html";
+          }
+        }, 120);
+      });
+
+    // 페이지 시작
+    async function initialize() {
+      updateAdminUI();
+
+      if (adminToken) {
+        try {
+          await apiFetch("/api/admin/auth", {
+            method: "POST"
+          });
+
+          isAdmin = true;
+
+        } catch {
+          adminToken = "";
+          sessionStorage.removeItem(TOKEN_KEY);
+          isAdmin = false;
+        }
+      }
+
+      updateAdminUI();
+      await renderPosts();
+    }
+
+    initialize();
+  </script>
 </body>
 </html>
