@@ -404,7 +404,7 @@
 
 <body>
   <header>
-    <a href="index.html" class="nav-brand">ACE</a>
+    <a href="https://jangjh7774-source.github.io/" class="nav-brand">ACE</a>
 
     <div class="header-actions">
       <button type="button" class="header-btn" id="adminBtn">Admin</button>
@@ -799,16 +799,10 @@
       }
     });
 
-    // 닫기 버튼
+    // Close 버튼: 창을 닫지 않고 메인 페이지로 이동
     document.getElementById("closeWindowBtn")
       .addEventListener("click", () => {
-        window.close();
-
-        setTimeout(() => {
-          if (!window.closed) {
-            window.location.href = "index.html";
-          }
-        }, 120);
+        window.location.href = "https://jangjh7774-source.github.io/";
       });
 
     // 페이지 시작
