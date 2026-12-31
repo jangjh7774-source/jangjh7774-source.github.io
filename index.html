@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -12,6 +11,7 @@
   <meta property="og:title" content="에이스주산 | 파주·일산 수입주류 전문 도매" />
   <meta property="og:description" content="2005년 설립된 에이스주산은 파주·일산 및 수도권 호텔, 파인다이닝, 와인바, 골프장 등을 위한 수입주류·특정주류 전문 B2B 도매 파트너입니다." />
   <meta property="og:url" content="https://jangjh7774-source.github.io/" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Gowun+Batang:wght@400&family=Noto+Sans+KR:wght@300;400&display=swap" rel="stylesheet" />
@@ -141,11 +141,16 @@
       transform: translateY(-7px) rotate(-45deg);
     }
 
+    /* 모바일 전체 화면 메뉴 */
     .mobile-menu {
       position: fixed;
       inset: 0;
-      background: rgba(11, 5, 7, 0.98);
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      background: rgba(11, 5, 7, 0.99);
       backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       z-index: 110;
       display: flex;
       flex-direction: column;
@@ -153,12 +158,14 @@
       align-items: center;
       gap: 30px;
       opacity: 0;
+      visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.35s ease;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
     }
 
     .mobile-menu.open {
       opacity: 1;
+      visibility: visible;
       pointer-events: auto;
     }
 
@@ -171,20 +178,28 @@
       text-decoration: none;
     }
 
-    /* Mobile menu BACK button */
+    /* BACK 버튼: 항상 왼쪽 위에 표시 */
     .mobile-menu .mobile-back {
-      position: absolute;
-      top: 28px;
+      position: fixed;
+      top: calc(22px + env(safe-area-inset-top));
       left: 6%;
+      z-index: 130;
+      display: block;
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1rem;
+      font-size: 1.1rem;
+      font-weight: 400;
       letter-spacing: 0.22em;
-      color: var(--text-muted);
-      padding: 10px 0;
+      color: #f2eaec;
+      text-decoration: none;
+      padding: 12px 20px 12px 0;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      cursor: pointer;
     }
 
     .mobile-menu .mobile-back:hover {
-      color: var(--rose-white);
+      color: #ffffff;
     }
 
     .hero {
@@ -555,6 +570,7 @@
     }
   </style>
 </head>
+
 <body>
 
   <!-- Header -->
@@ -578,7 +594,7 @@
 
   <!-- Mobile Fullscreen Menu -->
   <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
-    <a href="#" class="mobile-back" id="mobileBack">BACK</a>
+    <a href="#" class="mobile-back" id="mobileBack">← BACK</a>
     <a href="#heritage" class="mobile-link">Heritage</a>
     <a href="#partners" class="mobile-link">Partners</a>
     <a href="notices.html" class="mobile-link">Notice</a>
@@ -809,8 +825,7 @@
       });
     });
 
-    // Inquiry form: sends data to the Cloudflare Worker API.
-    // The Worker email endpoint will be configured in the next step.
+    // Inquiry form: Cloudflare Worker API
     const form = document.getElementById('inquiryForm');
     const formResult = document.getElementById('formResult');
     const submitBtn = document.getElementById('submitBtn');
