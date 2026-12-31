@@ -9,7 +9,6 @@
   <meta name="description" content="2005년 설립된 에이스주산은 파주·일산 및 수도권 호텔, 파인다이닝, 와인바, 골프장 등을 위한 수입주류·특정주류 전문 B2B 도매 파트너입니다." />
   <link rel="canonical" href="https://jangjh7774-source.github.io/" />
 
-  <!-- 사이트 아이콘 -->
   <link rel="icon" type="image/png" sizes="512x512" href="/ace-icon.png?v=1" />
   <link rel="shortcut icon" type="image/png" href="/ace-icon.png?v=1" />
   <link rel="apple-touch-icon" sizes="512x512" href="/ace-icon.png?v=1" />
@@ -63,6 +62,7 @@
 
     body.menu-open {
       overflow: hidden;
+      touch-action: none;
     }
 
     header {
@@ -70,7 +70,7 @@
       top: 0;
       left: 0;
       width: 100%;
-      z-index: 100;
+      z-index: 300;
       padding: 24px 6%;
       display: flex;
       justify-content: space-between;
@@ -122,12 +122,15 @@
       flex-direction: column;
       justify-content: center;
       gap: 6px;
-      width: 32px;
-      height: 32px;
-      background: none;
+      width: 44px;
+      height: 44px;
+      padding: 6px;
+      background: rgba(11, 5, 7, 0.35);
       border: none;
       cursor: pointer;
-      z-index: 220;
+      z-index: 310;
+      position: relative;
+      touch-action: manipulation;
     }
 
     .hamburger span {
@@ -150,13 +153,13 @@
       transform: translateY(-7px) rotate(-45deg);
     }
 
-    /* 모바일 전체 화면 메뉴 */
     .mobile-menu {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100vh;
       height: 100dvh;
+      min-height: 100%;
       background: rgba(11, 5, 7, 0.99);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
@@ -166,10 +169,13 @@
       justify-content: center;
       align-items: center;
       gap: 30px;
+      padding: calc(90px + env(safe-area-inset-top)) 24px 40px;
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
       transition: opacity 0.35s ease, visibility 0.35s ease;
+      overflow-y: auto;
+      overscroll-behavior: contain;
     }
 
     .mobile-menu.open {
@@ -179,25 +185,30 @@
     }
 
     .mobile-menu a.mobile-link {
+      display: block;
+      padding: 8px 16px;
       font-family: 'Cormorant Garamond', serif;
       font-size: 1.45rem;
       letter-spacing: 0.28em;
       text-transform: uppercase;
       color: var(--rose-white);
       text-decoration: none;
+      text-align: center;
+      position: relative;
+      z-index: 201;
     }
 
-    /* 모바일 ACE 홈 버튼 */
     .mobile-back {
       position: absolute;
-      top: calc(22px + env(safe-area-inset-top));
+      top: calc(14px + env(safe-area-inset-top));
       left: 6%;
-      z-index: 300;
-      display: block;
-      width: auto;
+      z-index: 205;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
       min-width: 100px;
       min-height: 48px;
-      padding: 10px 16px 10px 0;
+      padding: 8px 16px 8px 0;
       border: 0;
       background: transparent;
       color: #f2eaec;
@@ -208,6 +219,7 @@
       text-align: left;
       text-decoration: none;
       cursor: pointer;
+      touch-action: manipulation;
     }
 
     .mobile-back:hover {
@@ -564,7 +576,11 @@
       }
 
       header {
-        padding: 18px 6%;
+        padding: 14px 6%;
+      }
+
+      header.scrolled {
+        padding: 12px 6%;
       }
 
       section {
@@ -579,177 +595,189 @@
       .sector-panel {
         padding: 32px 20px;
       }
+
+      .mobile-menu {
+        justify-content: center;
+        gap: 24px;
+      }
+
+      .mobile-menu a.mobile-link {
+        font-size: 1.35rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
 
 <body>
-
-  <!-- Header -->
   <header id="header">
-    <a href="#top" class="nav-brand">ACE</a>
+    <a href="https://jangjh7774-source.github.io/" target="_self" class="nav-brand" aria-label="ACE 홈페이지">ACE</a>
 
     <ul class="nav-links">
-      <li><a href="#heritage">Heritage</a></li>
-      <li><a href="#partners">Partners</a></li>
-      <li><a href="notices.html">Notice</a></li>
-      <li><a href="portfolio.html">Portfolio</a></li>
-      <li><a href="#inquiry">Contact</a></li>
+      <li><a href="#heritage" target="_self">Heritage</a></li>
+      <li><a href="#partners" target="_self">Partners</a></li>
+      <li><a href="/notices.html" target="_self">Notice</a></li>
+      <li><a href="/portfolio.html" target="_self">Portfolio</a></li>
+      <li><a href="#inquiry" target="_self">Contact</a></li>
     </ul>
 
-    <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
+    <button class="hamburger" id="hamburger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileMenu">
       <span></span>
       <span></span>
       <span></span>
     </button>
   </header>
 
-  <!-- Mobile Fullscreen Menu -->
-  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation" aria-hidden="true">
+  <nav class="mobile-menu" id="mobileMenu" aria-label="모바일 메뉴" aria-hidden="true" inert>
+    <a href="https://jangjh7774-source.github.io/" target="_self" class="mobile-back" id="mobileBack" aria-label="홈으로 이동">ACE</a>
 
-    <a href="#top" class="mobile-back" id="mobileBack" aria-label="홈으로 이동">
-      ACE
-    </a>
-
-    <a href="#heritage" class="mobile-link">Heritage</a>
-    <a href="#partners" class="mobile-link">Partners</a>
-    <a href="notices.html" class="mobile-link">Notice</a>
-    <a href="portfolio.html" class="mobile-link">Portfolio</a>
-    <a href="#inquiry" class="mobile-link">Contact</a>
+    <a href="#heritage" target="_self" class="mobile-link">Heritage</a>
+    <a href="#partners" target="_self" class="mobile-link">Partners</a>
+    <a href="/notices.html" target="_self" class="mobile-link">Notice</a>
+    <a href="/portfolio.html" target="_self" class="mobile-link">Portfolio</a>
+    <a href="#inquiry" target="_self" class="mobile-link">Contact</a>
   </nav>
 
-  <!-- Hero Section -->
-  <section class="hero" id="top">
-    <div class="hero-inner">
-      <div class="hero-ace">ACE</div>
-      <h1 class="hero-kr">에이스주산</h1>
-      <div class="hero-hairline"></div>
-      <p class="hero-est">EST. 2005</p>
-    </div>
-
-    <a href="#heritage" class="scroll-cue">
-      <span>Scroll</span>
-      <div class="scroll-line"></div>
-    </a>
-  </section>
-
-  <!-- Heritage Section -->
-  <section id="heritage">
-    <div class="section-header">
-      <span class="section-label">Heritage</span>
-      <h2 class="section-title">2005년부터 이어온 수입·특정주류 도매 파트너</h2>
-      <p class="section-desc">
-        합자회사 에이스주산은 엄선된 수입주류와 특정주류를 중심으로
-        서울·수도권 주요 업장에 안정적인 공급과 맞춤형 큐레이션을 제공합니다.
-      </p>
-    </div>
-
-    <div class="heritage-grid">
-      <div class="heritage-card">
-        <h3>EST. 2005</h3>
-        <p>20년 이상의 주류 도매 업력을 바탕으로 축적된 신뢰와 안정적인 유통 노하우를 갖추고 있습니다.</p>
+  <main>
+    <section class="hero" id="top">
+      <div class="hero-inner">
+        <div class="hero-ace">ACE</div>
+        <h1 class="hero-kr">에이스주산</h1>
+        <div class="hero-hairline"></div>
+        <p class="hero-est">EST. 2005</p>
       </div>
 
-      <div class="heritage-card">
-        <h3>IMPORT & SPECIALTY</h3>
-        <p>와인, 위스키, 꼬냑, 수입 생맥주 등 업장의 개성을 살리는 수입주류 및 특정주류에 집중합니다.</p>
+      <a href="#heritage" class="scroll-cue" target="_self">
+        <span>Scroll</span>
+        <div class="scroll-line"></div>
+      </a>
+    </section>
+
+    <section id="heritage">
+      <div class="section-header">
+        <span class="section-label">Heritage</span>
+        <h2 class="section-title">2005년부터 이어온 수입·특정주류 도매 파트너</h2>
+        <p class="section-desc">
+          합자회사 에이스주산은 엄선된 수입주류와 특정주류를 중심으로
+          서울·수도권 주요 업장에 안정적인 공급과 맞춤형 큐레이션을 제공합니다.
+        </p>
       </div>
 
-      <div class="heritage-card">
-        <h3>B2B ONLY</h3>
-        <p>온라인 직접 판매가 아닌, 주류 면허 보유 업장과의 정식 거래 및 대면·유선 상담 원칙을 준수합니다.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Partner Sectors -->
-  <section id="partners">
-    <div class="section-header">
-      <span class="section-label">Partners</span>
-      <h2 class="section-title">주요 납품 업종 안내</h2>
-      <p class="section-desc">
-        업장의 성격과 운영 환경에 맞춰 주류 구성과 공급 일정을 제안해 드립니다.
-      </p>
-    </div>
-
-    <div class="filter-tabs">
-      <button class="filter-btn active" data-sector="dining">파인다이닝·와인바</button>
-      <button class="filter-btn" data-sector="hotel">호텔·라운지</button>
-      <button class="filter-btn" data-sector="golf">골프장</button>
-      <button class="filter-btn" data-sector="pub">펍·캐주얼 다이닝</button>
-    </div>
-
-    <div class="sector-panel" id="sectorPanel">
-      <h3 id="sectorTitle">파인다이닝·와인바</h3>
-      <p id="sectorDesc">
-        코스 페어링 및 글라스·보틀 리스트에 최적화된 수입 와인과 프리미엄 스피리츠를 중심으로 제안합니다.
-      </p>
-
-      <div class="sector-tags" id="sectorTags">
-        <span>수입 와인 큐레이션</span>
-        <span>스파클링·샴페인</span>
-        <span>페어링 스피리츠</span>
-      </div>
-    </div>
-
-    <p class="compliance-note">
-      ※ 주류는 관계 법령상 온라인 판매가 불가하며, 본 사이트는 B2B 도매 거래처 안내 및 상담 접수 목적으로만 운영됩니다.
-    </p>
-  </section>
-
-  <!-- Contact / Inquiry -->
-  <section id="inquiry">
-    <div class="section-header">
-      <span class="section-label">Contact</span>
-      <h2 class="section-title">거래문의</h2>
-      <p class="section-desc">
-        업장명과 연락처를 남겨주시면 면허 확인 후 담당자가 신속히 상담 안내드리겠습니다.
-      </p>
-    </div>
-
-    <div class="inquiry-wrap">
-      <form id="inquiryForm">
-        <div class="form-grid">
-          <div class="form-group">
-            <label for="company">업장명 *</label>
-            <input type="text" id="company" name="company" placeholder="예: 에이스 와인바" required />
-          </div>
-
-          <div class="form-group">
-            <label for="manager">담당자 성함 *</label>
-            <input type="text" id="manager" name="manager" placeholder="홍길동" required />
-          </div>
-
-          <div class="form-group">
-            <label for="phone">연락처 *</label>
-            <input type="tel" id="phone" name="phone" placeholder="010-0000-0000" required />
-          </div>
-
-          <div class="form-group">
-            <label for="sector">업종 선택</label>
-            <select id="sector" name="sector">
-              <option value="파인다이닝·와인바">파인다이닝·와인바</option>
-              <option value="호텔·라운지">호텔·라운지</option>
-              <option value="골프장">골프장 (클럽하우스·스타트하우스)</option>
-              <option value="펍·캐주얼 다이닝">펍·캐주얼 다이닝</option>
-              <option value="기타">기타</option>
-            </select>
-          </div>
-
-          <div class="form-group full">
-            <label for="message">문의 내용</label>
-            <textarea id="message" name="message" placeholder="희망 주종(와인, 위스키, 꼬냑, 수입 생맥주 등) 및 지역, 상담 가능 시간을 남겨주세요."></textarea>
-          </div>
+      <div class="heritage-grid">
+        <div class="heritage-card">
+          <h3>EST. 2005</h3>
+          <p>20년 이상의 주류 도매 업력을 바탕으로 축적된 신뢰와 안정적인 유통 노하우를 갖추고 있습니다.</p>
         </div>
 
-        <button type="submit" class="submit-btn" id="submitBtn">SEND INQUIRY</button>
-      </form>
+        <div class="heritage-card">
+          <h3>IMPORT &amp; SPECIALTY</h3>
+          <p>와인, 위스키, 꼬냑, 수입 생맥주 등 업장의 개성을 살리는 수입주류 및 특정주류에 집중합니다.</p>
+        </div>
 
-      <div class="form-result" id="formResult" role="status" aria-live="polite"></div>
-    </div>
-  </section>
+        <div class="heritage-card">
+          <h3>B2B ONLY</h3>
+          <p>온라인 직접 판매가 아닌, 주류 면허 보유 업장과의 정식 거래 및 대면·유선 상담 원칙을 준수합니다.</p>
+        </div>
+      </div>
+    </section>
 
-  <!-- Footer -->
+    <section id="partners">
+      <div class="section-header">
+        <span class="section-label">Partners</span>
+        <h2 class="section-title">주요 납품 업종 안내</h2>
+        <p class="section-desc">
+          업장의 성격과 운영 환경에 맞춰 주류 구성과 공급 일정을 제안해 드립니다.
+        </p>
+      </div>
+
+      <div class="filter-tabs">
+        <button class="filter-btn active" type="button" data-sector="dining">파인다이닝·와인바</button>
+        <button class="filter-btn" type="button" data-sector="hotel">호텔·라운지</button>
+        <button class="filter-btn" type="button" data-sector="golf">골프장</button>
+        <button class="filter-btn" type="button" data-sector="pub">펍·캐주얼 다이닝</button>
+      </div>
+
+      <div class="sector-panel" id="sectorPanel">
+        <h3 id="sectorTitle">파인다이닝·와인바</h3>
+        <p id="sectorDesc">
+          코스 페어링 및 글라스·보틀 리스트에 최적화된 수입 와인과 프리미엄 스피리츠를 중심으로 제안합니다.
+        </p>
+
+        <div class="sector-tags" id="sectorTags">
+          <span>수입 와인 큐레이션</span>
+          <span>스파클링·샴페인</span>
+          <span>페어링 스피리츠</span>
+        </div>
+      </div>
+
+      <p class="compliance-note">
+        ※ 주류는 관계 법령상 온라인 판매가 불가하며, 본 사이트는 B2B 도매 거래처 안내 및 상담 접수 목적으로만 운영됩니다.
+      </p>
+    </section>
+
+    <section id="inquiry">
+      <div class="section-header">
+        <span class="section-label">Contact</span>
+        <h2 class="section-title">거래문의</h2>
+        <p class="section-desc">
+          업장명과 연락처를 남겨주시면 면허 확인 후 담당자가 신속히 상담 안내드리겠습니다.
+        </p>
+      </div>
+
+      <div class="inquiry-wrap">
+        <form id="inquiryForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="company">업장명 *</label>
+              <input type="text" id="company" name="company" placeholder="예: 에이스 와인바" required />
+            </div>
+
+            <div class="form-group">
+              <label for="manager">담당자 성함 *</label>
+              <input type="text" id="manager" name="manager" placeholder="홍길동" required />
+            </div>
+
+            <div class="form-group">
+              <label for="phone">연락처 *</label>
+              <input type="tel" id="phone" name="phone" placeholder="010-0000-0000" required />
+            </div>
+
+            <div class="form-group">
+              <label for="sector">업종 선택</label>
+              <select id="sector" name="sector">
+                <option value="파인다이닝·와인바">파인다이닝·와인바</option>
+                <option value="호텔·라운지">호텔·라운지</option>
+                <option value="골프장">골프장 (클럽하우스·스타트하우스)</option>
+                <option value="펍·캐주얼 다이닝">펍·캐주얼 다이닝</option>
+                <option value="기타">기타</option>
+              </select>
+            </div>
+
+            <div class="form-group full">
+              <label for="message">문의 내용</label>
+              <textarea id="message" name="message" placeholder="희망 주종(와인, 위스키, 꼬냑, 수입 생맥주 등) 및 지역, 상담 가능 시간을 남겨주세요."></textarea>
+            </div>
+          </div>
+
+          <button type="submit" class="submit-btn" id="submitBtn">SEND INQUIRY</button>
+        </form>
+
+        <div class="form-result" id="formResult" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
   <footer>
     <div class="footer-brand">ACE ALCOHOLIC LIQUORS CO., LTD.</div>
 
@@ -762,14 +790,19 @@
   </footer>
 
   <script>
-    // Header scroll
+    'use strict';
+
+    // 헤더 스크롤 효과
     const header = document.getElementById('header');
 
-    window.addEventListener('scroll', () => {
+    function updateHeader() {
       header.classList.toggle('scrolled', window.scrollY > 40);
-    }, { passive: true });
+    }
 
-    // Mobile Menu
+    window.addEventListener('scroll', updateHeader, { passive: true });
+    updateHeader();
+
+    // 모바일 메뉴
     const hamburger = document.getElementById('hamburger');
     const mobileMenu = document.getElementById('mobileMenu');
     const mobileLinks = document.querySelectorAll('.mobile-link');
@@ -777,20 +810,26 @@
 
     function openMobileMenu() {
       mobileMenu.classList.add('open');
-      hamburger.classList.add('active');
-      document.body.classList.add('menu-open');
-
+      mobileMenu.removeAttribute('inert');
       mobileMenu.setAttribute('aria-hidden', 'false');
+
+      hamburger.classList.add('active');
       hamburger.setAttribute('aria-expanded', 'true');
+      hamburger.setAttribute('aria-label', '메뉴 닫기');
+
+      document.body.classList.add('menu-open');
     }
 
     function closeMobileMenu() {
       mobileMenu.classList.remove('open');
-      hamburger.classList.remove('active');
-      document.body.classList.remove('menu-open');
-
+      mobileMenu.setAttribute('inert', '');
       mobileMenu.setAttribute('aria-hidden', 'true');
+
+      hamburger.classList.remove('active');
       hamburger.setAttribute('aria-expanded', 'false');
+      hamburger.setAttribute('aria-label', '메뉴 열기');
+
+      document.body.classList.remove('menu-open');
     }
 
     hamburger.addEventListener('click', () => {
@@ -805,7 +844,7 @@
       closeMobileMenu();
     });
 
-    mobileLinks.forEach(link => {
+    mobileLinks.forEach((link) => {
       link.addEventListener('click', () => {
         closeMobileMenu();
       });
@@ -817,26 +856,23 @@
       }
     });
 
-    // Sector filter
+    // 업종 선택
     const sectorData = {
       dining: {
         title: '파인다이닝·와인바',
         desc: '코스 페어링 및 글라스·보틀 리스트에 최적화된 수입 와인과 프리미엄 스피리츠를 중심으로 제안합니다.',
         tags: ['수입 와인 큐레이션', '스파클링·샴페인', '페어링 스피리츠']
       },
-
       hotel: {
         title: '호텔·라운지',
         desc: '연회, 클럽 라운지, 바 메뉴에 적합한 싱글몰트 위스키·꼬냑 및 안정적인 볼륨 라인업을 구성합니다.',
         tags: ['싱글몰트 위스키', '프리미엄 꼬냑', '연회용 와인']
       },
-
       golf: {
         title: '골프장 (클럽하우스·스타트하우스)',
         desc: '회전율과 납품 안정성을 고려한 클럽하우스 대식당·스타트하우스·그늘집 주력 품목을 선별해 공급합니다.',
         tags: ['수입 생맥주 케그', '클럽하우스 와인', '정기 납품 관리']
       },
-
       pub: {
         title: '펍·캐주얼 다이닝',
         desc: '매장 콘셉트에 맞는 수입 생맥주와 캐주얼하게 즐기기 좋은 데일리 와인·위스키를 중심으로 탐색할 수 있습니다.',
@@ -844,26 +880,32 @@
       }
     };
 
-    const buttons = document.querySelectorAll('.filter-btn');
+    const filterButtons = document.querySelectorAll('.filter-btn');
     const sectorTitle = document.getElementById('sectorTitle');
     const sectorDesc = document.getElementById('sectorDesc');
     const sectorTags = document.getElementById('sectorTags');
 
-    buttons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        buttons.forEach(b => b.classList.remove('active'));
+    filterButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        filterButtons.forEach((item) => item.classList.remove('active'));
+        button.classList.add('active');
 
-        btn.classList.add('active');
-
-        const info = sectorData[btn.dataset.sector];
+        const info = sectorData[button.dataset.sector];
+        if (!info) return;
 
         sectorTitle.textContent = info.title;
         sectorDesc.textContent = info.desc;
-        sectorTags.innerHTML = info.tags.map(t => `<span>${t}</span>`).join('');
+        sectorTags.replaceChildren();
+
+        info.tags.forEach((tag) => {
+          const span = document.createElement('span');
+          span.textContent = tag;
+          sectorTags.appendChild(span);
+        });
       });
     });
 
-    // Inquiry form: Cloudflare Worker API
+    // 거래문의: Cloudflare Worker API
     const form = document.getElementById('inquiryForm');
     const formResult = document.getElementById('formResult');
     const submitBtn = document.getElementById('submitBtn');
@@ -905,12 +947,26 @@
         form.reset();
 
       } catch (error) {
+        console.error('Inquiry submission failed:', error);
         formResult.textContent = '현재 문의 전송이 완료되지 않았습니다. 잠시 후 다시 시도하시거나 031-945-8507로 연락해 주세요.';
         formResult.style.display = 'block';
 
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = 'SEND INQUIRY';
+      }
+    });
+
+    // 내부 페이지 이동은 항상 현재 창에서 실행
+    document.querySelectorAll('a[href]').forEach((link) => {
+      const href = link.getAttribute('href') || '';
+
+      if (
+        href.startsWith('#') ||
+        href.startsWith('/') ||
+        href.startsWith('https://jangjh7774-source.github.io/')
+      ) {
+        link.setAttribute('target', '_self');
       }
     });
   </script>
