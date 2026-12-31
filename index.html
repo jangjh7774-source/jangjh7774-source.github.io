@@ -1,11 +1,20 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
   <title>에이스주산 | 파주·일산 수입주류 전문 도매</title>
   <meta name="description" content="2005년 설립된 에이스주산은 파주·일산 및 수도권 호텔, 파인다이닝, 와인바, 골프장 등을 위한 수입주류·특정주류 전문 B2B 도매 파트너입니다." />
   <link rel="canonical" href="https://jangjh7774-source.github.io/" />
+
+  <!-- 사이트 아이콘 -->
+  <link rel="icon" type="image/png" sizes="512x512" href="/ace-icon.png?v=1" />
+  <link rel="shortcut icon" type="image/png" href="/ace-icon.png?v=1" />
+  <link rel="apple-touch-icon" sizes="512x512" href="/ace-icon.png?v=1" />
+  <meta name="theme-color" content="#0b0507" />
+
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="에이스주산" />
   <meta property="og:title" content="에이스주산 | 파주·일산 수입주류 전문 도매" />
@@ -118,7 +127,7 @@
       background: none;
       border: none;
       cursor: pointer;
-      z-index: 120;
+      z-index: 220;
     }
 
     .hamburger span {
@@ -151,7 +160,7 @@
       background: rgba(11, 5, 7, 0.99);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      z-index: 110;
+      z-index: 200;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -169,7 +178,7 @@
       pointer-events: auto;
     }
 
-    .mobile-menu a {
+    .mobile-menu a.mobile-link {
       font-family: 'Cormorant Garamond', serif;
       font-size: 1.45rem;
       letter-spacing: 0.28em;
@@ -178,27 +187,35 @@
       text-decoration: none;
     }
 
-    /* BACK 버튼: 항상 왼쪽 위에 표시 */
-    .mobile-menu .mobile-back {
-      position: fixed;
+    /* BACK 버튼 */
+    .mobile-back {
+      position: absolute;
       top: calc(22px + env(safe-area-inset-top));
       left: 6%;
-      z-index: 130;
+      z-index: 300;
       display: block;
+      width: auto;
+      min-width: 100px;
+      min-height: 48px;
+      padding: 10px 16px 10px 0;
+      border: 0;
+      background: transparent;
+      color: #f2eaec;
       font-family: 'Cormorant Garamond', serif;
       font-size: 1.1rem;
       font-weight: 400;
       letter-spacing: 0.22em;
-      color: #f2eaec;
-      text-decoration: none;
-      padding: 12px 20px 12px 0;
+      text-align: left;
+      cursor: pointer;
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
-      cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
     }
 
-    .mobile-menu .mobile-back:hover {
+    .mobile-back:active,
+    .mobile-back:hover {
       color: #ffffff;
     }
 
@@ -585,7 +602,7 @@
       <li><a href="#inquiry">Contact</a></li>
     </ul>
 
-    <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+    <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
       <span></span>
       <span></span>
       <span></span>
@@ -593,8 +610,12 @@
   </header>
 
   <!-- Mobile Fullscreen Menu -->
-  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
-    <a href="#" class="mobile-back" id="mobileBack">← BACK</a>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation" aria-hidden="true">
+
+    <button type="button" class="mobile-back" id="mobileBack" aria-label="메뉴 닫기">
+      ← BACK
+    </button>
+
     <a href="#heritage" class="mobile-link">Heritage</a>
     <a href="#partners" class="mobile-link">Partners</a>
     <a href="notices.html" class="mobile-link">Notice</a>
@@ -759,24 +780,48 @@
     const mobileLinks = document.querySelectorAll('.mobile-link');
     const mobileBack = document.getElementById('mobileBack');
 
-    function toggleMobileMenu(forceClose = false) {
-      const isOpen = forceClose ? false : !mobileMenu.classList.contains('open');
+    function openMobileMenu() {
+      mobileMenu.classList.add('open');
+      hamburger.classList.add('active');
+      document.body.classList.add('menu-open');
 
-      hamburger.classList.toggle('active', isOpen);
-      mobileMenu.classList.toggle('open', isOpen);
-      document.body.classList.toggle('menu-open', isOpen);
-      hamburger.setAttribute('aria-expanded', String(isOpen));
+      mobileMenu.setAttribute('aria-hidden', 'false');
+      hamburger.setAttribute('aria-expanded', 'true');
     }
 
-    hamburger.addEventListener('click', () => toggleMobileMenu());
+    function closeMobileMenu() {
+      mobileMenu.classList.remove('open');
+      hamburger.classList.remove('active');
+      document.body.classList.remove('menu-open');
+
+      mobileMenu.setAttribute('aria-hidden', 'true');
+      hamburger.setAttribute('aria-expanded', 'false');
+    }
+
+    hamburger.addEventListener('click', () => {
+      if (mobileMenu.classList.contains('open')) {
+        closeMobileMenu();
+      } else {
+        openMobileMenu();
+      }
+    });
 
     mobileBack.addEventListener('click', (event) => {
       event.preventDefault();
-      toggleMobileMenu(true);
+      closeMobileMenu();
     });
 
     mobileLinks.forEach(link => {
-      link.addEventListener('click', () => toggleMobileMenu(true));
+      link.addEventListener('click', () => {
+        closeMobileMenu();
+      });
+    });
+
+    // ESC 키로 메뉴 닫기
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && mobileMenu.classList.contains('open')) {
+        closeMobileMenu();
+      }
     });
 
     // Sector filter
