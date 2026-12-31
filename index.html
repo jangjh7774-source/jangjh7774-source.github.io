@@ -171,6 +171,22 @@
       text-decoration: none;
     }
 
+    /* Mobile menu BACK button */
+    .mobile-menu .mobile-back {
+      position: absolute;
+      top: 28px;
+      left: 6%;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      letter-spacing: 0.22em;
+      color: var(--text-muted);
+      padding: 10px 0;
+    }
+
+    .mobile-menu .mobile-back:hover {
+      color: var(--rose-white);
+    }
+
     .hero {
       min-height: 100svh;
       display: flex;
@@ -468,6 +484,11 @@
       background: var(--burgundy-bright);
     }
 
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
     .form-result {
       display: none;
       margin-top: 18px;
@@ -548,7 +569,7 @@
       <li><a href="#inquiry">Contact</a></li>
     </ul>
 
-    <button class="hamburger" id="hamburger" aria-label="Menu">
+    <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
       <span></span>
       <span></span>
       <span></span>
@@ -556,7 +577,8 @@
   </header>
 
   <!-- Mobile Fullscreen Menu -->
-  <nav class="mobile-menu" id="mobileMenu">
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
+    <a href="#" class="mobile-back" id="mobileBack">BACK</a>
     <a href="#heritage" class="mobile-link">Heritage</a>
     <a href="#partners" class="mobile-link">Partners</a>
     <a href="notices.html" class="mobile-link">Notice</a>
@@ -688,12 +710,10 @@
           </div>
         </div>
 
-        <button type="submit" class="submit-btn">SEND INQUIRY</button>
+        <button type="submit" class="submit-btn" id="submitBtn">SEND INQUIRY</button>
       </form>
 
-      <div class="form-result" id="formResult">
-        문의 내용이 정상적으로 확인되었습니다. 담당자(031-945-8507)가 곧 연락드리겠습니다.
-      </div>
+      <div class="form-result" id="formResult" role="status" aria-live="polite"></div>
     </div>
   </section>
 
@@ -721,6 +741,7 @@
     const hamburger = document.getElementById('hamburger');
     const mobileMenu = document.getElementById('mobileMenu');
     const mobileLinks = document.querySelectorAll('.mobile-link');
+    const mobileBack = document.getElementById('mobileBack');
 
     function toggleMobileMenu(forceClose = false) {
       const isOpen = forceClose ? false : !mobileMenu.classList.contains('open');
@@ -728,9 +749,15 @@
       hamburger.classList.toggle('active', isOpen);
       mobileMenu.classList.toggle('open', isOpen);
       document.body.classList.toggle('menu-open', isOpen);
+      hamburger.setAttribute('aria-expanded', String(isOpen));
     }
 
     hamburger.addEventListener('click', () => toggleMobileMenu());
+
+    mobileBack.addEventListener('click', (event) => {
+      event.preventDefault();
+      toggleMobileMenu(true);
+    });
 
     mobileLinks.forEach(link => {
       link.addEventListener('click', () => toggleMobileMenu(true));
@@ -782,15 +809,56 @@
       });
     });
 
-    // Inquiry form preview
+    // Inquiry form: sends data to the Cloudflare Worker API.
+    // The Worker email endpoint will be configured in the next step.
     const form = document.getElementById('inquiryForm');
     const formResult = document.getElementById('formResult');
+    const submitBtn = document.getElementById('submitBtn');
 
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
 
-      formResult.style.display = 'block';
-      form.reset();
+      formResult.style.display = 'none';
+      formResult.textContent = '';
+
+      const payload = {
+        company: document.getElementById('company').value.trim(),
+        manager: document.getElementById('manager').value.trim(),
+        phone: document.getElementById('phone').value.trim(),
+        sector: document.getElementById('sector').value,
+        message: document.getElementById('message').value.trim()
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'SENDING...';
+
+      try {
+        const response = await fetch('https://ace-api.jangjh7774.workers.dev/api/inquiry', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || result.success !== true) {
+          throw new Error(result.error || '문의 전송에 실패했습니다.');
+        }
+
+        formResult.textContent = '문의가 정상적으로 접수되었습니다. 담당자가 확인 후 연락드리겠습니다.';
+        formResult.style.display = 'block';
+        form.reset();
+
+      } catch (error) {
+        formResult.textContent = '현재 문의 전송이 완료되지 않았습니다. 잠시 후 다시 시도하시거나 031-945-8507로 연락해 주세요.';
+        formResult.style.display = 'block';
+
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'SEND INQUIRY';
+      }
     });
   </script>
 </body>
