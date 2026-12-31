@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -55,7 +56,6 @@
       overflow: hidden;
     }
 
-    /* Header Navigation */
     header {
       position: fixed;
       top: 0;
@@ -108,7 +108,6 @@
       color: var(--rose-white);
     }
 
-    /* Mobile Hamburger Button */
     .hamburger {
       display: none;
       flex-direction: column;
@@ -133,14 +132,15 @@
     .hamburger.active span:nth-child(1) {
       transform: translateY(7px) rotate(45deg);
     }
+
     .hamburger.active span:nth-child(2) {
       opacity: 0;
     }
+
     .hamburger.active span:nth-child(3) {
       transform: translateY(-7px) rotate(-45deg);
     }
 
-    /* Mobile Fullscreen Drawer */
     .mobile-menu {
       position: fixed;
       inset: 0;
@@ -171,7 +171,6 @@
       text-decoration: none;
     }
 
-    /* Hero Section - Ultra Minimal Luxury */
     .hero {
       min-height: 100svh;
       display: flex;
@@ -263,7 +262,6 @@
       50% { opacity: 0.9; }
     }
 
-    /* Sections */
     section {
       padding: 104px 6%;
       max-width: 1180px;
@@ -302,7 +300,6 @@
       word-break: keep-all;
     }
 
-    /* Heritage */
     .heritage-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -330,7 +327,6 @@
       word-break: keep-all;
     }
 
-    /* Partners */
     .filter-tabs {
       display: flex;
       flex-wrap: wrap;
@@ -402,7 +398,6 @@
       word-break: keep-all;
     }
 
-    /* Inquiry */
     .inquiry-wrap {
       background: var(--bg-surface);
       border: 1px solid var(--border-light);
@@ -483,7 +478,6 @@
       font-size: 0.86rem;
     }
 
-    /* Footer */
     footer {
       border-top: 1px solid var(--border-light);
       padding: 56px 6% 44px;
@@ -512,23 +506,27 @@
       letter-spacing: 0.14em;
     }
 
-    /* Mobile Breakpoint */
     @media (max-width: 768px) {
       .nav-links {
         display: none;
       }
+
       .hamburger {
         display: flex;
       }
+
       header {
         padding: 18px 6%;
       }
+
       section {
         padding: 80px 5%;
       }
+
       .form-grid {
         grid-template-columns: 1fr;
       }
+
       .inquiry-wrap,
       .sector-panel {
         padding: 32px 20px;
@@ -541,13 +539,15 @@
   <!-- Header -->
   <header id="header">
     <a href="#" class="nav-brand">ACE</a>
+
     <ul class="nav-links">
       <li><a href="#heritage">Heritage</a></li>
       <li><a href="#partners">Partners</a></li>
-      <li><a href="notices.html" target="_blank" rel="noopener">Notice</a></li>
-      <li><a href="portfolio.html" target="_blank" rel="noopener">Portfolio</a></li>
+      <li><a href="notices.html">Notice</a></li>
+      <li><a href="portfolio.html">Portfolio</a></li>
       <li><a href="#inquiry">Contact</a></li>
     </ul>
+
     <button class="hamburger" id="hamburger" aria-label="Menu">
       <span></span>
       <span></span>
@@ -559,8 +559,8 @@
   <nav class="mobile-menu" id="mobileMenu">
     <a href="#heritage" class="mobile-link">Heritage</a>
     <a href="#partners" class="mobile-link">Partners</a>
-    <a href="notices.html" target="_blank" rel="noopener" class="mobile-link">Notice</a>
-    <a href="portfolio.html" target="_blank" rel="noopener" class="mobile-link">Portfolio</a>
+    <a href="notices.html" class="mobile-link">Notice</a>
+    <a href="portfolio.html" class="mobile-link">Portfolio</a>
     <a href="#inquiry" class="mobile-link">Contact</a>
   </nav>
 
@@ -572,6 +572,7 @@
       <div class="hero-hairline"></div>
       <p class="hero-est">EST. 2005</p>
     </div>
+
     <a href="#heritage" class="scroll-cue">
       <span>Scroll</span>
       <div class="scroll-line"></div>
@@ -588,15 +589,18 @@
         서울·수도권 주요 업장에 안정적인 공급과 맞춤형 큐레이션을 제공합니다.
       </p>
     </div>
+
     <div class="heritage-grid">
       <div class="heritage-card">
         <h3>EST. 2005</h3>
         <p>20년 이상의 주류 도매 업력을 바탕으로 축적된 신뢰와 안정적인 유통 노하우를 갖추고 있습니다.</p>
       </div>
+
       <div class="heritage-card">
         <h3>IMPORT & SPECIALTY</h3>
         <p>와인, 위스키, 꼬냑, 수입 생맥주 등 업장의 개성을 살리는 수입주류 및 특정주류에 집중합니다.</p>
       </div>
+
       <div class="heritage-card">
         <h3>B2B ONLY</h3>
         <p>온라인 직접 판매가 아닌, 주류 면허 보유 업장과의 정식 거래 및 대면·유선 상담 원칙을 준수합니다.</p>
@@ -626,6 +630,7 @@
       <p id="sectorDesc">
         코스 페어링 및 글라스·보틀 리스트에 최적화된 수입 와인과 프리미엄 스피리츠를 중심으로 제안합니다.
       </p>
+
       <div class="sector-tags" id="sectorTags">
         <span>수입 와인 큐레이션</span>
         <span>스파클링·샴페인</span>
@@ -655,14 +660,17 @@
             <label for="company">업장명 *</label>
             <input type="text" id="company" name="company" placeholder="예: 에이스 와인바" required />
           </div>
+
           <div class="form-group">
             <label for="manager">담당자 성함 *</label>
             <input type="text" id="manager" name="manager" placeholder="홍길동" required />
           </div>
+
           <div class="form-group">
             <label for="phone">연락처 *</label>
             <input type="tel" id="phone" name="phone" placeholder="010-0000-0000" required />
           </div>
+
           <div class="form-group">
             <label for="sector">업종 선택</label>
             <select id="sector" name="sector">
@@ -673,13 +681,16 @@
               <option value="기타">기타</option>
             </select>
           </div>
+
           <div class="form-group full">
             <label for="message">문의 내용</label>
             <textarea id="message" name="message" placeholder="희망 주종(와인, 위스키, 꼬냑, 수입 생맥주 등) 및 지역, 상담 가능 시간을 남겨주세요."></textarea>
           </div>
         </div>
+
         <button type="submit" class="submit-btn">SEND INQUIRY</button>
       </form>
+
       <div class="form-result" id="formResult">
         문의 내용이 정상적으로 확인되었습니다. 담당자(031-945-8507)가 곧 연락드리겠습니다.
       </div>
@@ -689,16 +700,19 @@
   <!-- Footer -->
   <footer>
     <div class="footer-brand">ACE ALCOHOLIC LIQUORS CO., LTD.</div>
+
     <div class="footer-info">
       합자회사 에이스주산 | 경기도 파주시 상지석길 418-174 (상지석동 137-8)<br />
       Tel. 031-945-8507 | Fax. 031-947-8166
     </div>
+
     <p class="footer-copy">© 2005–2026 ACE ALCOHOLIC LIQUORS CO., LTD. ALL RIGHTS RESERVED.</p>
   </footer>
 
   <script>
     // Header scroll
     const header = document.getElementById('header');
+
     window.addEventListener('scroll', () => {
       header.classList.toggle('scrolled', window.scrollY > 40);
     }, { passive: true });
@@ -710,13 +724,17 @@
 
     function toggleMobileMenu(forceClose = false) {
       const isOpen = forceClose ? false : !mobileMenu.classList.contains('open');
+
       hamburger.classList.toggle('active', isOpen);
       mobileMenu.classList.toggle('open', isOpen);
       document.body.classList.toggle('menu-open', isOpen);
     }
 
     hamburger.addEventListener('click', () => toggleMobileMenu());
-    mobileLinks.forEach(link => link.addEventListener('click', () => toggleMobileMenu(true)));
+
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => toggleMobileMenu(true));
+    });
 
     // Sector filter
     const sectorData = {
@@ -725,16 +743,19 @@
         desc: '코스 페어링 및 글라스·보틀 리스트에 최적화된 수입 와인과 프리미엄 스피리츠를 중심으로 제안합니다.',
         tags: ['수입 와인 큐레이션', '스파클링·샴페인', '페어링 스피리츠']
       },
+
       hotel: {
         title: '호텔·라운지',
         desc: '연회, 클럽 라운지, 바 메뉴에 적합한 싱글몰트 위스키·꼬냑 및 안정적인 볼륨 라인업을 구성합니다.',
         tags: ['싱글몰트 위스키', '프리미엄 꼬냑', '연회용 와인']
       },
+
       golf: {
         title: '골프장 (클럽하우스·스타트하우스)',
         desc: '회전율과 납품 안정성을 고려한 클럽하우스 대식당·스타트하우스·그늘집 주력 품목을 선별해 공급합니다.',
         tags: ['수입 생맥주 케그', '클럽하우스 와인', '정기 납품 관리']
       },
+
       pub: {
         title: '펍·캐주얼 다이닝',
         desc: '매장 콘셉트에 맞는 수입 생맥주와 캐주얼하게 즐기기 좋은 데일리 와인·위스키를 중심으로 탐색할 수 있습니다.',
@@ -750,8 +771,11 @@
     buttons.forEach(btn => {
       btn.addEventListener('click', () => {
         buttons.forEach(b => b.classList.remove('active'));
+
         btn.classList.add('active');
+
         const info = sectorData[btn.dataset.sector];
+
         sectorTitle.textContent = info.title;
         sectorDesc.textContent = info.desc;
         sectorTags.innerHTML = info.tags.map(t => `<span>${t}</span>`).join('');
@@ -761,8 +785,10 @@
     // Inquiry form preview
     const form = document.getElementById('inquiryForm');
     const formResult = document.getElementById('formResult');
+
     form.addEventListener('submit', (e) => {
       e.preventDefault();
+
       formResult.style.display = 'block';
       form.reset();
     });
