@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -12,7 +13,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Gowun+Batang:wght@400&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet" />
 
-  <!-- PDF.js: 좌우 분할 없는 PDF 뷰어 -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
   <style>
@@ -381,6 +381,47 @@
       background: var(--burgundy);
     }
 
+    /* 회원 전용 PDF 안내 */
+    .member-notice {
+      text-align: center;
+      padding: 42px 20px;
+      background: rgba(11, 5, 7, 0.55);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .member-notice-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      letter-spacing: 0.22em;
+      color: var(--rose-white);
+      margin-bottom: 12px;
+    }
+
+    .member-notice-text {
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      line-height: 1.9;
+      margin-bottom: 22px;
+    }
+
+    .member-login-btn {
+      display: inline-block;
+      min-width: 130px;
+      padding: 9px 22px;
+      color: var(--rose-white);
+      text-decoration: none;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.2em;
+      border: 1px solid var(--burgundy-bright);
+      background: rgba(94, 23, 47, 0.35);
+      transition: background 0.25s ease;
+    }
+
+    .member-login-btn:hover {
+      background: var(--burgundy-bright);
+    }
+
     /* PDF 단일 화면 뷰어 */
     .pdf-slot {
       width: 100%;
@@ -647,6 +688,10 @@
       .modal-box {
         padding: 34px 20px 24px;
       }
+
+      .member-notice {
+        padding: 34px 14px;
+      }
     }
   </style>
 </head>
@@ -812,6 +857,7 @@
     // API connection
     const API_BASE = "https://ace-api.jangjh7774.workers.dev";
     const TOKEN_KEY = "ace_admin_token";
+    const MEMBER_TOKEN_KEY = "ace_member_token";
 
     const CATEGORIES = {
       wine: "Wine",
@@ -941,6 +987,26 @@
       });
 
       activeBlobUrls.clear();
+    }
+
+    // Member-only PDF notice
+    function showMemberLoginNotice(slot) {
+      if (!slot) return;
+
+      slot.innerHTML = `
+        <div class="member-notice">
+          <h3 class="member-notice-title">MEMBERS ONLY</h3>
+
+          <p class="member-notice-text">
+            PDF 자료는 회원 로그인 후 이용할 수 있습니다.<br />
+            로그인 후 다시 PDF를 열어 주세요.
+          </p>
+
+          <a href="index.html" class="member-login-btn">
+            LOGIN
+          </a>
+        </div>
+      `;
     }
 
     // Admin UI
@@ -1119,7 +1185,7 @@
       bindItemEvents(items);
     }
 
-    // Render PDF pages in one column, without a thumbnail sidebar
+    // Render PDF pages in one column
     async function renderPdfPages(pdfDoc, slot) {
       slot.innerHTML = '<div class="pdf-viewer"></div>';
 
@@ -1189,16 +1255,18 @@
         return;
       }
 
+      // Check member login before requesting the PDF.
+      const memberToken =
+        localStorage.getItem(MEMBER_TOKEN_KEY) || "";
+
+      if (!memberToken) {
+        showMemberLoginNotice(slot);
+        return;
+      }
+
       slot.innerHTML = '<div class="pdf-loading">Loading PDF...</div>';
 
       try {
-        // Use the signed-in member token for the member-only PDF endpoint.
-        const memberToken = localStorage.getItem("ace_member_token") || "";
-
-        if (!memberToken) {
-          throw new Error("Please log in as a member to view or download this PDF.");
-        }
-
         const response = await fetch(
           `${API_BASE}/api/products/${productId}/file`,
           {
@@ -1208,6 +1276,13 @@
             }
           }
         );
+
+        // Expired or invalid member login
+        if (response.status === 401 || response.status === 403) {
+          localStorage.removeItem(MEMBER_TOKEN_KEY);
+          showMemberLoginNotice(slot);
+          return;
+        }
 
         if (!response.ok) {
           throw new Error("PDF could not be loaded.");
@@ -1316,6 +1391,11 @@
 
           if (!itemElement) return;
 
+          if (!localStorage.getItem(MEMBER_TOKEN_KEY)) {
+            showMemberLoginNotice(itemElement.querySelector(".pdf-slot"));
+            return;
+          }
+
           if (!activeBlobUrls.has(String(id))) {
             await loadPdf(id, itemElement);
           }
@@ -1337,6 +1417,11 @@
           const itemElement = link.closest(".item");
 
           if (!itemElement) return;
+
+          if (!localStorage.getItem(MEMBER_TOKEN_KEY)) {
+            showMemberLoginNotice(itemElement.querySelector(".pdf-slot"));
+            return;
+          }
 
           if (!activeBlobUrls.has(String(id))) {
             await loadPdf(id, itemElement);
