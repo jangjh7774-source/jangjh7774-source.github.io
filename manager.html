@@ -1,0 +1,865 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#180d11">
+
+  <title>ACE ADMIN | Manager</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #180d11;
+      --bg-light: #211319;
+      --panel: #26171d;
+      --panel-hover: #302027;
+      --wine: #713449;
+      --gold: #c5a477;
+      --gold-light: #e1c49a;
+      --text: #f3ece8;
+      --muted: #a99a9b;
+      --line: rgba(197,164,119,.22);
+      --danger: #d98b8b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(
+          ellipse at 50% 0%,
+          rgba(113,52,73,.22),
+          transparent 55%
+        ),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Noto Sans KR', sans-serif;
+      font-weight: 300;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* LOGIN */
+
+    .login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .login-box {
+      width: 100%;
+      max-width: 430px;
+      text-align: center;
+      padding: 52px 38px 42px;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(
+          145deg,
+          rgba(48,29,37,.95),
+          rgba(25,14,19,.98)
+        );
+      box-shadow: 0 25px 80px rgba(0,0,0,.35);
+    }
+
+    .login-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 42px;
+      letter-spacing: 5px;
+      color: var(--gold-light);
+      font-weight: 500;
+    }
+
+    .login-subtitle {
+      font-size: 9px;
+      letter-spacing: 4px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .login-line {
+      width: 42px;
+      height: 1px;
+      background: var(--gold);
+      margin: 30px auto;
+    }
+
+    .login-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 29px;
+      font-weight: 400;
+      letter-spacing: 1px;
+      margin: 0 0 10px;
+    }
+
+    .login-description {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.9;
+      margin-bottom: 30px;
+    }
+
+    .password-input {
+      width: 100%;
+      height: 49px;
+      background: rgba(0,0,0,.22);
+      border: 1px solid var(--line);
+      color: var(--text);
+      padding: 0 15px;
+      text-align: center;
+      letter-spacing: 5px;
+      outline: none;
+      transition: .25s;
+    }
+
+    .password-input:focus {
+      border-color: var(--gold);
+    }
+
+    .password-input::placeholder {
+      color: #78686e;
+      letter-spacing: 2px;
+      font-size: 11px;
+    }
+
+    .login-button {
+      width: 100%;
+      height: 49px;
+      margin-top: 14px;
+      background: linear-gradient(135deg,#8b455c,#552637);
+      border: 1px solid rgba(197,164,119,.4);
+      color: #fff;
+      font-size: 10px;
+      letter-spacing: 3px;
+      transition: .25s;
+    }
+
+    .login-button:hover {
+      background: linear-gradient(135deg,#a45b70,#713449);
+    }
+
+    .login-button:disabled {
+      opacity: .5;
+      cursor: wait;
+    }
+
+    .login-error {
+      min-height: 20px;
+      margin-top: 14px;
+      font-size: 11px;
+      color: var(--danger);
+    }
+
+    .login-footer {
+      margin-top: 35px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: #76646b;
+    }
+
+    /* DASHBOARD */
+
+    .container {
+      width: min(1120px, calc(100% - 48px));
+      margin: auto;
+    }
+
+    header {
+      height: 90px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-main {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 27px;
+      letter-spacing: 3px;
+      color: var(--gold-light);
+    }
+
+    .brand-sub {
+      font-size: 8px;
+      letter-spacing: 3px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .logout-button {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      padding: 10px 18px;
+      font-size: 9px;
+      letter-spacing: 2px;
+      transition: .2s;
+    }
+
+    .logout-button:hover {
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+
+    .hero {
+      padding: 65px 0 35px;
+    }
+
+    .eyebrow {
+      font-size: 9px;
+      color: var(--gold);
+      letter-spacing: 4px;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      font-size: clamp(36px,5vw,52px);
+      margin: 13px 0 10px;
+      letter-spacing: 1px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.9;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 35px 0 17px;
+      padding-bottom: 13px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-heading h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 23px;
+      font-weight: 400;
+      margin: 0;
+    }
+
+    .section-heading span {
+      font-size: 9px;
+      color: var(--gold);
+      letter-spacing: 2px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 14px;
+    }
+
+    .stat-card {
+      min-height: 145px;
+      padding: 23px 20px;
+      border: 1px solid var(--line);
+      background: linear-gradient(145deg,#2a1a21,#201218);
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 9px;
+      letter-spacing: 2px;
+    }
+
+    .stat-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 39px;
+      color: var(--gold-light);
+      margin: 17px 0 4px;
+    }
+
+    .stat-description {
+      font-size: 10px;
+      color: #88777c;
+    }
+
+    .management-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 15px;
+    }
+
+    .management-card {
+      display: block;
+      min-height: 190px;
+      padding: 27px 23px;
+      text-decoration: none;
+      color: var(--text);
+      border: 1px solid var(--line);
+      background: rgba(38,23,29,.72);
+      transition: .25s;
+    }
+
+    .management-card:hover {
+      background: var(--panel-hover);
+      border-color: var(--gold);
+      transform: translateY(-3px);
+    }
+
+    .card-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px;
+      color: var(--gold);
+      letter-spacing: 2px;
+    }
+
+    .management-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 23px;
+      font-weight: 400;
+      margin: 22px 0 9px;
+    }
+
+    .management-card p {
+      font-size: 10px;
+      color: var(--muted);
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    .card-arrow {
+      display: block;
+      text-align: right;
+      color: var(--gold);
+      font-size: 11px;
+      margin-top: 17px;
+    }
+
+    .info-box {
+      margin-top: 27px;
+      padding: 17px 20px;
+      border-left: 2px solid var(--gold);
+      background: rgba(197,164,119,.06);
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.9;
+    }
+
+    footer {
+      margin-top: 65px;
+      padding: 22px 0;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      color: #79676e;
+      font-size: 9px;
+      letter-spacing: 1.5px;
+    }
+
+    @media(max-width:760px) {
+      .stats {
+        grid-template-columns: repeat(2,1fr);
+      }
+
+      .management-grid {
+        grid-template-columns: repeat(2,1fr);
+      }
+
+      .hero {
+        padding-top: 45px;
+      }
+    }
+
+    @media(max-width:480px) {
+      .container {
+        width: calc(100% - 30px);
+      }
+
+      header {
+        height: 75px;
+      }
+
+      .brand-main {
+        font-size: 23px;
+      }
+
+      .hero h1 {
+        font-size: 39px;
+      }
+
+      .stats {
+        gap: 9px;
+      }
+
+      .stat-card {
+        min-height: 125px;
+        padding: 17px 13px;
+      }
+
+      .stat-number {
+        font-size: 33px;
+      }
+
+      .management-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .management-card {
+        min-height: 155px;
+      }
+
+      .login-box {
+        padding: 42px 23px 35px;
+      }
+
+      footer {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ADMIN LOGIN -->
+
+  <section id="loginView" class="login-screen">
+
+    <div class="login-box">
+
+      <div class="login-logo">ACE</div>
+      <div class="login-subtitle">ALCOHOLIC LIQUORS CO., LTD.</div>
+
+      <div class="login-line"></div>
+
+      <h1 class="login-title">Administrator</h1>
+
+      <p class="login-description">
+        관리자 전용 페이지입니다.<br>
+        ADMIN 번호를 입력해 주세요.
+      </p>
+
+      <form id="loginForm">
+
+        <input
+          type="password"
+          id="adminPassword"
+          class="password-input"
+          placeholder="PASSWORD"
+          autocomplete="current-password"
+          required
+        >
+
+        <button
+          type="submit"
+          id="loginButton"
+          class="login-button"
+        >
+          ENTER ADMIN PAGE
+        </button>
+
+        <div id="loginError" class="login-error"></div>
+
+      </form>
+
+      <div class="login-footer">
+        ACE LIQUOR · PRIVATE ADMINISTRATION
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ADMIN DASHBOARD -->
+
+  <section id="dashboardView" class="hidden">
+
+    <div class="container">
+
+      <header>
+
+        <a href="index.html" class="brand">
+          <div class="brand-main">ACE</div>
+          <div class="brand-sub">ADMINISTRATION</div>
+        </a>
+
+        <button
+          type="button"
+          class="logout-button"
+          id="logoutButton"
+        >
+          LOG OUT
+        </button>
+
+      </header>
+
+
+      <section class="hero">
+
+        <div class="eyebrow">MANAGEMENT SYSTEM</div>
+
+        <h1>Manager Dashboard</h1>
+
+        <p>
+          에이스주산 홈페이지 관리 시스템입니다.<br>
+          각 관리 메뉴를 통해 홈페이지 운영 현황을 관리할 수 있습니다.
+        </p>
+
+      </section>
+
+
+      <div class="section-heading">
+        <h2>Overview</h2>
+        <span>BUSINESS STATUS</span>
+      </div>
+
+
+      <div class="stats">
+
+        <div class="stat-card">
+          <div class="stat-label">TOTAL MEMBERS</div>
+          <div class="stat-number" id="memberCount">—</div>
+          <div class="stat-description">전체 가입 회원</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-label">INQUIRIES</div>
+          <div class="stat-number" id="inquiryCount">—</div>
+          <div class="stat-description">고객 문의</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-label">PORTFOLIO</div>
+          <div class="stat-number" id="portfolioCount">—</div>
+          <div class="stat-description">포트폴리오 자료</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-label">NOTICES</div>
+          <div class="stat-number" id="noticeCount">—</div>
+          <div class="stat-description">등록 공지사항</div>
+        </div>
+
+      </div>
+
+
+      <div class="section-heading">
+        <h2>Management</h2>
+        <span>ADMIN TOOLS</span>
+      </div>
+
+
+      <div class="management-grid">
+
+        <a href="notices.html" class="management-card">
+          <div class="card-number">01 / NOTICE</div>
+          <h3>Notice Management</h3>
+          <p>
+            공지사항 작성 및 수정<br>
+            기존 공지사항 관리
+          </p>
+          <span class="card-arrow">OPEN →</span>
+        </a>
+
+
+        <a href="portfolio.html" class="management-card">
+          <div class="card-number">02 / PORTFOLIO</div>
+          <h3>Portfolio Management</h3>
+          <p>
+            제품 자료 관리<br>
+            PDF 등록 및 관리
+          </p>
+          <span class="card-arrow">OPEN →</span>
+        </a>
+
+
+        <a href="index.html" class="management-card">
+          <div class="card-number">03 / WEBSITE</div>
+          <h3>Main Website</h3>
+          <p>
+            에이스주산 홈페이지<br>
+            일반 방문자 화면 확인
+          </p>
+          <span class="card-arrow">OPEN →</span>
+        </a>
+
+      </div>
+
+
+      <div class="info-box">
+        <strong>ADMIN INFORMATION</strong><br>
+        회원 수와 고객 문의 수는 실제 데이터베이스 통계 API가 연결되어야 표시됩니다.
+        현재 연결되지 않은 항목은 임의의 숫자를 표시하지 않습니다.
+      </div>
+
+
+      <footer>
+        <span>© ACE LIQUOR</span>
+        <span>PRIVATE ADMINISTRATION SYSTEM</span>
+      </footer>
+
+    </div>
+
+  </section>
+
+
+  <script>
+    (() => {
+
+      "use strict";
+
+      const API_BASE =
+        "https://ace-api.jangjh7774.workers.dev";
+
+      const TOKEN_KEY = "ace_admin_token";
+
+      const loginView =
+        document.getElementById("loginView");
+
+      const dashboardView =
+        document.getElementById("dashboardView");
+
+
+      function showDashboard() {
+
+        loginView.classList.add("hidden");
+
+        dashboardView.classList.remove("hidden");
+
+        loadDashboard();
+
+      }
+
+
+      function showLogin(message = "") {
+
+        dashboardView.classList.add("hidden");
+
+        loginView.classList.remove("hidden");
+
+        document.getElementById("loginError").textContent =
+          message;
+
+      }
+
+
+      async function loadDashboard() {
+
+        const token =
+          sessionStorage.getItem(TOKEN_KEY);
+
+        if (!token) {
+          showLogin();
+          return;
+        }
+
+        const results = await Promise.allSettled([
+
+          fetch(`${API_BASE}/api/admin/products`, {
+            headers: {
+              "Authorization": `Bearer ${token}`
+            }
+          }),
+
+          fetch(`${API_BASE}/api/notices`)
+
+        ]);
+
+
+        if (results[0].status === "fulfilled") {
+
+          const response = results[0].value;
+
+          if (response.status === 401 ||
+              response.status === 403) {
+
+            sessionStorage.removeItem(TOKEN_KEY);
+
+            showLogin("관리자 인증이 만료되었습니다.");
+
+            return;
+          }
+
+          if (response.ok) {
+
+            const data = await response.json();
+
+            const items = Array.isArray(data)
+              ? data
+              : (data.products || data.items || data.data || []);
+
+            if (Array.isArray(items)) {
+
+              document.getElementById("portfolioCount")
+                .textContent = items.length.toLocaleString("en-US");
+
+            }
+
+          }
+
+        }
+
+
+        if (results[1].status === "fulfilled") {
+
+          const response = results[1].value;
+
+          if (response.ok) {
+
+            const data = await response.json();
+
+            const items = Array.isArray(data)
+              ? data
+              : (data.notices || data.items || data.data || []);
+
+            if (Array.isArray(items)) {
+
+              document.getElementById("noticeCount")
+                .textContent = items.length.toLocaleString("en-US");
+
+            }
+
+          }
+
+        }
+
+      }
+
+
+      document
+        .getElementById("loginForm")
+        .addEventListener("submit", async (event) => {
+
+          event.preventDefault();
+
+          const password =
+            document.getElementById("adminPassword")
+              .value.trim();
+
+          if (!password) return;
+
+          const button =
+            document.getElementById("loginButton");
+
+          const error =
+            document.getElementById("loginError");
+
+          button.disabled = true;
+
+          button.textContent = "AUTHENTICATING...";
+
+          error.textContent = "";
+
+
+          try {
+
+            const response = await fetch(
+              `${API_BASE}/api/admin/auth`,
+              {
+                method: "POST",
+
+                headers: {
+                  "Authorization": `Bearer ${password}`,
+                  "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({})
+              }
+            );
+
+
+            const result =
+              await response.json().catch(() => ({}));
+
+
+            if (
+              !response.ok ||
+              result.success !== true ||
+              result.authenticated === false
+            ) {
+
+              throw new Error(
+                result.error || "ADMIN 번호를 확인해 주세요."
+              );
+
+            }
+
+
+            sessionStorage.setItem(
+              TOKEN_KEY,
+              password
+            );
+
+            document.getElementById("adminPassword").value = "";
+
+            showDashboard();
+
+          } catch (error) {
+
+            document.getElementById("loginError").textContent =
+              error.message || "인증 중 오류가 발생했습니다.";
+
+          } finally {
+
+            button.disabled = false;
+
+            button.textContent = "ENTER ADMIN PAGE";
+
+          }
+
+        });
+
+
+      document
+        .getElementById("logoutButton")
+        .addEventListener("click", () => {
+
+          sessionStorage.removeItem(TOKEN_KEY);
+
+          showLogin("로그아웃되었습니다.");
+
+        });
+
+
+      if (sessionStorage.getItem(TOKEN_KEY)) {
+
+        showDashboard();
+
+      }
+
+    })();
+  </script>
+
+</body>
+</html>
