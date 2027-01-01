@@ -83,6 +83,15 @@
       padding: 16px 6%;
     }
 
+    /* ACE 로고와 방문자 수 */
+    .nav-brand-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+      flex-shrink: 0;
+    }
+
     .nav-brand {
       font-family: 'Cormorant Garamond', serif;
       font-size: 1.3rem;
@@ -91,6 +100,17 @@
       color: var(--rose-white);
       text-decoration: none;
       flex-shrink: 0;
+    }
+
+    .visit-counter {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.82rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      white-space: nowrap;
+      line-height: 1;
+      opacity: 0.9;
     }
 
     .nav-links {
@@ -936,6 +956,10 @@
       .hamburger { display: flex; }
       header { padding: 14px 6%; }
       header.scrolled { padding: 12px 6%; }
+
+      /* 모바일에서는 방문자 수만 숨김 */
+      .visit-counter { display: none; }
+
       section { padding: 80px 5%; }
       .form-grid { grid-template-columns: 1fr; }
       .inquiry-wrap, .sector-panel { padding: 32px 20px; }
@@ -967,7 +991,12 @@
 
 <body>
   <header id="header">
-    <a href="https://jangjh7774-source.github.io/" target="_self" class="nav-brand" aria-label="ACE 홈페이지">ACE</a>
+
+    <!-- ACE 로고 및 방문자 수 -->
+    <div class="nav-brand-group">
+      <a href="https://jangjh7774-source.github.io/" target="_self" class="nav-brand" aria-label="ACE 홈페이지">ACE</a>
+      <span class="visit-counter" id="visitCounter" aria-live="polite">Today -- / Total --</span>
+    </div>
 
     <ul class="nav-links">
       <li><a href="#heritage" target="_self">Heritage</a></li>
@@ -1282,6 +1311,58 @@
     // 서버 주소
     const API_BASE = 'https://ace-api.jangjh7774.workers.dev';
     const MEMBER_TOKEN_KEY = 'ace_member_token';
+
+    // =====================================
+    // 방문자 수 집계
+    // 모든 방문을 서버에 기록
+    // PC와 모바일 모두 집계
+    // =====================================
+    async function loadVisitCounter() {
+      const counter = document.getElementById('visitCounter');
+
+      if (!counter) return;
+
+      try {
+        const response = await fetch(`${API_BASE}/api/visit`, {
+          method: 'GET',
+          cache: 'no-store'
+        });
+
+        let result;
+
+        try {
+          result = await response.json();
+        } catch {
+          throw new Error('방문자 정보를 확인할 수 없습니다.');
+        }
+
+        if (!response.ok || !result || result.success !== true) {
+          throw new Error(result?.error || '방문자 집계에 실패했습니다.');
+        }
+
+        const today = Number(result.today);
+        const total = Number(result.total);
+
+        if (
+          !Number.isSafeInteger(today) ||
+          !Number.isSafeInteger(total) ||
+          today < 0 ||
+          total < 0
+        ) {
+          throw new Error('방문자 숫자가 올바르지 않습니다.');
+        }
+
+        counter.textContent =
+          `Today ${today.toLocaleString('en-US')} / Total ${total.toLocaleString('en-US')}`;
+
+      } catch (error) {
+        console.error('Visit counter error:', error);
+        counter.textContent = 'Today -- / Total --';
+      }
+    }
+
+    // 페이지가 열릴 때마다 방문 기록
+    loadVisitCounter();
 
     // 회원 로그인 상태
     let memberToken = localStorage.getItem(MEMBER_TOKEN_KEY) || '';
