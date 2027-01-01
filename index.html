@@ -45,10 +45,7 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html {
-      scroll-behavior: smooth;
-      overflow-x: hidden;
-    }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
 
     body {
       background-color: var(--bg-deep);
@@ -61,8 +58,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    body.menu-open,
-    body.modal-open {
+    body.menu-open, body.modal-open {
       overflow: hidden;
       touch-action: none;
     }
@@ -115,9 +111,7 @@
       white-space: nowrap;
     }
 
-    .nav-links a:hover {
-      color: var(--rose-white);
-    }
+    .nav-links a:hover { color: var(--rose-white); }
 
     .nav-links .login-link {
       color: #d5a6b5;
@@ -154,17 +148,9 @@
       transition: transform 0.3s ease, opacity 0.3s ease;
     }
 
-    .hamburger.active span:nth-child(1) {
-      transform: translateY(7px) rotate(45deg);
-    }
-
-    .hamburger.active span:nth-child(2) {
-      opacity: 0;
-    }
-
-    .hamburger.active span:nth-child(3) {
-      transform: translateY(-7px) rotate(-45deg);
-    }
+    .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
     .mobile-menu {
       position: fixed;
@@ -249,10 +235,7 @@
     }
 
     @keyframes fadeUp {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .hero-ace {
@@ -327,10 +310,7 @@
       margin: 0 auto;
     }
 
-    .section-header {
-      text-align: center;
-      margin-bottom: 58px;
-    }
+    .section-header { text-align: center; margin-bottom: 58px; }
 
     .section-label {
       font-family: 'Cormorant Garamond', serif;
@@ -405,8 +385,7 @@
       transition: all 0.25s ease;
     }
 
-    .filter-btn:hover,
-    .filter-btn.active {
+    .filter-btn:hover, .filter-btn.active {
       background: var(--burgundy);
       border-color: var(--burgundy-bright);
       color: var(--rose-white);
@@ -478,14 +457,9 @@
       gap: 7px;
     }
 
-    .form-group.full {
-      grid-column: 1 / -1;
-    }
+    .form-group.full { grid-column: 1 / -1; }
 
-    label {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
+    label { font-size: 0.8rem; color: var(--text-muted); }
 
     input, select, textarea {
       background: var(--bg-deep);
@@ -505,10 +479,7 @@
       border-color: var(--burgundy-bright);
     }
 
-    textarea {
-      resize: vertical;
-      min-height: 120px;
-    }
+    textarea { resize: vertical; min-height: 120px; }
 
     .submit-btn {
       width: 100%;
@@ -523,14 +494,8 @@
       transition: background 0.25s ease;
     }
 
-    .submit-btn:hover {
-      background: var(--burgundy-bright);
-    }
-
-    .submit-btn:disabled {
-      opacity: 0.6;
-      cursor: wait;
-    }
+    .submit-btn:hover { background: var(--burgundy-bright); }
+    .submit-btn:disabled { opacity: 0.6; cursor: wait; }
 
     .form-result {
       display: none;
@@ -609,9 +574,7 @@
       transition: transform 0.25s ease;
     }
 
-    .auth-overlay.open .auth-modal {
-      transform: translateY(0);
-    }
+    .auth-overlay.open .auth-modal { transform: translateY(0); }
 
     .auth-close {
       position: absolute;
@@ -627,10 +590,7 @@
       cursor: pointer;
     }
 
-    .auth-heading {
-      text-align: center;
-      margin-bottom: 26px;
-    }
+    .auth-heading { text-align: center; margin-bottom: 26px; }
 
     .auth-brand {
       font-family: 'Cormorant Garamond', serif;
@@ -669,17 +629,10 @@
       border-bottom-color: var(--burgundy-bright);
     }
 
-    .auth-form {
-      display: none;
-    }
+    .auth-form { display: none; }
+    .auth-form.active { display: block; }
 
-    .auth-form.active {
-      display: block;
-    }
-
-    .auth-field {
-      margin-bottom: 15px;
-    }
+    .auth-field { margin-bottom: 15px; }
 
     .auth-field label {
       display: block;
@@ -691,9 +644,7 @@
       font-size: 0.88rem;
     }
 
-    .auth-field input::placeholder {
-      color: #76666b;
-    }
+    .auth-field input::placeholder { color: #76666b; }
 
     .auth-row {
       display: grid;
@@ -714,8 +665,11 @@
       cursor: pointer;
     }
 
-    .auth-small-btn:hover {
-      background: rgba(125, 34, 64, 0.25);
+    .auth-small-btn:hover { background: rgba(125, 34, 64, 0.25); }
+
+    .auth-small-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
     }
 
     .auth-main-btn {
@@ -732,9 +686,7 @@
       transition: background 0.2s ease;
     }
 
-    .auth-main-btn:hover {
-      background: var(--burgundy-bright);
-    }
+    .auth-main-btn:hover { background: var(--burgundy-bright); }
 
     .auth-notice {
       margin-top: 17px;
@@ -805,69 +757,56 @@
       line-height: 1.5;
     }
 
+    /* Turnstile 연결 예정 영역 */
+    .turnstile-area {
+      margin: 16px 0 8px;
+      padding: 15px 12px;
+      min-height: 76px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      border: 1px dashed rgba(184, 122, 143, 0.35);
+      background: rgba(11, 5, 7, 0.45);
+      text-align: center;
+    }
+
+    .turnstile-title {
+      color: #d5a6b5;
+      font-size: 0.75rem;
+    }
+
+    .turnstile-description {
+      color: #89777d;
+      font-size: 0.67rem;
+      line-height: 1.5;
+    }
+
     @media (max-width: 768px) {
-      .nav-links {
-        display: none;
-      }
-
-      .hamburger {
-        display: flex;
-      }
-
-      header {
-        padding: 14px 6%;
-      }
-
-      header.scrolled {
-        padding: 12px 6%;
-      }
-
-      section {
-        padding: 80px 5%;
-      }
-
-      .form-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .inquiry-wrap,
-      .sector-panel {
-        padding: 32px 20px;
-      }
-
-      .mobile-menu {
-        justify-content: center;
-        gap: 22px;
-      }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      header { padding: 14px 6%; }
+      header.scrolled { padding: 12px 6%; }
+      section { padding: 80px 5%; }
+      .form-grid { grid-template-columns: 1fr; }
+      .inquiry-wrap, .sector-panel { padding: 32px 20px; }
+      .mobile-menu { justify-content: center; gap: 22px; }
 
       .mobile-menu a.mobile-link,
-      .mobile-menu button.mobile-link {
-        font-size: 1.35rem;
-      }
+      .mobile-menu button.mobile-link { font-size: 1.35rem; }
 
-      .mobile-menu a#mobileHome {
-        font-size: 1.4rem;
-      }
-
-      .auth-modal {
-        padding: 36px 23px 26px;
-      }
+      .mobile-menu a#mobileHome { font-size: 1.4rem; }
+      .auth-modal { padding: 36px 23px 26px; }
     }
 
     @media (max-width: 360px) {
-      .auth-row {
-        grid-template-columns: 1fr;
-      }
-
-      .auth-small-btn {
-        width: 100%;
-      }
+      .auth-row { grid-template-columns: 1fr; }
+      .auth-small-btn { width: 100%; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
+      html { scroll-behavior: auto; }
 
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -1093,27 +1032,24 @@
 
       <!-- 회원가입 -->
       <form class="auth-form" id="signupForm">
-
         <div class="auth-field">
           <label for="signupName">이름 *</label>
           <input type="text" id="signupName" name="name" placeholder="이름 입력" autocomplete="name" required />
         </div>
 
         <div class="auth-field">
-          <label for="signupPhone">휴대전화 번호 *</label>
+          <label for="signupEmail">이메일 *</label>
           <div class="auth-row">
-            <input type="tel" id="signupPhone" name="phone" placeholder="010-0000-0000" autocomplete="tel" required />
-            <button type="button" class="auth-small-btn" id="verifyPhoneBtn">본인인증</button>
+            <input type="email" id="signupEmail" name="email" placeholder="사용할 이메일 주소" autocomplete="email" required />
+            <button type="button" class="auth-small-btn" id="sendEmailVerifyBtn">인증 메일 발송</button>
           </div>
           <p class="auth-verify-note">
-            본인인증 서비스 연결 후 실제 인증이 진행됩니다.
+            가입할 이메일 주소를 입력해 주세요. 이메일 인증은 서버 연결 후 실제로 진행됩니다.
           </p>
         </div>
 
-        <div class="auth-field">
-          <label for="signupEmail">이메일 *</label>
-          <input type="email" id="signupEmail" name="email" placeholder="이메일 주소" autocomplete="email" required />
-        </div>
+        <!-- 이메일 인증 상태 표시 영역 -->
+        <div class="auth-message" id="emailVerifyMessage" role="status" aria-live="polite"></div>
 
         <div class="auth-field">
           <label for="signupPassword">비밀번호 *</label>
@@ -1125,6 +1061,14 @@
           <input type="password" id="signupPasswordConfirm" name="passwordConfirm" placeholder="비밀번호 다시 입력" autocomplete="new-password" minlength="8" required />
         </div>
 
+        <!-- Cloudflare Turnstile 연결 예정 영역 -->
+        <div class="turnstile-area" id="turnstileArea">
+          <span class="turnstile-title">자동 가입 방지 확인</span>
+          <span class="turnstile-description">
+            Cloudflare Turnstile 보안 확인 기능이 서버 연결 단계에서 추가됩니다.
+          </span>
+        </div>
+
         <div class="auth-consent">
           <input type="checkbox" id="signupPrivacy" required />
           <label for="signupPrivacy">
@@ -1134,7 +1078,7 @@
 
         <button type="submit" class="auth-main-btn">CREATE ACCOUNT</button>
 
-        <div class="auth-message" id="signupMessage" role="status"></div>
+        <div class="auth-message" id="signupMessage" role="status" aria-live="polite"></div>
 
         <p class="auth-switch">
           이미 회원이신가요?
@@ -1144,7 +1088,7 @@
 
       <p class="auth-notice">
         에이스주산 회원 전용 서비스입니다.<br />
-        회원가입 시 휴대전화 본인인증이 필요합니다.
+        회원가입 시 이메일 인증이 필요하며, 인증 메일 발송 및 가입 기능은 서버 연결 후 이용할 수 있습니다.
       </p>
     </div>
   </div>
@@ -1280,6 +1224,7 @@
 
       document.getElementById('loginMessage').style.display = 'none';
       document.getElementById('signupMessage').style.display = 'none';
+      document.getElementById('emailVerifyMessage').style.display = 'none';
     }
 
     function openAuth(tabName = 'login') {
@@ -1328,24 +1273,42 @@
       }
     });
 
-    // 현재는 서버 연결 전이므로 실제 인증이나 가입을 진행하지 않음
-    document.getElementById('verifyPhoneBtn').addEventListener('click', () => {
-      alert('휴대전화 본인인증 서비스가 아직 연결되지 않았습니다. 다음 단계에서 본인인증 업체와 연결하겠습니다.');
+    // 이메일 인증 메일 발송
+    // 현재 서버 연결 전이므로 실제 메일을 발송하지 않음
+    const sendEmailVerifyBtn = document.getElementById('sendEmailVerifyBtn');
+    const signupEmail = document.getElementById('signupEmail');
+    const emailVerifyMessage = document.getElementById('emailVerifyMessage');
+
+    sendEmailVerifyBtn.addEventListener('click', () => {
+      emailVerifyMessage.textContent =
+        '이메일 인증 서버가 아직 연결되지 않았습니다. 현재는 인증 메일이 발송되지 않습니다.';
+      emailVerifyMessage.style.display = 'block';
     });
 
+    // 로그인: 서버 연결 전에는 로그인 처리하지 않음
     loginForm.addEventListener('submit', (event) => {
       event.preventDefault();
+
       const message = document.getElementById('loginMessage');
-      message.textContent = '로그인 서버가 아직 연결되지 않았습니다. 다음 단계에서 회원 인증 시스템을 연결하겠습니다.';
+      message.textContent =
+        '로그인 서버가 아직 연결되지 않았습니다. 현재는 로그인이 진행되지 않습니다.';
       message.style.display = 'block';
     });
 
+    // 회원가입: 이메일 인증 및 서버 연결 전에는 가입 처리하지 않음
     signupForm.addEventListener('submit', (event) => {
       event.preventDefault();
 
       const password = document.getElementById('signupPassword').value;
       const passwordConfirm = document.getElementById('signupPasswordConfirm').value;
+      const email = signupEmail.value.trim();
       const message = document.getElementById('signupMessage');
+
+      if (!email) {
+        message.textContent = '이메일 주소를 입력해 주세요.';
+        message.style.display = 'block';
+        return;
+      }
 
       if (password.length < 8) {
         message.textContent = '비밀번호는 8자 이상으로 입력해 주세요.';
@@ -1359,11 +1322,12 @@
         return;
       }
 
-      message.textContent = '회원가입 서버와 본인인증 서비스가 아직 연결되지 않았습니다. 현재는 가입 정보가 저장되지 않습니다.';
+      message.textContent =
+        '회원가입 서버와 이메일 인증 기능이 아직 연결되지 않았습니다. 현재 입력한 정보는 저장되지 않았으며 회원가입도 완료되지 않았습니다.';
       message.style.display = 'block';
     });
 
-    // 거래문의: Cloudflare Worker API
+    // 거래문의: 기존 Cloudflare Worker API 연결 유지
     const form = document.getElementById('inquiryForm');
     const formResult = document.getElementById('formResult');
     const submitBtn = document.getElementById('submitBtn');
