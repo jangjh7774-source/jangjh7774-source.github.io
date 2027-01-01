@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -688,6 +689,11 @@
 
     .auth-main-btn:hover { background: var(--burgundy-bright); }
 
+    .auth-main-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
     .auth-notice {
       margin-top: 17px;
       color: #9e8b90;
@@ -754,32 +760,6 @@
       margin-top: 7px;
       color: #89777d;
       font-size: 0.69rem;
-      line-height: 1.5;
-    }
-
-    /* Turnstile 연결 예정 영역 */
-    .turnstile-area {
-      margin: 16px 0 8px;
-      padding: 15px 12px;
-      min-height: 76px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      gap: 5px;
-      border: 1px dashed rgba(184, 122, 143, 0.35);
-      background: rgba(11, 5, 7, 0.45);
-      text-align: center;
-    }
-
-    .turnstile-title {
-      color: #d5a6b5;
-      font-size: 0.75rem;
-    }
-
-    .turnstile-description {
-      color: #89777d;
-      font-size: 0.67rem;
       line-height: 1.5;
     }
 
@@ -1020,9 +1000,9 @@
           <input type="password" id="loginPassword" name="password" placeholder="비밀번호 입력" autocomplete="current-password" required />
         </div>
 
-        <button type="submit" class="auth-main-btn">LOGIN</button>
+        <button type="submit" class="auth-main-btn" id="loginSubmitBtn">LOGIN</button>
 
-        <div class="auth-message" id="loginMessage" role="status"></div>
+        <div class="auth-message" id="loginMessage" role="status" aria-live="polite"></div>
 
         <p class="auth-switch">
           아직 회원이 아니신가요?
@@ -1044,29 +1024,20 @@
             <button type="button" class="auth-small-btn" id="sendEmailVerifyBtn">인증 메일 발송</button>
           </div>
           <p class="auth-verify-note">
-            가입할 이메일 주소를 입력해 주세요. 이메일 인증은 서버 연결 후 실제로 진행됩니다.
+            이메일 인증을 완료해야 회원가입이 마무리됩니다.
           </p>
         </div>
 
-        <!-- 이메일 인증 상태 표시 영역 -->
         <div class="auth-message" id="emailVerifyMessage" role="status" aria-live="polite"></div>
 
         <div class="auth-field">
           <label for="signupPassword">비밀번호 *</label>
-          <input type="password" id="signupPassword" name="password" placeholder="비밀번호 설정" autocomplete="new-password" minlength="8" required />
+          <input type="password" id="signupPassword" name="password" placeholder="10자 이상 입력" autocomplete="new-password" minlength="10" maxlength="128" required />
         </div>
 
         <div class="auth-field">
           <label for="signupPasswordConfirm">비밀번호 확인 *</label>
-          <input type="password" id="signupPasswordConfirm" name="passwordConfirm" placeholder="비밀번호 다시 입력" autocomplete="new-password" minlength="8" required />
-        </div>
-
-        <!-- Cloudflare Turnstile 연결 예정 영역 -->
-        <div class="turnstile-area" id="turnstileArea">
-          <span class="turnstile-title">자동 가입 방지 확인</span>
-          <span class="turnstile-description">
-            Cloudflare Turnstile 보안 확인 기능이 서버 연결 단계에서 추가됩니다.
-          </span>
+          <input type="password" id="signupPasswordConfirm" name="passwordConfirm" placeholder="비밀번호 다시 입력" autocomplete="new-password" minlength="10" maxlength="128" required />
         </div>
 
         <div class="auth-consent">
@@ -1076,7 +1047,7 @@
           </label>
         </div>
 
-        <button type="submit" class="auth-main-btn">CREATE ACCOUNT</button>
+        <button type="submit" class="auth-main-btn" id="signupSubmitBtn">CREATE ACCOUNT</button>
 
         <div class="auth-message" id="signupMessage" role="status" aria-live="polite"></div>
 
@@ -1088,13 +1059,131 @@
 
       <p class="auth-notice">
         에이스주산 회원 전용 서비스입니다.<br />
-        회원가입 시 이메일 인증이 필요하며, 인증 메일 발송 및 가입 기능은 서버 연결 후 이용할 수 있습니다.
+        이메일 인증을 완료하면 별도 승인 없이 가입이 완료됩니다.
       </p>
     </div>
   </div>
 
   <script>
     'use strict';
+
+    // 서버 주소
+    const API_BASE = 'https://ace-api.jangjh7774.workers.dev';
+    const MEMBER_TOKEN_KEY = 'ace_member_token';
+
+    // 회원 로그인 상태
+    let memberToken = localStorage.getItem(MEMBER_TOKEN_KEY) || '';
+    let currentMember = null;
+    let signupRequestInProgress = false;
+    let signupEmailSent = false;
+
+    // 공통 API 요청
+    async function apiRequest(path, options = {}) {
+      const headers = {
+        ...(options.headers || {})
+      };
+
+      if (options.body && !headers['Content-Type']) {
+        headers['Content-Type'] = 'application/json';
+      }
+
+      if (memberToken) {
+        headers.Authorization = `Bearer ${memberToken}`;
+      }
+
+      const response = await fetch(`${API_BASE}${path}`, {
+        ...options,
+        headers
+      });
+
+      let result;
+
+      try {
+        result = await response.json();
+      } catch {
+        throw new Error('서버 응답을 확인할 수 없습니다.');
+      }
+
+      if (!response.ok || result.success === false) {
+        throw new Error(result.error || '요청을 처리하지 못했습니다.');
+      }
+
+      return result;
+    }
+
+    // 화면에 표시할 메시지
+    function showMessage(element, message) {
+      element.textContent = message;
+      element.style.display = 'block';
+    }
+
+    function hideMessage(element) {
+      element.textContent = '';
+      element.style.display = 'none';
+    }
+
+    // 로그인 상태에 따라 메뉴 표시 변경
+    function updateAuthButtons() {
+      const buttons = document.querySelectorAll('[data-open-auth]');
+
+      buttons.forEach((button) => {
+        button.textContent = currentMember ? 'LOGOUT' : 'LOGIN';
+        button.setAttribute(
+          'aria-label',
+          currentMember ? '로그아웃' : '로그인'
+        );
+      });
+    }
+
+    // 로그인 상태 확인
+    async function checkMemberSession() {
+      if (!memberToken) {
+        currentMember = null;
+        updateAuthButtons();
+        return;
+      }
+
+      try {
+        const result = await apiRequest('/api/auth/me', {
+          method: 'GET'
+        });
+
+        if (result.authenticated === true) {
+          currentMember = result.member || null;
+        } else {
+          memberToken = '';
+          currentMember = null;
+          localStorage.removeItem(MEMBER_TOKEN_KEY);
+        }
+      } catch (error) {
+        console.error('회원 상태 확인 실패:', error);
+        memberToken = '';
+        currentMember = null;
+        localStorage.removeItem(MEMBER_TOKEN_KEY);
+      }
+
+      updateAuthButtons();
+    }
+
+    // 로그아웃
+    async function logoutMember() {
+      try {
+        if (memberToken) {
+          await apiRequest('/api/auth/logout', {
+            method: 'POST'
+          });
+        }
+      } catch (error) {
+        console.error('로그아웃 서버 요청 실패:', error);
+      } finally {
+        memberToken = '';
+        currentMember = null;
+        localStorage.removeItem(MEMBER_TOKEN_KEY);
+        updateAuthButtons();
+        closeAuth();
+        alert('로그아웃되었습니다.');
+      }
+    }
 
     // 헤더 스크롤 효과
     const header = document.getElementById('header');
@@ -1202,7 +1291,7 @@
       });
     });
 
-    // 로그인·회원가입 모달 열기/닫기
+    // 로그인·회원가입 모달
     const authOverlay = document.getElementById('authOverlay');
     const authClose = document.getElementById('authClose');
     const authTabs = document.querySelectorAll('[data-auth-tab]');
@@ -1222,9 +1311,9 @@
       document.getElementById('authTitle').textContent =
         tabName === 'login' ? '에이스주산 회원 로그인' : '에이스주산 회원가입';
 
-      document.getElementById('loginMessage').style.display = 'none';
-      document.getElementById('signupMessage').style.display = 'none';
-      document.getElementById('emailVerifyMessage').style.display = 'none';
+      hideMessage(document.getElementById('loginMessage'));
+      hideMessage(document.getElementById('signupMessage'));
+      hideMessage(document.getElementById('emailVerifyMessage'));
     }
 
     function openAuth(tabName = 'login') {
@@ -1248,7 +1337,13 @@
     }
 
     authOpenButtons.forEach((button) => {
-      button.addEventListener('click', () => openAuth('login'));
+      button.addEventListener('click', () => {
+        if (currentMember) {
+          logoutMember();
+        } else {
+          openAuth('login');
+        }
+      });
     });
 
     authClose.addEventListener('click', closeAuth);
@@ -1273,61 +1368,210 @@
       }
     });
 
-    // 이메일 인증 메일 발송
-    // 현재 서버 연결 전이므로 실제 메일을 발송하지 않음
-    const sendEmailVerifyBtn = document.getElementById('sendEmailVerifyBtn');
+    // 회원가입 입력 요소
+    const signupName = document.getElementById('signupName');
     const signupEmail = document.getElementById('signupEmail');
+    const signupPassword = document.getElementById('signupPassword');
+    const signupPasswordConfirm = document.getElementById('signupPasswordConfirm');
+    const signupPrivacy = document.getElementById('signupPrivacy');
+
+    const sendEmailVerifyBtn = document.getElementById('sendEmailVerifyBtn');
+    const signupSubmitBtn = document.getElementById('signupSubmitBtn');
+
     const emailVerifyMessage = document.getElementById('emailVerifyMessage');
+    const signupMessage = document.getElementById('signupMessage');
 
-    sendEmailVerifyBtn.addEventListener('click', () => {
-      emailVerifyMessage.textContent =
-        '이메일 인증 서버가 아직 연결되지 않았습니다. 현재는 인증 메일이 발송되지 않습니다.';
-      emailVerifyMessage.style.display = 'block';
+    // 회원가입 입력값 변경 시 재요청 가능 상태로 변경
+    function resetSignupMailState() {
+      if (!signupEmailSent) return;
+
+      signupEmailSent = false;
+      sendEmailVerifyBtn.disabled = false;
+      sendEmailVerifyBtn.textContent = '인증 메일 발송';
+      signupSubmitBtn.disabled = false;
+      signupSubmitBtn.textContent = 'CREATE ACCOUNT';
+
+      hideMessage(emailVerifyMessage);
+      hideMessage(signupMessage);
+    }
+
+    [
+      signupName,
+      signupEmail,
+      signupPassword,
+      signupPasswordConfirm,
+      signupPrivacy
+    ].forEach((element) => {
+      element.addEventListener('input', resetSignupMailState);
+      element.addEventListener('change', resetSignupMailState);
     });
 
-    // 로그인: 서버 연결 전에는 로그인 처리하지 않음
-    loginForm.addEventListener('submit', (event) => {
-      event.preventDefault();
+    // 실제 이메일 인증 요청
+    async function requestSignupVerification() {
+      if (signupRequestInProgress || signupEmailSent) return;
 
-      const message = document.getElementById('loginMessage');
-      message.textContent =
-        '로그인 서버가 아직 연결되지 않았습니다. 현재는 로그인이 진행되지 않습니다.';
-      message.style.display = 'block';
-    });
+      hideMessage(signupMessage);
+      hideMessage(emailVerifyMessage);
 
-    // 회원가입: 이메일 인증 및 서버 연결 전에는 가입 처리하지 않음
-    signupForm.addEventListener('submit', (event) => {
-      event.preventDefault();
-
-      const password = document.getElementById('signupPassword').value;
-      const passwordConfirm = document.getElementById('signupPasswordConfirm').value;
+      const name = signupName.value.trim();
       const email = signupEmail.value.trim();
-      const message = document.getElementById('signupMessage');
+      const password = signupPassword.value;
+      const passwordConfirm = signupPasswordConfirm.value;
 
-      if (!email) {
-        message.textContent = '이메일 주소를 입력해 주세요.';
-        message.style.display = 'block';
+      if (!name) {
+        showMessage(signupMessage, '이름을 입력해 주세요.');
+        signupName.focus();
         return;
       }
 
-      if (password.length < 8) {
-        message.textContent = '비밀번호는 8자 이상으로 입력해 주세요.';
-        message.style.display = 'block';
+      if (!email || !signupEmail.checkValidity()) {
+        showMessage(signupMessage, '올바른 이메일 주소를 입력해 주세요.');
+        signupEmail.focus();
+        return;
+      }
+
+      if (password.length < 10) {
+        showMessage(signupMessage, '비밀번호는 10자 이상으로 입력해 주세요.');
+        signupPassword.focus();
+        return;
+      }
+
+      if (password.length > 128) {
+        showMessage(signupMessage, '비밀번호는 128자 이하로 입력해 주세요.');
+        signupPassword.focus();
         return;
       }
 
       if (password !== passwordConfirm) {
-        message.textContent = '비밀번호가 서로 일치하지 않습니다.';
-        message.style.display = 'block';
+        showMessage(signupMessage, '비밀번호가 서로 일치하지 않습니다.');
+        signupPasswordConfirm.focus();
         return;
       }
 
-      message.textContent =
-        '회원가입 서버와 이메일 인증 기능이 아직 연결되지 않았습니다. 현재 입력한 정보는 저장되지 않았으며 회원가입도 완료되지 않았습니다.';
-      message.style.display = 'block';
+      if (!signupPrivacy.checked) {
+        showMessage(signupMessage, '개인정보 수집 및 이용에 동의해 주세요.');
+        signupPrivacy.focus();
+        return;
+      }
+
+      signupRequestInProgress = true;
+      sendEmailVerifyBtn.disabled = true;
+      signupSubmitBtn.disabled = true;
+      sendEmailVerifyBtn.textContent = '발송 중...';
+      signupSubmitBtn.textContent = 'PLEASE WAIT...';
+
+      try {
+        const result = await apiRequest('/api/auth/signup', {
+          method: 'POST',
+          body: JSON.stringify({
+            name,
+            email,
+            password,
+            privacyConsent: true
+          })
+        });
+
+        signupEmailSent = true;
+
+        sendEmailVerifyBtn.textContent = '발송 완료';
+        signupSubmitBtn.textContent = '인증 메일을 확인해 주세요';
+
+        showMessage(
+          emailVerifyMessage,
+          result.message ||
+          '인증 메일을 발송했습니다. 이메일을 열어 인증 링크를 클릭해 주세요. 인증을 완료하면 회원가입이 마무리됩니다.'
+        );
+
+        showMessage(
+          signupMessage,
+          '아직 가입이 완료된 것은 아닙니다. 이메일 인증 링크를 클릭해야 회원으로 등록됩니다.'
+        );
+
+      } catch (error) {
+        console.error('회원가입 인증 메일 발송 실패:', error);
+
+        sendEmailVerifyBtn.disabled = false;
+        signupSubmitBtn.disabled = false;
+        sendEmailVerifyBtn.textContent = '인증 메일 발송';
+        signupSubmitBtn.textContent = 'CREATE ACCOUNT';
+
+        showMessage(
+          signupMessage,
+          error.message || '인증 메일 발송에 실패했습니다. 잠시 후 다시 시도해 주세요.'
+        );
+
+      } finally {
+        signupRequestInProgress = false;
+      }
+    }
+
+    sendEmailVerifyBtn.addEventListener('click', requestSignupVerification);
+
+    signupForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      requestSignupVerification();
     });
 
-    // 거래문의: 기존 Cloudflare Worker API 연결 유지
+    // 로그인
+    const loginMessage = document.getElementById('loginMessage');
+    const loginSubmitBtn = document.getElementById('loginSubmitBtn');
+
+    loginForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      hideMessage(loginMessage);
+
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value;
+
+      if (!email || !password) {
+        showMessage(loginMessage, '이메일과 비밀번호를 입력해 주세요.');
+        return;
+      }
+
+      loginSubmitBtn.disabled = true;
+      loginSubmitBtn.textContent = 'LOGGING IN...';
+
+      try {
+        const result = await apiRequest('/api/auth/login', {
+          method: 'POST',
+          body: JSON.stringify({ email, password })
+        });
+
+        if (!result.token) {
+          throw new Error('로그인 토큰을 확인할 수 없습니다.');
+        }
+
+        memberToken = result.token;
+        currentMember = result.member || null;
+
+        localStorage.setItem(MEMBER_TOKEN_KEY, memberToken);
+
+        await checkMemberSession();
+
+        if (!currentMember) {
+          throw new Error('로그인 상태를 확인하지 못했습니다. 다시 로그인해 주세요.');
+        }
+
+        closeAuth();
+        loginForm.reset();
+
+        alert('로그인되었습니다. 에이스주산 회원 서비스를 이용하실 수 있습니다.');
+
+      } catch (error) {
+        console.error('로그인 실패:', error);
+        showMessage(
+          loginMessage,
+          error.message || '로그인에 실패했습니다. 이메일과 비밀번호를 확인해 주세요.'
+        );
+
+      } finally {
+        loginSubmitBtn.disabled = false;
+        loginSubmitBtn.textContent = 'LOGIN';
+      }
+    });
+
+    // 거래문의: 기존 API 및 전송 항목 유지
     const form = document.getElementById('inquiryForm');
     const formResult = document.getElementById('formResult');
     const submitBtn = document.getElementById('submitBtn');
@@ -1358,7 +1602,7 @@
       submitBtn.textContent = 'SENDING...';
 
       try {
-        const response = await fetch('https://ace-api.jangjh7774.workers.dev/api/inquiry', {
+        const response = await fetch(`${API_BASE}/api/inquiry`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json'
@@ -1392,6 +1636,9 @@
         submitBtn.textContent = 'SEND INQUIRY';
       }
     });
+
+    // 페이지 시작 시 기존 로그인 상태 확인
+    checkMemberSession();
   </script>
 </body>
 </html>
