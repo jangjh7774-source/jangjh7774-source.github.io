@@ -1093,13 +1093,9 @@
 
       <!-- 회원가입 -->
       <form class="auth-form" id="signupForm">
-        <div class="auth-field">
-          <label for="signupCompany">회사명 / 업장명 *</label>
-          <input type="text" id="signupCompany" name="company" placeholder="회사 또는 업장명" autocomplete="organization" required />
-        </div>
 
         <div class="auth-field">
-          <label for="signupName">담당자 성함 *</label>
+          <label for="signupName">이름 *</label>
           <input type="text" id="signupName" name="name" placeholder="이름 입력" autocomplete="name" required />
         </div>
 
@@ -1295,7 +1291,7 @@
 
       const focusTarget = tabName === 'login'
         ? document.getElementById('loginEmail')
-        : document.getElementById('signupCompany');
+        : document.getElementById('signupName');
 
       window.setTimeout(() => focusTarget.focus(), 100);
     }
