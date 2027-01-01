@@ -1066,8 +1066,21 @@
       slot.innerHTML = '<div class="pdf-loading">Loading PDF...</div>';
 
       try {
+        // Use the signed-in member token for the member-only PDF endpoint.
+        const memberToken = localStorage.getItem("ace_member_token") || "";
+
+        if (!memberToken) {
+          throw new Error("Please log in as a member to view or download this PDF.");
+        }
+
         const response = await fetch(
-          `${API_BASE}/api/products/${productId}/file`
+          `${API_BASE}/api/products/${productId}/file`,
+          {
+            method: "GET",
+            headers: {
+              Authorization: `Bearer ${memberToken}`
+            }
+          }
         );
 
         if (!response.ok) {
