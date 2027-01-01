@@ -372,6 +372,26 @@
       line-height: 1.9;
     }
 
+    .refresh-button {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--gold-light);
+      padding: 8px 13px;
+      font-size: 9px;
+      letter-spacing: 1px;
+      transition: .2s;
+    }
+
+    .refresh-button:hover {
+      border-color: var(--gold);
+      background: rgba(197,164,119,.08);
+    }
+
+    .refresh-button:disabled {
+      opacity: .5;
+      cursor: wait;
+    }
+
     footer {
       margin-top: 65px;
       padding: 22px 0;
@@ -541,7 +561,14 @@
 
       <div class="section-heading">
         <h2>Overview</h2>
-        <span>BUSINESS STATUS</span>
+
+        <button
+          type="button"
+          class="refresh-button"
+          id="refreshButton"
+        >
+          REFRESH DATA ↻
+        </button>
       </div>
 
 
@@ -617,10 +644,9 @@
       </div>
 
 
-      <div class="info-box">
+      <div class="info-box" id="dashboardMessage">
         <strong>ADMIN INFORMATION</strong><br>
-        회원 수와 고객 문의 수는 실제 데이터베이스 통계 API가 연결되어야 표시됩니다.
-        현재 연결되지 않은 항목은 임의의 숫자를 표시하지 않습니다.
+        통계 정보를 불러오고 있습니다.
       </div>
 
 
@@ -674,6 +700,23 @@
       }
 
 
+      function setCount(id, value) {
+
+        const element = document.getElementById(id);
+
+        if (
+          typeof value === "number" &&
+          Number.isFinite(value)
+        ) {
+          element.textContent =
+            value.toLocaleString("en-US");
+        } else {
+          element.textContent = "—";
+        }
+
+      }
+
+
       async function loadDashboard() {
 
         const token =
@@ -684,25 +727,40 @@
           return;
         }
 
-        const results = await Promise.allSettled([
+        const refreshButton =
+          document.getElementById("refreshButton");
 
-          fetch(`${API_BASE}/api/admin/products`, {
-            headers: {
-              "Authorization": `Bearer ${token}`
+        const message =
+          document.getElementById("dashboardMessage");
+
+        refreshButton.disabled = true;
+        refreshButton.textContent = "LOADING...";
+
+        message.innerHTML =
+          "<strong>ADMIN INFORMATION</strong><br>통계 정보를 불러오고 있습니다.";
+
+        setCount("memberCount", null);
+        setCount("inquiryCount", null);
+        setCount("portfolioCount", null);
+        setCount("noticeCount", null);
+
+        try {
+
+          const response = await fetch(
+            `${API_BASE}/api/admin/stats`,
+            {
+              method: "GET",
+              headers: {
+                "Authorization": `Bearer ${token}`
+              },
+              cache: "no-store"
             }
-          }),
+          );
 
-          fetch(`${API_BASE}/api/notices`)
-
-        ]);
-
-
-        if (results[0].status === "fulfilled") {
-
-          const response = results[0].value;
-
-          if (response.status === 401 ||
-              response.status === 403) {
+          if (
+            response.status === 401 ||
+            response.status === 403
+          ) {
 
             sessionStorage.removeItem(TOKEN_KEY);
 
@@ -711,46 +769,68 @@
             return;
           }
 
-          if (response.ok) {
-
-            const data = await response.json();
-
-            const items = Array.isArray(data)
-              ? data
-              : (data.products || data.items || data.data || []);
-
-            if (Array.isArray(items)) {
-
-              document.getElementById("portfolioCount")
-                .textContent = items.length.toLocaleString("en-US");
-
-            }
-
+          if (!response.ok) {
+            throw new Error(
+              `통계 API 오류 (${response.status})`
+            );
           }
 
-        }
+          const data = await response.json();
 
-
-        if (results[1].status === "fulfilled") {
-
-          const response = results[1].value;
-
-          if (response.ok) {
-
-            const data = await response.json();
-
-            const items = Array.isArray(data)
-              ? data
-              : (data.notices || data.items || data.data || []);
-
-            if (Array.isArray(items)) {
-
-              document.getElementById("noticeCount")
-                .textContent = items.length.toLocaleString("en-US");
-
-            }
-
+          if (!data.success) {
+            throw new Error(
+              data.error || "통계 조회에 실패했습니다."
+            );
           }
+
+          if (
+            !data.members ||
+            typeof data.members.total !== "number"
+          ) {
+            throw new Error(
+              "회원 통계 응답 형식이 올바르지 않습니다."
+            );
+          }
+
+          setCount(
+            "memberCount",
+            data.members.total
+          );
+
+          setCount(
+            "portfolioCount",
+            data.products
+          );
+
+          setCount(
+            "noticeCount",
+            data.notices
+          );
+
+          setCount(
+            "inquiryCount",
+            data.inquiries
+          );
+
+          message.innerHTML =
+            "<strong>ADMIN INFORMATION</strong><br>" +
+            "회원 및 홈페이지 통계 정보를 데이터베이스에서 정상적으로 불러왔습니다.";
+
+        } catch (error) {
+
+          console.error(
+            "Dashboard statistics error:",
+            error
+          );
+
+          message.innerHTML =
+            "<strong>STATISTICS CONNECTION ERROR</strong><br>" +
+            "통계 정보를 불러오지 못했습니다. Cloudflare Worker의 /api/admin/stats 설정과 배포 상태를 확인해 주세요.";
+
+        } finally {
+
+          refreshButton.disabled = false;
+          refreshButton.textContent = "REFRESH DATA ↻";
 
         }
 
@@ -850,6 +930,11 @@
           showLogin("로그아웃되었습니다.");
 
         });
+
+
+      document
+        .getElementById("refreshButton")
+        .addEventListener("click", loadDashboard);
 
 
       if (sessionStorage.getItem(TOKEN_KEY)) {
